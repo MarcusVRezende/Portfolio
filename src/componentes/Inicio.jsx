@@ -1,22 +1,11 @@
-import { Container } from "lucide-react";
 import "../styles/inicio.css";
-import React from "react";
-import video from "../assets/fotos-fundos/video-fundo.mp4";
+import FundoEstrelas from "./FundoEstrelas";
 
 function Inicio() {
   return (
     <div className="inicio-container" id="home">
       <div className="inicio">
-        <video
-          className="video-background"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-        >
-          <source src={video} type="video/mp4" />
-        </video>
+        <FundoEstrelas />
         <div className="texto-icicio">
           <h1 className="titulo">Portfólio</h1>
           <p className="texto">

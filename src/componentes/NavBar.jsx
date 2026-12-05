@@ -4,6 +4,7 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import "../styles/navbar.css"; // Verifique se o nome do arquivo está em minúsculo ou maiúsculo
 import { FaBars, FaTimes } from 'react-icons/fa';
+import BotaoTema from "./BotaoTema";
 
 function NavBar() {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -29,10 +30,18 @@ function NavBar() {
           <Nav.Link href="#contatos">Contatos</Nav.Link>
         </Nav>
 
-        {/* Botão Hambúrguer */}
-        <button className="mobile-menu-icon" onClick={alterarMenu}>
-          {menuAberto ? <FaTimes /> : <FaBars />}
-        </button>
+        <div className="navbar-acoes">
+          <BotaoTema />
+
+          {/* Botão Hambúrguer */}
+          <button
+            className="mobile-menu-icon"
+            onClick={alterarMenu}
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+          >
+            {menuAberto ? <FaTimes /> : <FaBars />}
+          </button>
+        </div>
       </Container>
 
       {/* Menu Mobile Dropdown */}
@@ -46,4 +55,4 @@ function NavBar() {
   );
 }
 
-export default NavBar;
+export default NavBar;
