@@ -34,6 +34,18 @@
     display: block;
     z-index: -1;
     pointer-events: none;
+    opacity: var(--estrelas-opacidade);
+    transition: opacity 0.3s ease;
+}
+
+/* Área mais escura (ou clara) atrás do título para dar foco ao texto */
+.inicio::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--foco-titulo);
+    z-index: -1;
+    pointer-events: none;
 }
 
 .inicio {

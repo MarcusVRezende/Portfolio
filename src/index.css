@@ -39,6 +39,9 @@
   /* Fundo de estrelas do topo */
   --ceu: linear-gradient(to bottom, #02021e, #08104d);
   --estrela-rgb: 255, 255, 255;
+  /* Opacidade das estrelas (1 = total) e brilho escuro atrás do título */
+  --estrelas-opacidade: 0.5;
+  --foco-titulo: radial-gradient(ellipse 45% 50% at center, rgba(2, 2, 30, 0.85) 0%, rgba(2, 2, 30, 0.5) 50%, transparent 100%);
 }
 
 [data-theme="light"] {
@@ -73,6 +76,8 @@
 
   --ceu: linear-gradient(to bottom, #f3f6ff, #dbe4ff);
   --estrela-rgb: 30, 42, 110;
+  --estrelas-opacidade: 0.45;
+  --foco-titulo: radial-gradient(ellipse 45% 50% at center, rgba(243, 246, 255, 0.9) 0%, rgba(243, 246, 255, 0.5) 50%, transparent 100%);
 }
 
 html {
