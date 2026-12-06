@@ -1,227 +1,218 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jura:wght@300..700&display=swap');
-
-
+/*
+  Seção Contatos
+  --------------
+  Fundo: continua o céu de Habilidades, com poucas estrelas e um globo de
+  pontos interativo (EsferaGlobo) à direita. Conteúdo à esquerda no
+  computador e centralizado no celular. O rodapé fica dentro da seção.
+*/
 
 .contatos-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 80px;
-
-    background-image: var(--contatos-fundo);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: var(--cor-texto);
-    text-align: center;
-    padding-bottom: 20px;
+    background-color: var(--cor-fundo);
+    /* Começa na cor em que Habilidades termina, para não ter emenda */
+    background-image: var(--contatos-fundo);
+    padding: 40px 6% 0;
+    scroll-margin-top: 70px;
 }
 
-.titulo-contatos-container {
-    padding: 10px;
+.fundo-estrelas.fundo-estrelas-contatos {
+    opacity: 0.5;
+    -webkit-mask-image: none;
+    mask-image: none;
 }
+
+[data-theme="light"] .fundo-estrelas.fundo-estrelas-contatos {
+    opacity: 0.4;
+}
+
+/* Globo: ocupa a seção inteira, atrás do conteúdo (o canvas centraliza
+   o globo à direita no computador e no meio no celular) */
+.esfera-globo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.arrastando-globo {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.contatos {
+    max-width: 1240px;
+    min-height: 560px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.conteudo-contatos {
+    max-width: 560px;
+    text-align: left;
+}
+
+/* ---------- Título e texto ---------- */
 
 .titulo-contatos {
-    font-family: "jura", sans-serif;
-    font-size: 4rem;
-}
-
-.titulo-contatos-extra {
-    padding: 15px;
-    font-family: "jura", sans-serif;
-    font-weight: 800;
-    color: var(--cor-texto-suave);
-    font-size: 3rem;
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin: 0 0 1rem;
 }
 
 .destaque-contatos {
-    color: var(--cor-primaria);
+    color: var(--cor-neon);
 }
 
 .texto-contatos {
-    font-family: "inter", sans-serif;
-    font-weight: 500;
-    padding-left: 150px;
-    padding-right: 150px;
-    font-size: 1.8rem;
-    opacity: 75%;
+    font-family: "Inter", sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--cor-texto-suave);
+    margin: 0 0 2rem;
 }
 
-.email-container {
-    padding: 5px;
-}
+/* ---------- Botões ---------- */
 
-.botao-email {
-    padding: 10px 30px;
-    background-image: linear-gradient(to right, var(--cor-secundaria), #05A0CA);
-    font-size: 2rem;
-    font-family: "jura", sans-serif;
-    font-weight: 800;
-    color: white;
-    border-radius: 50px;
-    border: 2px solid var(--cor-secundaria);
-    box-shadow: 0px 0px 10px var(--sombra);
-}
-
-.botao-email:hover {
-    transform: scale(1.07);
-    transition: all 0.5s ease;
-    border: 2px solid #05A0CA;
-    background-image: linear-gradient(to right, #05A0CA, var(--cor-secundaria));
-}
-
-.icone-redes-sociais {
-    padding: 0px;
-    padding-top: 25px;
-
+.botoes-contatos {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2%;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
 }
 
-.icone-redes {
-    padding: 0px;
-    background-color: var(--icone-redes-fundo);
-    border-radius: 50px;
-    width: 75px;
-    height: 75px;
-
+.botao-contato {
+    display: inline-flex;
     align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-contato svg {
+    font-size: 0.9em;
+}
+
+.botao-contato:hover {
+    transform: translateY(-2px);
+}
+
+.botao-contato-principal {
+    background: var(--cor-primaria);
+    color: var(--cor-fundo);
+    border: 1px solid var(--cor-primaria);
+}
+
+.botao-contato-principal:hover {
+    color: var(--cor-fundo);
+    border-color: var(--cor-neon);
+    box-shadow: 0 0 0 2px var(--cor-neon);
+}
+
+.botao-contato-contorno {
+    background: transparent;
+    color: var(--cor-texto);
+    border: 1px solid var(--navbar-borda);
+}
+
+.botao-contato-contorno:hover {
+    color: var(--cor-neon);
+    border-color: var(--cor-neon);
+}
+
+/* ---------- Redes ---------- */
+
+.redes-contatos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: flex;
+    gap: 1.5rem;
+}
+
+.rede-contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+}
+
+.icone-rede {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-
-    border: 1px solid var(--icone-redes-fundo);
-    box-shadow: 0px 0px 5px var(--sombra);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--navbar-borda);
+    background: var(--card-fundo);
+    color: var(--cor-texto);
+    font-size: 1.35rem;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.icone-redes:hover {
-    transform: scale(1.05);
-    transition: all 0.3s ease;
-    box-shadow: 0px 0px 20px var(--cor-primaria);
+.rede-contato:hover {
+    color: var(--cor-texto);
 }
 
-.icone {
-    padding: 5px;
-    width: 50px;
-    height: 50px;
-    color: var(--icone-redes-cor);
+.rede-contato:hover .icone-rede {
+    color: var(--cor-neon);
+    border-color: var(--cor-neon);
+    transform: translateY(-3px);
 }
 
-@media (max-width: 1024px) {
-    .texto-contatos {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-}
+/* ---------- Celular ---------- */
 
 @media (max-width: 800px) {
     .contatos-container {
-        padding-bottom: 10px;
-
+        padding: 40px 5% 0;
     }
 
-    .titulo-contatos {
-        font-size: 3.5rem;
+    .contatos {
+        min-height: 520px;
+        justify-content: center;
     }
 
-    .titulo-contatos-extra {
-        padding: 15px;
-        font-size: 2.1rem;
+    .conteudo-contatos {
+        text-align: center;
     }
 
-    .texto-contatos {
-        padding-left: 0px;
-        padding-right: 0px;
-        font-size: 1.3rem;
+    .botoes-contatos,
+    .redes-contatos {
+        justify-content: center;
     }
 
-    .email-container {
-        padding: 5px;
-    }
-
-    .botao-email {
-        padding: 5px 20px;
-        font-size: 1.8rem;
-    }
-
-    .icone-redes-sociais {
-        padding: 0px;
-        padding-top: 25px;
-        gap: 5%;
-    }
-
-    .icone-redes {
-        border-radius: 50px;
-        width: 65px;
-        height: 65px;
-    }
-
-    .icone {
-        width: 45px;
-        height: 45px;
-    }
-
-}
-
-@media (max-width: 500px) {
-    .contatos-container {
-        padding-bottom: 5px;
-    }
-
-    .titulo-contatos {
-        font-size: 3.2rem;
-    }
-
-    .titulo-contatos-extra {
-        padding: 15px;
-        font-size: 5rem;
-    }
-
-    .texto-contatos, .titulo-contatos-extra {
-        margin-left: -45px;
-        margin-right: -45px;
-        font-size: 1.3rem;
-    }
-
-    .botao-email {
-        padding: 10px 20px;
-        font-size: 1.3rem;
-    }
-
-    .icone-redes-sociais {
-        padding-top: 20px;
-        gap: 5%;
-    }
-
-    .icone-redes {
-        border-radius: 50px;
-        width: 60px;
-        height: 60px;
-    }
-
-    .icone {
-        width: 42px;
-        height: 42px;
+    /* Globo atrás do texto: mais apagado para não atrapalhar a leitura */
+    .esfera-globo {
+        opacity: 0.35;
     }
 }
 
-@media (max-width: 330px) {
-    .titulo-contatos {
-        font-size: 3rem;
+@media (prefers-reduced-motion: reduce) {
+    .botao-contato,
+    .icone-rede {
+        transition: none;
     }
 
-    .titulo-contatos-extra {
-        padding: 15px;
-        font-size: 1.3rem;
+    .botao-contato:hover,
+    .rede-contato:hover .icone-rede {
+        transform: none;
     }
-
-    .texto-contatos {
-        font-size: 1rem;
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-
-    .botao-email {
-        padding: 10px 20px;
-        font-size: 1.3rem;
-    }
-
-}
+}

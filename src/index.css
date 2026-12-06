@@ -43,7 +43,7 @@
   --sombra-suave: rgba(0, 0, 0, 0.7);
   --sombra-texto: #000000;
 
-  --contatos-fundo: linear-gradient(#0d0d0d 20%, #1a1a1a);
+  --contatos-fundo: linear-gradient(to bottom, #121212 0%, #0a0a0a 100%);
 
   /* Fundo de estrelas do topo */
   --ceu: linear-gradient(to bottom, #000000, #0d0d0d);
@@ -103,7 +103,7 @@
   /* Sem sombra no texto: no fundo claro ela deixa as letras "borradas" */
   --sombra-texto: transparent;
 
-  --contatos-fundo: linear-gradient(#ececec 20%, #dcdcdc);
+  --contatos-fundo: linear-gradient(to bottom, #e6e6e6 0%, #dedede 100%);
 
   /* Céu cinza claro */
   --ceu: linear-gradient(to bottom, #fafafa, #ececec);
