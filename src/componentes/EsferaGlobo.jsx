@@ -10,19 +10,36 @@ import {
 /*
   Esfera interativa (globo de pontos)
   -----------------------------------
-  Um globo que gira devagar: os continentes são feitos de pontos e as
-  linhas desenham a costa e as fronteiras dos países (dados em
-  dadosGlobo.js). O mouse inclina o globo e muda um pouco a velocidade;
-  dá para arrastar para girar. Um ponto laranja pulsa no Distrito Federal.
+  Um globo em que os continentes são feitos de pontos e as linhas
+  desenham a costa e as fronteiras dos países (dados em dadosGlobo.js).
+  Ele balança devagar sempre com o Brasil de frente. O mouse inclina e
+  gira um pouco o globo; dá para arrastar, e ao soltar ele volta para o
+  Brasil. Um ponto laranja pulsa no Distrito Federal, com a etiqueta
+  "Brasília, DF", e arcos laranja saem dele para outras cidades.
   As cores vêm das variáveis CSS do tema:
   - --estrela-sobre-rgb: pontos do globo (cinza claro / cinza escuro)
-  - --estrela-rgb: destaque laranja (Brasília)
+  - --estrela-rgb: destaque laranja (Brasília e arcos)
   Pausa quando sai da tela e fica parado com "reduzir movimento".
 */
 
-const VELOCIDADE_AUTO = 0.0025; // radianos por quadro
 const INCLINACAO_BASE = -0.3; // inclina para mostrar mais o hemisfério sul
+const BALANCO = 0.3; // quanto o globo balança para os lados (radianos)
+// Brasília um pouco à esquerda do centro: assim os arcos aparecem curvos
+// e sobra espaço para a Europa e a África
+const DESLOCAMENTO_BRASIL = -0.4;
 const BRASILIA = { lat: -15.79, lon: -47.88 };
+const ETIQUETA = "Brasília, DF";
+// Destinos dos arcos ("trabalho de qualquer lugar")
+const DESTINOS = [
+  { lat: 40.71, lon: -74.01 }, // Nova York
+  { lat: 38.72, lon: -9.14 }, // Lisboa
+  { lat: 51.51, lon: -0.13 }, // Londres
+  { lat: -33.92, lon: 18.42 }, // Cidade do Cabo
+  { lat: -33.45, lon: -70.67 }, // Santiago
+  { lat: 19.43, lon: -99.13 }, // Cidade do México
+];
+const PONTOS_ARCO = 48;
+const DURACAO_ARCO = 150; // quadros para o brilho ir de Brasília ao destino
 const NIVEIS_ALFA = 6; // pontos agrupados por transparência (mais rápido)
 
 function lerRgb(variavel, padrao) {
@@ -87,6 +104,32 @@ function latLonParaXyz({ lat, lon }) {
   };
 }
 
+// Arco elevado entre dois pontos (caminho mais curto na esfera)
+function arcoEntre(a, b) {
+  const angulo = Math.acos(
+    Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y + a.z * b.z)),
+  );
+  const altura = 0.1 + angulo * 0.18;
+  const pontos = [];
+  for (let i = 0; i <= PONTOS_ARCO; i++) {
+    const t = i / PONTOS_ARCO;
+    const pa = Math.sin((1 - t) * angulo) / Math.sin(angulo);
+    const pb = Math.sin(t * angulo) / Math.sin(angulo);
+    const elevacao = 1 + Math.sin(Math.PI * t) * altura;
+    pontos.push({
+      x: (a.x * pa + b.x * pb) * elevacao,
+      y: (a.y * pa + b.y * pb) * elevacao,
+      z: (a.z * pa + b.z * pb) * elevacao,
+    });
+  }
+  return pontos;
+}
+
+// Ângulo entre -PI e PI (para voltar ao Brasil pelo caminho mais curto)
+function anguloCurto(angulo) {
+  return Math.atan2(Math.sin(angulo), Math.cos(angulo));
+}
+
 function EsferaGlobo({ className = "" }) {
   const canvasRef = useRef(null);
 
@@ -98,20 +141,22 @@ function EsferaGlobo({ className = "" }) {
     const costa = linhasDeBase64(COSTA);
     const fronteiras = linhasDeBase64(FRONTEIRAS);
     const grupos = Array.from({ length: NIVEIS_ALFA }, () => []);
+    const arcos = DESTINOS.map((d) => arcoEntre(latLonParaXyz(BRASILIA), latLonParaXyz(d)));
     const brasilia = latLonParaXyz(BRASILIA);
 
     let largura = 0;
     let altura = 0;
     let dpr = 1;
-    // Começa com Brasília virada para a frente
-    let giro = -(BRASILIA.lon * Math.PI) / 180;
+    // Giro que deixa Brasília virada para a frente
+    const GIRO_BRASIL = -(BRASILIA.lon * Math.PI) / 180 + DESLOCAMENTO_BRASIL;
+    let giro = GIRO_BRASIL;
+    let desvioMouse = 0;
     let inclinacao = INCLINACAO_BASE;
     let alvoInclinacao = INCLINACAO_BASE;
-    let velocidade = VELOCIDADE_AUTO;
-    let alvoVelocidade = VELOCIDADE_AUTO;
     let arrasto = null;
     let corPonto = lerRgb("--estrela-sobre-rgb", "200, 200, 200");
     let corDestaque = lerRgb("--estrela-rgb", "255, 122, 0");
+    let fonte = getComputedStyle(document.body).fontFamily || "sans-serif";
     let animacaoId = null;
     let visivel = true;
     let tempo = 0;
@@ -195,19 +240,22 @@ function EsferaGlobo({ className = "" }) {
       grupos.forEach((grupo, nivel) => {
         if (!grupo.length) return;
         const forca = (nivel + 0.5) / NIVEIS_ALFA;
-        const tamanho = 0.7 + forca * 0.8;
+        const tamanho = 0.8 + forca * 0.9;
         ctx.beginPath();
         for (let i = 0; i < grupo.length; i += 2) {
           ctx.moveTo(grupo[i] + tamanho, grupo[i + 1]);
           ctx.arc(grupo[i], grupo[i + 1], tamanho, 0, Math.PI * 2);
         }
-        ctx.fillStyle = `rgba(${corPonto}, ${0.15 + forca * 0.55})`;
+        ctx.fillStyle = `rgba(${corPonto}, ${0.3 + forca * 0.6})`;
         ctx.fill();
       });
 
       // Contorno dos continentes e fronteiras dos países
       desenharLinhas(costa, cx, cy, raio, 0.45, 1);
       desenharLinhas(fronteiras, cx, cy, raio, 0.35, 0.7);
+
+      // Arcos laranja saindo de Brasília
+      desenharArcos(cx, cy, raio);
 
       // Brasília: ponto laranja com um anel pulsando (só quando está na frente)
       const b = projetar(brasilia);
@@ -225,13 +273,93 @@ function EsferaGlobo({ className = "" }) {
         ctx.arc(bx, by, 4, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${corDestaque}, ${forca})`;
         ctx.fill();
+
+        // Etiqueta "Brasília, DF" numa pílula com fundo, para ler sobre o mapa
+        const tamanhoFonte = celular ? 11 : 13;
+        ctx.font = `600 ${tamanhoFonte}px ${fonte}`;
+        ctx.textBaseline = "middle";
+        const larguraTexto = ctx.measureText(ETIQUETA).width;
+        const ex = bx + 12;
+        const ey = by - tamanhoFonte / 2 - 5;
+        const claro = document.documentElement.dataset.theme === "light";
+        ctx.beginPath();
+        ctx.roundRect(ex, ey, larguraTexto + 16, tamanhoFonte + 10, 999);
+        ctx.fillStyle = claro
+          ? `rgba(244, 244, 244, ${0.85 * forca})`
+          : `rgba(10, 10, 10, ${0.8 * forca})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(${corDestaque}, ${0.6 * forca})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = `rgba(${corPonto}, ${forca})`;
+        ctx.fillText(ETIQUETA, ex + 8, by);
       }
+    }
+
+    // Ponto do arco aparece se está na frente ou fora do disco do globo
+    function arcoVisivel(q) {
+      return q.z > 0 || q.x * q.x + q.y * q.y > 1;
+    }
+
+    function desenharArcos(cx, cy, raio) {
+      ctx.lineCap = "round";
+      arcos.forEach((arco, indice) => {
+        const projetados = arco.map(projetar);
+
+        // Arco inteiro, bem fraco
+        ctx.beginPath();
+        let anteriorVisivel = false;
+        for (const q of projetados) {
+          const visivel = arcoVisivel(q);
+          const x = cx + q.x * raio;
+          const y = cy - q.y * raio;
+          if (visivel && anteriorVisivel) ctx.lineTo(x, y);
+          else if (visivel) ctx.moveTo(x, y);
+          anteriorVisivel = visivel;
+        }
+        ctx.strokeStyle = `rgba(${corDestaque}, 0.4)`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Destino: ponto laranja pequeno
+        const fim = projetados[projetados.length - 1];
+        if (fim.z > 0) {
+          ctx.beginPath();
+          ctx.arc(cx + fim.x * raio, cy - fim.y * raio, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${corDestaque}, 0.8)`;
+          ctx.fill();
+        }
+
+        // Brilho que corre de Brasília até o destino (sem animação, não aparece)
+        if (reduzir.matches) return;
+        const progresso =
+          ((tempo + (indice * DURACAO_ARCO) / DESTINOS.length) % DURACAO_ARCO) /
+          DURACAO_ARCO;
+        const cabeca = Math.round(progresso * (PONTOS_ARCO + 12));
+        for (let i = Math.max(1, cabeca - 12); i <= Math.min(cabeca, PONTOS_ARCO); i++) {
+          const q0 = projetados[i - 1];
+          const q1 = projetados[i];
+          if (!arcoVisivel(q0) || !arcoVisivel(q1)) continue;
+          ctx.beginPath();
+          ctx.moveTo(cx + q0.x * raio, cy - q0.y * raio);
+          ctx.lineTo(cx + q1.x * raio, cy - q1.y * raio);
+          ctx.strokeStyle = `rgba(${corDestaque}, ${1 - (cabeca - i) / 12})`;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+      });
+    }
+
+    // Volta suavemente para o Brasil (com um balanço lento e o desvio do mouse)
+    function voltarParaBrasil() {
+      giro = GIRO_BRASIL + anguloCurto(giro - GIRO_BRASIL);
     }
 
     function animar() {
       if (!arrasto) {
-        velocidade += (alvoVelocidade - velocidade) * 0.05;
-        giro += velocidade;
+        const alvoGiro =
+          GIRO_BRASIL + Math.sin(tempo * 0.004) * BALANCO + desvioMouse;
+        giro += (alvoGiro - giro) * 0.04;
       }
       inclinacao += (alvoInclinacao - inclinacao) * 0.05;
       tempo++;
@@ -248,7 +376,7 @@ function EsferaGlobo({ className = "" }) {
       animacaoId = requestAnimationFrame(animar);
     }
 
-    // Mouse sobre a seção: inclina o globo e muda um pouco a velocidade
+    // Mouse sobre a seção: inclina e gira um pouco o globo
     const secao = canvas.parentElement;
     function aoMover(e) {
       const caixa = secao.getBoundingClientRect();
@@ -264,12 +392,12 @@ function EsferaGlobo({ className = "" }) {
         return;
       }
       alvoInclinacao = INCLINACAO_BASE + ny * 0.6;
-      alvoVelocidade = VELOCIDADE_AUTO + nx * 0.006;
+      desvioMouse = nx * 0.6;
     }
     function aoSair() {
       if (arrasto) return;
       alvoInclinacao = INCLINACAO_BASE;
-      alvoVelocidade = VELOCIDADE_AUTO;
+      desvioMouse = 0;
     }
     function aoPressionar(e) {
       // Só arrasta com o mouse; no celular o toque continua rolando a página
@@ -282,6 +410,8 @@ function EsferaGlobo({ className = "" }) {
       if (!arrasto) return;
       arrasto = null;
       secao.classList.remove("arrastando-globo");
+      voltarParaBrasil();
+      alvoInclinacao = INCLINACAO_BASE;
     }
 
     redimensionar();
@@ -295,6 +425,11 @@ function EsferaGlobo({ className = "" }) {
 
     const observadorVisibilidade = new IntersectionObserver(([entrada]) => {
       visivel = entrada.isIntersecting;
+      // Quando a seção aparece, o Brasil já está de frente
+      if (visivel && !arrasto) {
+        giro = GIRO_BRASIL;
+        alvoInclinacao = INCLINACAO_BASE;
+      }
       iniciar();
     });
     observadorVisibilidade.observe(canvas);
@@ -302,6 +437,7 @@ function EsferaGlobo({ className = "" }) {
     const observadorTema = new MutationObserver(() => {
       corPonto = lerRgb("--estrela-sobre-rgb", "200, 200, 200");
       corDestaque = lerRgb("--estrela-rgb", "255, 122, 0");
+      fonte = getComputedStyle(document.body).fontFamily || "sans-serif";
       desenhar();
     });
     observadorTema.observe(document.documentElement, {

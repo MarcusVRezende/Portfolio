@@ -57,6 +57,11 @@
     text-align: left;
 }
 
+/* Selo "Disponível para estágio": usa .selo-status da home (inicio.css) */
+.selo-contatos {
+    margin-bottom: 1.1rem;
+}
+
 /* ---------- Título e texto ---------- */
 
 .titulo-contatos {

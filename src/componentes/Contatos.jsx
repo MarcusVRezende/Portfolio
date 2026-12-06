@@ -8,6 +8,8 @@ import "../styles/contatos.css";
 
 const EMAIL = "marcusviniciusxmvr@gmail.com";
 const ASSUNTO = "Contato pelo portfólio";
+// Selo acima do título (mesmo estilo do selo da home). Deixe "" para esconder.
+const DISPONIBILIDADE = "Disponível para estágio";
 
 const REDES = [
   {
@@ -52,6 +54,12 @@ function Contatos() {
 
       <div className="contatos">
         <div className="conteudo-contatos init-hidden">
+          {DISPONIBILIDADE && (
+            <p className="selo-status selo-contatos">
+              <span className="selo-bolinha" aria-hidden="true" />
+              {DISPONIBILIDADE}
+            </p>
+          )}
           <h2 className="titulo-contatos">
             Vamos <span className="destaque-contatos">conversar</span>?
           </h2>
