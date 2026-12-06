@@ -1,57 +1,87 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jura:wght@300..700&display=swap');
+/*
+  Rodapé (fica dentro da seção Contatos)
+  Linha cinza com um brilho laranja no meio, no lugar do degradê ciano.
+*/
 
 .footer {
-
-    padding: 0px 100px;
-    margin-top: 40px;
-
-    border-top: 2px solid;
-    border-image: linear-gradient(to right, var(--cor-secundaria) 10%, #05A0CA) 1;
-
+    position: relative;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 1.75rem 0 2rem;
+    border-top: 1px solid var(--navbar-borda);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: "inter", sans-serif;
-    width: 100%;
+    gap: 1rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    color: var(--cor-texto-suave);
 }
 
-.texto-footer, .frase-footer   {
-    font-size: 1.3rem;
-    padding-top: 40px;
+/* Brilho laranja no meio da linha */
+.footer::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 30%;
+    right: 30%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--cor-neon), transparent);
+}
+
+.texto-footer,
+.frase-footer {
+    margin: 0;
 }
 
 .icone-footer {
-    color: var(--cor-primaria);
+    color: var(--cor-neon);
+    vertical-align: -2px;
+}
+
+.voltar-topo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.voltar-topo svg {
+    font-size: 0.8em;
+    transition: transform 0.2s ease;
+}
+
+.voltar-topo:hover {
+    color: var(--cor-neon);
+}
+
+.voltar-topo:hover svg {
+    transform: translateY(-3px);
 }
 
 @media (max-width: 800px) {
     .footer {
-        padding: 0px 10px;
-        margin-top: 30px;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+        font-size: 0.85rem;
     }
 
-    .texto-footer, .frase-footer  {
-        font-size: 0.8rem;
-        padding-top: 30px;
+    /* No celular: voltar ao topo primeiro, depois a frase, depois o © */
+    .voltar-topo {
+        order: -1;
+    }
+
+    .texto-footer {
+        order: 1;
     }
 }
 
-@media (max-width: 425px) {
-    .footer {
-        flex-wrap: wrap;
-        padding: 0px 0px;
-        margin-top: 30px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column-reverse;
+@media (prefers-reduced-motion: reduce) {
+    .voltar-topo svg {
+        transition: none;
     }
-    .frase-footer{
-        padding-top: 20px;
-    }
-    .texto-footer {
-        font-size: 0.7rem;
-        padding-top: 0px;
-    }
-}
+}
