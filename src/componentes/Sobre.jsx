@@ -1,5 +1,6 @@
 import { FaGraduationCap, FaBriefcase, FaMapMarkerAlt, FaCode, FaRegFileAlt } from "react-icons/fa";
 import foto from "../assets/Foto-minha.jpg";
+import FundoEstrelas from "./FundoEstrelas";
 import "../styles/sobre.css";
 
 /*
@@ -60,6 +61,13 @@ const LINHA_DO_TEMPO = [
 function Sobre() {
   return (
     <section className="sobre-container" id="sobre">
+      {/* Mesmo fundo interativo da home, com estrelas rosa */}
+      {/* densidade 5000: cerca de um terço das estrelas da home */}
+      <FundoEstrelas
+        variavelCor="--estrela-sobre-rgb"
+        className="fundo-estrelas-sobre"
+        densidade={5000}
+      />
       <div className="sobre">
         <div className="sobre-coluna-perfil init-hidden">
           <div className="moldura-foto">

@@ -9,31 +9,35 @@
 
 .sobre-container {
     position: relative;
+    /* Cria um "andar" próprio: o canvas de estrelas (z-index -1) fica atrás
+       do conteúdo, mas na frente do degradê do céu */
+    isolation: isolate;
+    overflow: hidden;
     color: var(--cor-texto);
     background-color: var(--cor-fundo);
-    /* Três camadas de estrelas com tamanhos de "azulejo" diferentes, para
-       não formar um padrão repetido, e o céu por baixo */
-    background-image:
-        radial-gradient(1.5px 1.5px at 23px 41px, rgba(var(--estrela-rgb), 0.7), transparent 100%),
-        radial-gradient(1px 1px at 130px 95px, rgba(var(--estrela-rgb), 0.5), transparent 100%),
-        radial-gradient(1.2px 1.2px at 67px 160px, rgba(var(--estrela-rgb), 0.6), transparent 100%),
-        radial-gradient(1px 1px at 200px 22px, rgba(var(--estrela-rgb), 0.45), transparent 100%),
-        radial-gradient(1.8px 1.8px at 150px 250px, rgba(var(--estrela-rgb), 0.55), transparent 100%),
-        radial-gradient(1px 1px at 290px 180px, rgba(var(--estrela-rgb), 0.4), transparent 100%),
-        var(--ceu-sobre);
-    background-size:
-        173px 173px,
-        173px 173px,
-        241px 241px,
-        241px 241px,
-        317px 317px,
-        317px 317px,
-        100% 100%;
-    background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+    /* Céu: começa no azul em que a home termina e desce até o roxo */
+    background-image: var(--ceu-sobre);
 
     padding: 120px 6% 100px;
     /* Para a navbar fixa não cobrir o título ao clicar em "Sobre" */
     scroll-margin-top: 70px;
+}
+
+/* Estrelas da Sobre: mesmo canvas da home (estilo .fundo-estrelas em
+   inicio.css), mas sem a máscara lateral da home e com um fade no topo,
+   para emendar sem corte com as estrelas brancas de cima */
+.fundo-estrelas.fundo-estrelas-sobre {
+    opacity: 0.75;
+    /* Começa fraca (igual ao fim das estrelas da home) e ganha força em
+       120px: as brancas vão sumindo e as rosa surgindo, sem linha de corte */
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0, #000 120px);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0, #000 120px);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+}
+
+[data-theme="light"] .fundo-estrelas.fundo-estrelas-sobre {
+    opacity: 0.6;
 }
 
 .sobre {
@@ -42,7 +46,7 @@
     gap: 3rem 4rem;
     /* Foto e texto centralizados um em relação ao outro */
     align-items: center;
-    max-width: 1200px;
+    max-width: 1320px;
     margin: 0 auto;
 }
 
@@ -372,7 +376,8 @@
 @media (min-width: 901px) {
     .sobre-trajetoria .subtitulo-sobre {
         text-align: center;
-        margin-top: 1rem;
+        font-size: 2.2rem;
+        margin: 1.5rem 0 0.5rem;
     }
 
     .linha-do-tempo {
@@ -388,8 +393,11 @@
         top: 50%;
         bottom: auto;
         width: auto;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, var(--cor-secundaria) 8%, var(--cor-primaria) 92%, transparent);
+        height: 3px;
+        /* Mais destacada: cores fortes, opacidade total e um brilho suave */
+        opacity: 1;
+        background: linear-gradient(90deg, transparent, var(--cor-secundaria-forte) 6%, var(--cor-primaria-forte) 94%, transparent);
+        box-shadow: 0 0 12px rgba(255, 0, 221, 0.35), 0 0 18px rgba(30, 196, 242, 0.25);
         transform: scaleX(0);
         transform-origin: left;
     }
@@ -402,8 +410,8 @@
     .marco {
         display: grid;
         grid-template-rows: 1fr 1fr;
-        min-height: 380px;
-        padding: 0 0.75rem;
+        min-height: 460px;
+        padding: 0 0.5rem;
         text-align: center;
     }
 
@@ -431,9 +439,12 @@
         content: "";
         position: absolute;
         left: 50%;
-        width: 1px;
+        width: 2px;
         height: 1rem;
-        background: var(--navbar-borda);
+        background: var(--cor-primaria);
+        opacity: 0.6;
+        /* Centraliza o tracinho no meio da bolinha */
+        transform: translateX(-50%);
         bottom: calc(50% + 8px);
     }
 
@@ -454,13 +465,19 @@
         transform: none;
     }
 
+    .marco-periodo {
+        font-size: 0.95rem;
+    }
+
     .marco-titulo {
-        font-size: 1.02rem;
+        font-size: 1.2rem;
+        margin: 0.35rem 0 0.2rem;
     }
 
     .marco-lugar {
         display: block;
-        font-size: 0.92rem;
+        font-size: 1rem;
+        margin-top: 0.15rem;
     }
 
     .marco-lugar::before {
@@ -468,7 +485,8 @@
     }
 
     .marco-descricao {
-        font-size: 0.9rem;
+        font-size: 0.98rem;
+        margin-top: 0.5rem;
     }
 }
 
