@@ -113,13 +113,32 @@
     outline-offset: 3px;
 }
 
+.navegacao {
+    align-items: center;
+}
+
 .navegacao .nav-link {
+    position: relative;
     font-size: 1.25rem;
     color: var(--cor-texto) !important;
     font-family: 'Inter', sans-serif;
     transition: 0.3s;
     opacity: 80%;
-    margin-left: 2.5rem;
+    padding: 0.25rem 1.25rem !important;
+}
+
+/* Barrinha "|" entre os links (não aparece antes do primeiro) */
+.navegacao .nav-link + .nav-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--cor-primaria), var(--cor-secundaria));
+    opacity: 0.7;
+    pointer-events: none;
 }
 
 .navegacao .nav-link:hover {
@@ -155,4 +174,63 @@
 /* Ponto do logo na cor secundária */
 .logo-ponto {
     color: var(--cor-secundaria);
+}
+
+/*
+  Animação de fundo da navbar
+  ---------------------------
+  ::before: dois brilhos (azul e roxo, mesmas cores do fundo de estrelas)
+  que passam devagar de um lado para o outro.
+  ::after: um feixe de luz que corre pela linha de baixo da navbar.
+  As cores vêm de --navbar-aurora-* em index.css, uma para cada tema.
+*/
+.navbar-container {
+    isolation: isolate;
+}
+
+.navbar-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 25% 140% at 20% 50%, var(--navbar-aurora-azul), transparent 70%),
+        radial-gradient(ellipse 25% 140% at 80% 50%, var(--navbar-aurora-roxo), transparent 70%);
+    background-size: 200% 100%;
+    animation: navbar-aurora 18s ease-in-out infinite alternate;
+}
+
+.navbar-container::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30%;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--cor-primaria), var(--cor-secundaria-forte), transparent);
+    animation: navbar-feixe 6s linear infinite;
+}
+
+@keyframes navbar-aurora {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+@keyframes navbar-feixe {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(340%); }
+}
+
+/* Quem prefere menos movimento vê o brilho parado e sem o feixe */
+@media (prefers-reduced-motion: reduce) {
+    .navbar-container::before {
+        animation: none;
+        background-position: 50% 50%;
+    }
+
+    .navbar-container::after {
+        display: none;
+    }
 }

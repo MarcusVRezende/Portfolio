@@ -24,6 +24,9 @@
   --navbar-fundo: #000000;
   --navbar-borda: #059fca41;
   --menu-mobile-fundo: #1194c4;
+  /* Animação de fundo da navbar: brilhos azul e roxo que passam devagar */
+  --navbar-aurora-azul: rgba(5, 160, 202, 0.28);
+  --navbar-aurora-roxo: rgba(146, 0, 126, 0.3);
 
   --card-fundo: rgba(0, 0, 0, 0.4);
   --caixa-fundo: #000000;
@@ -63,6 +66,8 @@
   --navbar-fundo: rgba(255, 255, 255, 0.92);
   --navbar-borda: rgba(0, 118, 154, 0.3);
   --menu-mobile-fundo: #00769a;
+  --navbar-aurora-azul: rgba(0, 118, 154, 0.16);
+  --navbar-aurora-roxo: rgba(146, 0, 126, 0.12);
 
   --card-fundo: rgba(255, 255, 255, 0.85);
   --caixa-fundo: #ffffff;

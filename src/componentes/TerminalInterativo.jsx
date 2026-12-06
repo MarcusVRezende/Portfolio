@@ -29,7 +29,6 @@ const PERFIL = [
   [["op", "};"]],
 ];
 
-// Comando digitado sozinho quando a página abre
 const COMANDO_INICIAL = "cat marcus.js";
 
 const COMANDOS = {
