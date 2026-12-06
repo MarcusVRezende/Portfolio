@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useIdioma } from "../hooks/useIdioma";
 import "../styles/card-codigo.css";
 import "../styles/terminal.css";
 
@@ -6,100 +7,95 @@ import "../styles/terminal.css";
   Terminal interativo
   -------------------
   O visitante digita comandos (ou clica nos atalhos) e o terminal responde.
-  Para mudar textos ou adicionar comandos, edite o objeto COMANDOS abaixo.
-  Cada comando devolve uma lista de linhas; uma linha pode ser texto ou
-  { texto, link } para virar link clicável, ou { texto, classe } para cor.
+  Os textos ficam em src/idioma/pt.js e en.js; para adicionar comandos,
+  edite criarComandos abaixo.
 */
 
+// Textos do terminal: src/idioma/pt.js e en.js, bloco "terminal"
 const PROJETOS = [
-  { nome: "Pincel Mágico", desc: "site oficial de uma empresa de animação de eventos", link: "https://pincelmagicoanimacoes.com.br" },
-  { nome: "SeLiga", desc: "checagem de notícias (projeto da faculdade)", link: "https://seliga-portal.onrender.com" },
-  { nome: "Recreya", desc: "site institucional em React + Tailwind", link: "https://marcusvrezende.github.io/recreya/" },
+  { nome: "Pincel Mágico", link: "https://pincelmagicoanimacoes.com.br" },
+  { nome: "SeLiga", link: "https://seliga-portal.onrender.com" },
+  { nome: "Recreya", link: "https://marcusvrezende.github.io/recreya/" },
 ];
 
 // Resumo em formato de código, com cores por tipo (classes tk-* em card-codigo.css)
-const PERFIL = [
-  [["kw", "const "], ["var", "marcus"], ["op", " = {"]],
-  [["prop", "  cargo"], ["op", ": "], ["str", '"Dev Full Stack"'], ["op", ","]],
-  [["prop", "  formacao"], ["op", ": "], ["str", '"Engenharia de Software · UnB"'], ["op", ","]],
-  [["prop", "  stack"], ["op", ": ["], ["str", '"React"'], ["op", ", "], ["str", '"JavaScript"'], ["op", ","]],
-  [["str", '          "Java"'], ["op", ", "], ["str", '"Python"'], ["op", ", "], ["str", '"Docker"'], ["op", "],"]],
-  [["prop", "  foco"], ["op", ": "], ["str", '"do zero ao deploy"'], ["op", ","]],
-  [["prop", "  disponivel"], ["op", ": "], ["kw", "true"], ["op", ","]],
-  [["op", "};"]],
-];
+function criarPerfil(p) {
+  return [
+    [["kw", "const "], ["var", "marcus"], ["op", " = {"]],
+    [["prop", `  ${p.cargo}`], ["op", ": "], ["str", `"${p.cargoValor}"`], ["op", ","]],
+    [["prop", `  ${p.formacao}`], ["op", ": "], ["str", `"${p.formacaoValor}"`], ["op", ","]],
+    [["prop", "  stack"], ["op", ": ["], ["str", '"React"'], ["op", ", "], ["str", '"JavaScript"'], ["op", ","]],
+    [["str", '          "Java"'], ["op", ", "], ["str", '"Python"'], ["op", ", "], ["str", '"Docker"'], ["op", "],"]],
+    [["prop", `  ${p.foco}`], ["op", ": "], ["str", `"${p.focoValor}"`], ["op", ","]],
+    [["prop", `  ${p.disponivel}`], ["op", ": "], ["kw", "true"], ["op", ","]],
+    [["op", "};"]],
+  ];
+}
 
 const COMANDO_INICIAL = "cat marcus.js";
 
-const COMANDOS = {
-  perfil: {
-    desc: "resumo em código",
-    run: () => PERFIL.map((tokens) => ({ tokens })),
-  },
-  help: {
-    desc: "lista os comandos",
-    run: () => [
-      "Comandos disponíveis:",
-      ...Object.entries(COMANDOS)
-        .filter(([, c]) => !c.oculto)
-        .map(([nome, c]) => ({ texto: `  ${nome.padEnd(12)} ${c.desc}`, classe: "t-dim" })),
-    ],
-  },
-  sobre: {
-    desc: "quem sou eu",
-    run: () => [
-      "Marcus Rezende, estudante de Engenharia de Software",
-      "na Universidade de Brasília (UnB) e dev Full Stack.",
-      "Hoje focado em front-end: interfaces intuitivas e",
-      "performáticas, do zero ao deploy.",
-    ],
-  },
-  projetos: {
-    desc: "meus projetos",
-    run: () => PROJETOS.flatMap((p, i) => [
-      { texto: `${i + 1}. ${p.nome}`, classe: "t-destaque" },
-      { texto: `   ${p.desc}`, classe: "t-dim" },
-      { texto: `   ${p.link.replace("https://", "")}`, link: p.link },
-    ]),
-  },
-  habilidades: {
-    desc: "tecnologias que uso",
-    run: () => [
-      { texto: "front:  HTML · CSS · JavaScript · React", classe: "t-destaque" },
-      { texto: "back:   Java · Python · C++", classe: "t-destaque" },
-      { texto: "infra:  Docker", classe: "t-destaque" },
-    ],
-  },
-  contato: {
-    desc: "como falar comigo",
-    run: () => [
-      { texto: "email     marcusviniciusxmvr@gmail.com", link: "mailto:marcusviniciusxmvr@gmail.com" },
-      { texto: "github    github.com/MarcusVRezende", link: "https://github.com/MarcusVRezende" },
-      { texto: "linkedin  linkedin.com/in/marcus-vrezende", link: "https://www.linkedin.com/in/marcus-vrezende" },
-      { texto: "insta     @marcus_rezende_", link: "https://www.instagram.com/marcus_rezende_/" },
-    ],
-  },
-  tema: {
-    desc: "alterna tema claro/escuro",
-    run: () => {
-      // Usa o mesmo botão da navbar, assim o ícone dele fica certo
-      document.querySelector(".botao-tema")?.click();
-      return [{ texto: "Tema alterado ✨", classe: "t-ok" }];
+/*
+  Monta os comandos no idioma atual. Os nomes vêm de terminal.nomes
+  (ex.: "sobre" em português, "about" em inglês).
+  Cada comando devolve uma lista de linhas; uma linha pode ser texto ou
+  { texto, link } para virar link clicável, ou { texto, classe } para cor.
+*/
+function criarComandos(t) {
+  const n = t.nomes;
+  const d = t.descricoes;
+  const perfil = () => criarPerfil(t.perfil).map((tokens) => ({ tokens }));
+  const comandos = {
+    [n.perfil]: { desc: d.perfil, run: perfil },
+    help: {
+      desc: d.help,
+      run: () => [
+        t.comandosDisponiveis,
+        ...Object.entries(comandos)
+          .filter(([, c]) => !c.oculto)
+          .map(([nome, c]) => ({ texto: `  ${nome.padEnd(12)} ${c.desc}`, classe: "t-dim" })),
+      ],
     },
-  },
-  clear: { desc: "limpa a tela", run: () => null },
-  "cat marcus.js": { oculto: true, run: () => COMANDOS.perfil.run() },
-  whoami: { oculto: true, run: () => ["visitante 👋 (mas pode me chamar pelo contato)"] },
-  ls: { oculto: true, run: () => [{ texto: "marcus.js  sobre.txt  projetos/  habilidades.md  contato.vcf", classe: "t-destaque" }] },
-  sudo: { oculto: true, run: () => [{ texto: "Permissão negada. Boa tentativa 😄", classe: "t-erro" }] },
-};
-
-const ATALHOS = ["sobre", "projetos", "habilidades", "contato"];
-
-// Aparece depois do resumo inicial
-const DICA = [
-  { texto: "Digite 'help' para ver os comandos ou clique abaixo.", classe: "t-dim" },
-];
+    [n.sobre]: { desc: d.sobre, run: () => t.sobre },
+    [n.projetos]: {
+      desc: d.projetos,
+      run: () => PROJETOS.flatMap((p, i) => [
+        { texto: `${i + 1}. ${p.nome}`, classe: "t-destaque" },
+        { texto: `   ${t.projetos[i]}`, classe: "t-dim" },
+        { texto: `   ${p.link.replace("https://", "")}`, link: p.link },
+      ]),
+    },
+    [n.habilidades]: {
+      desc: d.habilidades,
+      run: () => [
+        { texto: "front:  HTML · CSS · JavaScript · React", classe: "t-destaque" },
+        { texto: "back:   Java · Python · C++", classe: "t-destaque" },
+        { texto: "infra:  Docker", classe: "t-destaque" },
+      ],
+    },
+    [n.contato]: {
+      desc: d.contato,
+      run: () => [
+        { texto: "email     marcusviniciusxmvr@gmail.com", link: "mailto:marcusviniciusxmvr@gmail.com" },
+        { texto: "github    github.com/MarcusVRezende", link: "https://github.com/MarcusVRezende" },
+        { texto: "linkedin  linkedin.com/in/marcus-vrezende", link: "https://www.linkedin.com/in/marcus-vrezende" },
+      ],
+    },
+    [n.tema]: {
+      desc: d.tema,
+      run: () => {
+        // Usa o mesmo botão da navbar, assim o ícone dele fica certo
+        document.querySelector(".botao-tema")?.click();
+        return [{ texto: t.temaAlterado, classe: "t-ok" }];
+      },
+    },
+    clear: { desc: d.clear, run: () => null },
+    [COMANDO_INICIAL]: { oculto: true, run: perfil },
+    whoami: { oculto: true, run: () => [t.whoami] },
+    ls: { oculto: true, run: () => [{ texto: t.ls, classe: "t-destaque" }] },
+    sudo: { oculto: true, run: () => [{ texto: t.sudo, classe: "t-erro" }] },
+  };
+  return comandos;
+}
 
 function Linha({ linha }) {
   if (typeof linha === "string") return <div>{linha}</div>;
@@ -154,6 +150,13 @@ function SaidaAnimada({ linhas, aoAvancar }) {
 }
 
 function TerminalInterativo() {
+  const { t: textos } = useIdioma();
+  const t = textos.terminal;
+  // O componente é recriado ao trocar de idioma (key na Inicio), então
+  // comandos, atalhos e dica ficam fixos enquanto ele existe.
+  const COMANDOS = useMemo(() => criarComandos(t), [t]);
+  const ATALHOS = [t.nomes.sobre, t.nomes.projetos, t.nomes.habilidades, t.nomes.contato];
+  const DICA = useMemo(() => [{ texto: t.dica, classe: "t-dim" }], [t]);
   const [historico, setHistorico] = useState([]);
   const [entrada, setEntrada] = useState("");
   const [comandosUsados, setComandosUsados] = useState([]);
@@ -172,7 +175,7 @@ function TerminalInterativo() {
       setEntrada("");
       setHistorico([
         { tipo: "cmd", texto: COMANDO_INICIAL },
-        { tipo: "saida", linhas: [...COMANDOS.perfil.run(), ...DICA] },
+        { tipo: "saida", linhas: [...COMANDOS[COMANDO_INICIAL].run(), ...DICA] },
       ]);
       autoRef.current = false;
     }
@@ -195,7 +198,7 @@ function TerminalInterativo() {
       clearTimeout(inicio);
       clearInterval(id);
     };
-  }, []);
+  }, [COMANDOS, DICA]);
 
   // Rola para o fim sempre que aparece algo novo (só dentro do terminal)
   const rolarParaFim = useCallback(() => {
@@ -222,7 +225,7 @@ function TerminalInterativo() {
     const comando = COMANDOS[cmd];
     const linhas = comando
       ? comando.run()
-      : [{ texto: `comando não encontrado: ${cmd}. Tente 'help'.`, classe: "t-erro" }];
+      : [{ texto: t.naoEncontrado(cmd), classe: "t-erro" }];
     setHistorico((h) => [...h, { tipo: "cmd", texto: cmd }, { tipo: "saida", linhas }]);
   }
 
@@ -298,7 +301,7 @@ function TerminalInterativo() {
               setEntrada(e.target.value);
             }}
             onKeyDown={aoTeclar}
-            aria-label="Digite um comando do terminal"
+            aria-label={t.campo}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck="false"

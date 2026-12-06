@@ -391,3 +391,67 @@
         transition: none !important;
     }
 }
+
+/* ---------- Botão de idioma (PT | EN) ---------- */
+
+.botao-idioma {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 2px solid var(--cor-primaria);
+    background: transparent;
+    color: var(--cor-primaria);
+    font-family: "Inter", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.botao-idioma span {
+    opacity: 0.45;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.botao-idioma .idioma-ativo {
+    opacity: 1;
+    color: var(--cor-neon);
+}
+
+.botao-idioma .idioma-separador {
+    opacity: 0.35;
+}
+
+.botao-idioma:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--cor-primaria);
+}
+
+.botao-idioma:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
+}
+
+@media (max-width: 425px) {
+    .botao-idioma {
+        height: 40px;
+        padding: 0 10px;
+        font-size: 0.8rem;
+        gap: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .botao-idioma,
+    .botao-idioma span {
+        transition: none;
+    }
+
+    .botao-idioma:hover {
+        transform: none;
+    }
+}

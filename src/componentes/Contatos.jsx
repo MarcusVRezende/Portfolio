@@ -5,11 +5,11 @@ import FundoEstrelas from "./FundoEstrelas";
 import EsferaGlobo from "./EsferaGlobo";
 import Footer from "./Footer";
 import "../styles/contatos.css";
+import { useIdioma } from "../hooks/useIdioma";
 
 const EMAIL = "marcusviniciusxmvr@gmail.com";
-const ASSUNTO = "Contato pelo portfólio";
-// Selo acima do título (mesmo estilo do selo da home). Deixe "" para esconder.
-const DISPONIBILIDADE = "Disponível para estágio";
+// Textos (selo, título, botões, assunto do e-mail) ficam em
+// src/idioma/pt.js e en.js, bloco "contatos". Selo vazio ("") some.
 
 const REDES = [
   {
@@ -25,6 +25,8 @@ const REDES = [
 ];
 
 function Contatos() {
+  const { t: textos } = useIdioma();
+  const t = textos.contatos;
   const [copiado, setCopiado] = useState(false);
 
   async function copiarEmail() {
@@ -54,26 +56,25 @@ function Contatos() {
 
       <div className="contatos">
         <div className="conteudo-contatos init-hidden">
-          {DISPONIBILIDADE && (
+          {t.selo && (
             <p className="selo-status selo-contatos">
               <span className="selo-bolinha" aria-hidden="true" />
-              {DISPONIBILIDADE}
+              {t.selo}
             </p>
           )}
           <h2 className="titulo-contatos">
-            Vamos <span className="destaque-contatos">conversar</span>?
+            {t.titulo[0]}
+            <span className="destaque-contatos">{t.titulo[1]}</span>
+            {t.titulo[2]}
           </h2>
-          <p className="texto-contatos">
-            Estou aberto a oportunidades de estágio e a novos projetos. O jeito
-            mais rápido de falar comigo é por e-mail ou LinkedIn.
-          </p>
+          <p className="texto-contatos">{t.texto}</p>
 
           <div className="botoes-contatos">
             <a
-              href={`mailto:${EMAIL}?subject=${encodeURIComponent(ASSUNTO)}`}
+              href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.assunto)}`}
               className="botao-contato botao-contato-principal"
             >
-              <FaEnvelope aria-hidden="true" /> Enviar e-mail
+              <FaEnvelope aria-hidden="true" /> {t.enviar}
             </a>
             <button
               type="button"
@@ -83,11 +84,11 @@ function Contatos() {
             >
               {copiado ? (
                 <>
-                  <FaCheck aria-hidden="true" /> Copiado!
+                  <FaCheck aria-hidden="true" /> {t.copiado}
                 </>
               ) : (
                 <>
-                  <FaRegCopy aria-hidden="true" /> Copiar e-mail
+                  <FaRegCopy aria-hidden="true" /> {t.copiar}
                 </>
               )}
             </button>
