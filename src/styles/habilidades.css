@@ -1,487 +1,278 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jura:wght@300..700&display=swap');
+/*
+  Seção Habilidades
+  -----------------
+  Fundo: continua o céu de Projetos (mesmas estrelas, sem imagem pesada).
+  Cards por área (front, back, dados, competitiva, ferramentas), cada um
+  com tecnologias e uma linha de onde foi usado. Embaixo, a faixa de
+  tecnologias com ícones que ficam laranja no hover.
+*/
 
 .habilidades-container {
-    margin: 0;
-
-    padding: 40px 0px;
-    padding-bottom: 7%;
-    background-image: url(../assets/fotos-fundos/fundo2.png);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: var(--cor-texto);
-
     background-color: var(--cor-fundo);
+    /* Começa na cor em que Projetos termina, para não ter emenda */
+    background-image: var(--ceu-habilidades);
+    padding: 40px 6% 110px;
+    scroll-margin-top: 70px;
 }
 
-.titulo-habilidades-container {
+.fundo-estrelas.fundo-estrelas-habilidades {
+    opacity: 0.6;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+[data-theme="light"] .fundo-estrelas.fundo-estrelas-habilidades {
+    opacity: 0.48;
+}
+
+.habilidades {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ---------- Título ---------- */
+
+.cabecalho-habilidades {
     text-align: center;
-    padding: 50px;
+    margin-bottom: 3.5rem;
 }
 
 .titulo-habilidades {
     font-family: "Jura", sans-serif;
-    font-size: 4rem;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin: 0 0 0.75rem;
 }
 
-.titulo-descricao {
-    padding-top: 0%;
-    font-family: "inter", sans-serif;
-    font-size: 3.5rem;
-    font-weight: bolder;
+.destaque-habilidades {
+    color: var(--cor-neon);
+}
+
+.subtitulo-habilidades {
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
     color: var(--cor-texto-suave);
+    margin: 0;
 }
 
-.cards-container {
+/* ---------- Cards por área ---------- */
+
+.lista-areas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    /* Os 5 cards lado a lado no computador */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+}
+
+.item-area {
     display: flex;
-    justify-content: center;
-    gap: 2%;
-
-    padding-left: 190px;
-    padding-right: 190px;
-    max-width: 100%;
 }
 
-.cards {
-    color: var(--cor-texto);
-    padding: 20px;
-    background-color: var(--card-fundo);
-    border: 2px solid var(--cor-secundaria);
+/* O "surgir" (init-hidden) fica no <li>; o hover fica no card */
+.card-area {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1.5rem 1.3rem;
     border-radius: 20px;
-    padding-bottom: 0%;
-
-    width: 280px;
-
-    display: flex;
-    flex-direction: column;
-    min-height: 200px;
-
-    box-shadow: 0px 0px 10px var(--cor-secundaria);
+    border: 1px solid var(--navbar-borda);
+    background: var(--card-fundo);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    text-align: left;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.cards:hover {
-    transform: scale(1.03);
-    transition: all 0.5s ease;
-    box-shadow: 0px 0px 20px var(--cor-secundaria);
-
+.card-area:hover {
+    transform: translateY(-6px);
+    border-color: var(--cor-neon);
+    box-shadow: 0 16px 36px var(--sombra-suave);
 }
 
-.cards .card-body {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+.icone-area {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    color: var(--cor-neon);
+    border: 1px solid var(--navbar-borda);
+    margin-bottom: 1rem;
 }
 
-.card-titulo {
-    font-family: "inter", sans-serif;
+.titulo-area {
+    font-family: "Jura", sans-serif;
     font-weight: 700;
     font-size: 1.3rem;
-    text-align: center;
-    opacity: 90%;
+    line-height: 1.25;
+    color: var(--cor-primaria-forte);
+    margin: 0 0 0.7rem;
 }
 
-.card-texto {
-    padding-top: 10px;
-    font-size: 1rem;
-    font-family: "inter", sans-serif;
-    opacity: 80%;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
+/* Com 5 cards lado a lado, "Programação competitiva" quebra em 2 linhas.
+   Reservar 2 linhas para todos os títulos (alinhados embaixo) deixa as
+   frases começando na mesma altura em todos os cards. */
+@media (min-width: 1101px) {
+    .titulo-area {
+        min-height: 2.5em;
+        display: flex;
+        align-items: flex-end;
+    }
 }
 
-.extra-container {
-    display: flex;
-    justify-content: baseline;
+.prova-area {
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--cor-texto-suave);
+    /* Logo abaixo do título: todas as frases começam na mesma altura */
+    margin: 0;
+}
+
+.link-area {
+    display: inline-flex;
     align-items: center;
-    padding-top: 20px;
-    gap: 10%;
+    gap: 0.4rem;
     margin-top: auto;
-
-}
-
-.extra {
-    text-align: center;
-    background-color: var(--cor-secundaria);
-    color: #ffffff;
-    padding: 8px;
-
-    border-radius: 50px;
+    padding-top: 1rem;
+    font-family: "Inter", sans-serif;
     font-size: 0.9rem;
-    border: 1px solid var(--cor-secundaria-forte);
-    opacity: 100%;
-    box-shadow: 0px 0px 10px var(--sombra);
+    font-weight: 600;
+    color: var(--cor-neon);
+    text-decoration: none;
 }
 
-.linguagens-container {
-    padding-top: 3%;
-    padding-left: 190px;
-    padding-right: 190px;
+.link-area svg {
+    font-size: 0.75em;
+    transition: transform 0.2s ease;
 }
 
-.linguagens {
-    background-image: linear-gradient(to right, #059fca56, #92007f56);
-    border: 5px solid linear-gradient(to right, #059fca56, #92007f56);
-
-    box-shadow: 0px 0px 5px var(--cor-secundaria-forte);
-    padding: 40px;
-    border-radius: 30px;
-    border: 2px solid var(--cor-secundaria-forte);
+.link-area:hover svg {
+    transform: translateX(4px);
 }
 
-.linguagens:hover {
-    transform: scale(1.01);
-    transition: all 0.5s ease;
-}
+/* ---------- Faixa de tecnologias ---------- */
 
-.linguagens-titulo {
-    padding: 3%;
+.faixa-tecnologias {
+    margin-top: 3.5rem;
+    padding: 2rem 1.5rem 2.2rem;
+    border-radius: 20px;
+    border: 1px solid var(--navbar-borda);
+    background: var(--card-fundo);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     text-align: center;
-    font-family: "inter", sans-serif;
-    font-size: 2.4rem;
-    font-weight: 800;
-    opacity: 90%;
 }
 
-.linguagens-lista {
+.titulo-tecnologias {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin: 0 0 1.6rem;
+}
+
+.lista-tecnologias {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    background-color: var(--caixa-fundo);
-    border-radius: 30px;
-    padding: 0px;
-    border: 2px solid #853a7b;
-    box-shadow: 0px 0px 10px var(--cor-secundaria-forte);
+    gap: 1.5rem 2.25rem;
 }
 
-.descricao {
-    display: flex;
-    gap: 7%;
-    justify-content: center;
-    align-items: center;
-    border-radius: 30px;
-    padding: 40px;
-}
-
-.icone-container {
+.tecnologia {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
+    gap: 0.5rem;
+    min-width: 64px;
 }
 
-.icone-descricao {
-    font-size: 0.9rem;
-
+.icone-tecnologia {
+    font-size: 2.6rem;
+    color: var(--cor-texto);
+    transition: color 0.25s ease, transform 0.25s ease;
 }
 
-.icone-html,
-.icone-css,
-.icone-js,
-.icone-react,
-.icone-docker,
-.icone-java,
-.icone-python,
-.icone-cpp {
-    width: 70px;
-    height: 70px;
+.nome-tecnologia {
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    color: var(--cor-texto-suave);
+    transition: color 0.25s ease;
 }
 
-.icone-html:hover,
-.icone-css:hover,
-.icone-js:hover,
-.icone-react:hover,
-.icone-docker:hover,
-.icone-java:hover,
-.icone-python:hover,
-.icone-cpp:hover {
-    transform: scale(1.18);
-    transition: all 0.8s ease;
-    animation: alternate;
+.tecnologia:hover .icone-tecnologia {
+    color: var(--cor-neon);
+    transform: translateY(-4px);
 }
 
-.icone-html:hover {
-    color: #E34C26;
+.tecnologia:hover .nome-tecnologia {
+    color: var(--cor-texto);
 }
 
-.icone-css:hover {
-    color: #3498db;
-}
+/* ---------- Telas médias e celular ---------- */
 
-.icone-js:hover {
-    color: #F7DF1E;
-}
-
-.icone-react:hover {
-    color: #61DBFB;
-}
-
-.icone-docker:hover {
-    color: #1D63ED;
-}
-
-.icone-java:hover {
-    color: #ED8B00;
-}
-
-.icone-python:hover {
-    color: #4B8BBE;
-}
-
-.icone-cpp:hover {
-    color: #1D63ED;
-}
-
-@media (max-width: 1024px) {
-    .cards-container {
-        flex-wrap: wrap;
+@media (max-width: 1100px) {
+    .lista-areas {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .cards-container {
-        gap: 2%;
-
-        padding-left: 0px;
-        padding-right: 0px;
+    /* Último card ocupa a linha toda quando sobra sozinho */
+    .item-area:last-child {
+        grid-column: 1 / -1;
     }
+}
 
-    .cards {
-
-        padding: 10px;
-        width: 220px;
-        display: flex;
-    }
-
-    .card-titulo {
-        font-size: 1.1rem;
-        padding-top: 5px;
-    }
-
-    .card-texto {
-        padding-top: 20px;
-        font-size: 0.9rem;
-    }
-
-    .extra-container {
-        padding-top: 20px;
-        gap: 10%;
-        margin-top: auto;
-    }
-
-    .extra {
-        text-align: center;
-        padding: 10px;
-        font-size: 0.8rem;
-
-    }
-
-    .linguagens-container {
-        padding-top: 5%;
-        padding-left: 40px;
-        padding-right: 40px;
-    }
-
-    .descricao {
-        gap: 5%;
-
-    }
+@media (max-width: 652px) {
     .habilidades-container {
-        padding-bottom: 80px;
+        padding: 40px 5% 80px;
     }
 
-}
-
-@media (max-width: 768px) {
-
-
-    .cards-container {
-        gap: 20px 20px;
+    .cabecalho-habilidades {
+        margin-bottom: 2.5rem;
     }
 
-    .cards {
-        padding: 15px;
-        width: 280px;
-
+    .lista-areas {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
     }
 
-    .card-titulo {
-        font-size: 1.5rem;
-        padding-top: 5px;
+    .item-area:last-child {
+        grid-column: auto;
     }
 
-    .card-texto {
-        padding-top: 20px;
-        font-size: 1rem;
+    .faixa-tecnologias {
+        margin-top: 2.5rem;
+        padding: 1.6rem 1rem 1.8rem;
     }
 
-
-    .linguagens-container {
-        padding-top: 5%;
-        padding-left: 90px;
-        padding-right: 90px;
+    .lista-tecnologias {
+        gap: 1.25rem 1.5rem;
     }
 
-    .descricao {
-        padding-top: 40px;
-        gap: 5%;
-        flex-wrap: wrap;
-    }
-
-    .linguagens-titulo {
-        font-size: 2.1rem;
-        padding-bottom: 40px;
-    }
-
-}
-
-@media (max-width: 579px) {
-
-    .titulo-habilidades {
-        font-size: 3.5rem;
-
-    }
-
-    .titulo-descricao {
-        font-size: 2rem;
-
-    }
-
-    .cards-container {
-        padding: 0px;
-        gap: 10px 10px;
-    }
-
-    .cards {
-        padding: 5px;
-        width: 185px;
-
-    }
-
-    .card-titulo {
-        font-size: 1rem;
-        padding-top: 0px;
-    }
-
-    .card-texto {
-        padding-top: 10px;
-        font-size: 0.7rem;
-    }
-
-    .extra-container {
-        padding-top: 10px;
-        gap: 5%;
-    }
-
-    .extra {
-        padding: 5px;
-        font-size: 0.8rem;
-    }
-
-
-    .linguagens-container {
-        padding-top: 5%;
-        padding-left: 30px;
-        padding-right: 30px;
-    }
-
-    .descricao {
-        padding-top: 40px;
-        gap: 5%;
-        flex-wrap: wrap;
-        padding: 25px;
-    }
-
-    .linguagens-titulo {
-        padding: 0px;
-        font-size: 1.4rem;
-        padding-bottom: 20px;
-    }
-
-    .icone-html,
-    .icone-css,
-    .icone-js,
-    .icone-react,
-    .icone-docker,
-    .icone-java,
-    .icone-python,
-    .icone-cpp {
-        width: 45px;
-        height: 45px;
+    .icone-tecnologia {
+        font-size: 2.2rem;
     }
 }
 
-@media (max-width: 375px) {
-    .titulo-habilidades {
-        font-size: 2.6rem;
+@media (prefers-reduced-motion: reduce) {
+    .card-area,
+    .icone-tecnologia {
+        transition: none;
     }
 
-    .cards-container {
-        padding: 0px;
-        gap: 5px 5px;
+    .card-area:hover,
+    .tecnologia:hover .icone-tecnologia {
+        transform: none;
     }
-
-    .cards {
-        padding: 5px;
-        width: 150px;
-    }
-
-    .card-titulo {
-        font-size: 1rem;
-        padding-top: 0px;
-    }
-
-    .card-texto {
-        padding-top: 10px;
-        font-size: 0.7rem;
-    }
-
-    .extra-container {
-        padding-top: 10px;
-        gap: 5%;
-        margin-left: -5%;
-    }
-
-    .extra {
-        padding: 5px;
-        font-size: 0.65rem;
-    }
-
-    .descricao {
-        padding-top: 0px;
-        gap: 5%;
-        flex-wrap: wrap;
-        padding: 10px;
-    }
-
-    .linguagens-titulo {
-        font-size: 1.1rem;
-        
-    }
-    .linguagens-lista{
-        padding: 20px;
-    }
-
-
-    .icone-html,
-    .icone-css,
-    .icone-js,
-    .icone-react,
-    .icone-docker,
-    .icone-java,
-    .icone-python,
-    .icone-cpp {
-        width: 40px;
-        height: 40px;
-    }
-}
-/* Tema claro: sem a imagem de galáxia, com um degradê suave */
-[data-theme="light"] .habilidades-container {
-    background-image: linear-gradient(135deg, #f0e3d2, #f2eadb);
 }
