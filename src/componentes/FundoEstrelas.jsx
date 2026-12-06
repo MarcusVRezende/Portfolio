@@ -15,14 +15,25 @@ const DENSIDADE = 1800; // px² por estrela
 const MAX_ESTRELAS = 650;
 const VELOCIDADE = 0.5; // quanto maior, mais rápido as estrelas se movem (era 0.1)
 
-function lerCorEstrela() {
+function lerCorEstrela(variavelCor) {
   const valor = getComputedStyle(document.documentElement)
-    .getPropertyValue("--estrela-rgb")
+    .getPropertyValue(variavelCor)
     .trim();
   return valor || "255, 255, 255";
 }
 
-function FundoEstrelas() {
+/*
+  Props (opcionais):
+  - variavelCor: variável CSS com a cor das estrelas em "r, g, b". A home usa
+    --estrela-rgb; a seção Sobre usa --estrela-sobre-rgb (rosa).
+  - className: classe extra para ajustar o canvas em cada seção.
+  - densidade: px² por estrela. Maior = menos estrelas (padrão DENSIDADE).
+*/
+function FundoEstrelas({
+  variavelCor = "--estrela-rgb",
+  className = "",
+  densidade = DENSIDADE,
+}) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -35,7 +46,7 @@ function FundoEstrelas() {
     let largura = 0;
     let altura = 0;
     let estrelas = [];
-    let corEstrela = lerCorEstrela();
+    let corEstrela = lerCorEstrela(variavelCor);
     let animacaoId = null;
     let visivel = true;
     const mouse = { x: null, y: null };
@@ -55,7 +66,7 @@ function FundoEstrelas() {
     function ajustarQuantidade() {
       const desejada = Math.min(
         MAX_ESTRELAS,
-        Math.round((largura * altura) / DENSIDADE),
+        Math.round((largura * altura) / densidade),
       );
       while (estrelas.length < desejada) estrelas.push(novaEstrela());
       if (estrelas.length > desejada) estrelas.length = desejada;
@@ -191,7 +202,7 @@ function FundoEstrelas() {
 
     // Atualiza as cores quando o tema muda
     const observadorTema = new MutationObserver(() => {
-      corEstrela = lerCorEstrela();
+      corEstrela = lerCorEstrela(variavelCor);
       desenhar(false);
     });
     observadorTema.observe(document.documentElement, {
@@ -214,9 +225,15 @@ function FundoEstrelas() {
       observadorTema.disconnect();
       reduzirMovimento.removeEventListener("change", mudarMovimento);
     };
-  }, []);
+  }, [variavelCor, densidade]);
 
-  return <canvas ref={canvasRef} className="fundo-estrelas" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className={`fundo-estrelas ${className}`.trim()}
+      aria-hidden="true"
+    />
+  );
 }
 
 export default FundoEstrelas;

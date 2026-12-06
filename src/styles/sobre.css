@@ -1,294 +1,557 @@
-@import url('https://fonts.googleapis.com/css2?family=Jura:wght@300..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jura:wght@300..700&display=swap');
+/*
+  Seção Sobre
+  -----------
+  Fundo: o mesmo céu em degradê da home, com estrelas paradas desenhadas só
+  com CSS (sem imagem pesada). As cores vêm de index.css, então segue o tema.
+  Layout: duas colunas no computador (perfil | texto e trajetória) e uma
+  coluna no celular.
+*/
 
 .sobre-container {
-    background-image: url('../assets/fotos-fundos/fundo2.png');
+    position: relative;
+    /* Cria um "andar" próprio: o canvas de estrelas (z-index -1) fica atrás
+       do conteúdo, mas na frente do degradê do céu */
+    isolation: isolate;
+    overflow: hidden;
     color: var(--cor-texto);
     background-color: var(--cor-fundo);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    /* Céu: começa no azul em que a home termina e desce até o roxo */
+    background-image: var(--ceu-sobre);
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 120px 6% 100px;
+    /* Para a navbar fixa não cobrir o título ao clicar em "Sobre" */
+    scroll-margin-top: 70px;
+}
 
-    padding: 0px;
+/* Estrelas da Sobre: mesmo canvas da home (estilo .fundo-estrelas em
+   inicio.css), mas sem a máscara lateral da home e com um fade no topo,
+   para emendar sem corte com as estrelas brancas de cima */
+.fundo-estrelas.fundo-estrelas-sobre {
+    opacity: 0.75;
+    /* Começa fraca (igual ao fim das estrelas da home) e ganha força em
+       120px: as brancas vão sumindo e as rosa surgindo, sem linha de corte */
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0, #000 120px);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0, #000 120px);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+}
+
+[data-theme="light"] .fundo-estrelas.fundo-estrelas-sobre {
+    opacity: 0.6;
 }
 
 .sobre {
-
-    flex-direction: column;
-    display: flex;
-    padding: 60px;
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: 3rem 4rem;
+    /* Foto e texto centralizados um em relação ao outro */
+    align-items: center;
+    max-width: 1320px;
+    margin: 0 auto;
 }
+
+/* ---------- Coluna da esquerda: foto e fatos ---------- */
+
+.sobre-coluna-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Borda em degradê: o fundo da moldura é o degradê e a foto fica por cima,
+   com um respiro (padding) que vira a "borda" */
+.moldura-foto {
+    /* Largura e altura iguais e fixas: com só aspect-ratio, a altura da foto
+       (retrato) esticava a moldura e ela virava uma oval */
+    --tamanho-foto: min(260px, 65vw);
+    width: var(--tamanho-foto);
+    height: var(--tamanho-foto);
+    flex: none;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+    box-shadow: 0 0 30px rgba(5, 160, 202, 0.25), 0 0 60px rgba(146, 0, 126, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.moldura-foto:hover {
+    transform: scale(1.03) rotate(-1deg);
+    box-shadow: 0 0 40px rgba(5, 160, 202, 0.4), 0 0 80px rgba(146, 0, 126, 0.25);
+}
+
+.foto-sobre {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 4px solid var(--cor-fundo);
+}
+
+.fatos-sobre {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.fato {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: var(--card-fundo);
+    border: 1px solid var(--navbar-borda);
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.fato:hover {
+    transform: translateY(-3px);
+    border-color: var(--cor-primaria);
+}
+
+.fato-icone {
+    color: var(--cor-primaria);
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.fato-titulo {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.25;
+}
+
+.fato-detalhe {
+    font-size: 0.82rem;
+    color: var(--cor-texto-apagado);
+}
+
+/* Tags da stack e botão do CV, embaixo dos fatos rápidos */
+.stack-sobre {
+    margin-top: 1.5rem;
+}
+
+.stack-rotulo {
+    display: block;
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cor-texto-apagado);
+    margin-bottom: 0.6rem;
+}
+
+.stack-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.stack-tag {
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--navbar-borda);
+    background: var(--card-fundo);
+    color: var(--cor-texto);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.stack-tag:hover {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.botao-cv-sobre {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+    box-shadow: 0 6px 18px rgba(146, 0, 126, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-cv-sobre:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(146, 0, 126, 0.35);
+}
+
+/* ---------- Coluna da direita: texto e trajetória ---------- */
 
 .titulo-sobre {
     font-family: "Jura", sans-serif;
     font-weight: 700;
-    font-size: 4rem;
-    padding: 20px;
-    padding-left: 0px;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin: 0 0 1.25rem;
 }
 
-.frase {
-    padding: 0px 0px;
-    font-size: 3.3rem;
-    width: 90%;
-    font-weight: 500;
-    color: var(--cor-primaria);
-    line-height: 1.2;
+.destaque-sobre {
+    background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .texto-sobre {
+    font-family: "Inter", sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: left;
+    max-width: 62ch;
+}
+
+.texto-sobre p {
+    margin-bottom: 1rem;
+}
+
+.subtitulo-sobre {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
     font-size: 1.5rem;
-    width: 85%;
-    text-align: justify;
+    color: var(--cor-primaria);
+    margin: 2.25rem 0 1.25rem;
 }
 
-.sessao-foto {
-    flex: 1;
-    display: flex;
-    margin-top: 40%;
-
-}
-
-.foto-sobre {
-    width: 100%;
-    margin-left: -10%;
-    border-radius: 50%;
-    border: 2px solid var(--cor-primaria);
-    box-shadow: 0px 0px 25px #0000002d;
+/* Linha vertical em degradê com uma bolinha em cada marco */
+.linha-do-tempo {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
     position: relative;
 }
 
-.foto-sobre:hover {
-    transform: scale(1.05);
-    transition: all 0.3s ease;
-    box-shadow: 0px 0px 15px var(--cor-primaria);
-
+.linha-do-tempo::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--cor-secundaria), var(--cor-primaria));
+    opacity: 0.6;
 }
 
-.conteudo-sobre {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    /* FAZ A FOTO SUBIR: Alinha tudo pelo topo */
-    gap: 0px;
+.marco {
+    position: relative;
+    padding-bottom: 1.5rem;
 }
 
-.conteudo-texto-sobre {
-    flex: 2.0;
-    margin-top: 2%;
+.marco:last-child {
+    padding-bottom: 0;
 }
 
-
-@media (max-width: 1024px) {
-
-    .sobre {
-        display: flex;
-        padding: 20px 50px;
-    }
-
-    .titulo-sobre {
-        font-size: 3rem;
-        padding: 20px;
-        padding-left: 0px;
-        padding-top: 70px;
-    }
-
-    .frase {
-        padding: 0px 0px;
-        font-size: 2.5rem;
-        width: 100%;
-
-    }
-
-    .texto-sobre {
-        font-size: 1.14rem;
-        width: 100%;
-        text-align: justify;
-    }
-
-    .sessao-foto {
-        margin-top: 55%;
-
-    }
-
-    .foto-sobre {
-        width: 80%;
-        margin-left: 18%;
-    }
+.marco::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.75rem + 1px);
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cor-fundo);
+    border: 2px solid var(--cor-primaria);
 }
 
-@media (max-width: 768px) {
-
-    .sobre {
-        display: flex;
-        padding: 20px 50px;
-    }
-
-
-    .frase {
-        padding: 0px 0px;
-        font-size: 1.5rem;
-        width: 200%;
-    }
-
-    .texto-sobre {
-        font-size: 1.1rem;
-        width: 140%;
-        text-align: justify;
-    }
-
-    .sessao-foto {
-        margin-top: 65%;
-    }
-
-    .foto-sobre {
-        width: 65%;
-        margin-left: 40%;
-    }
+/* O marco atual pulsa, como o selo "Aberto a novas oportunidades" da home */
+.marco-atual::before {
+    background: var(--cor-primaria);
+    box-shadow: 0 0 0 4px rgba(5, 160, 202, 0.2);
+    animation: marco-pulso 2s ease-in-out infinite;
 }
 
-
-
-@media (max-width: 470px) {
-
-
-    .titulo-sobre {
-        font-weight: 700;
-        font-size: 2.1rem;
-        padding: 20px;
-        padding-left: 0px;
-        width: 150%;
-    }
-    .texto-sobre {
-        margin-left: 0%;
-
-        padding: 7px;
-        font-size: 1.1rem;
-        width: 260%;
-    }
-
-    .sobre {
-        display: flex;
-        padding: 80px 25px;
-    }
-
-
-    .frase {
-        padding: 0px;
-        font-size: 1.8rem;
-        width: 140%;
-    }
-
-
-    .sessao-foto {
-        margin-top: 20%;
-    }
-
-    .foto-sobre {
-        width: 70%;
-        margin-left: 30%;
-    }
+@keyframes marco-pulso {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(5, 160, 202, 0.25); }
+    50% { box-shadow: 0 0 0 8px rgba(5, 160, 202, 0); }
 }
-@media (max-width: 405px) {
-    .texto-sobre {
-        margin-left: 5%;
 
-        padding: 2px;
-        font-size: 1.1rem;
-        width: 220%;
-    }
+.marco-periodo {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cor-secundaria-forte);
 }
-@media (max-width: 375px) {
 
+[data-theme="light"] .marco-periodo {
+    color: var(--cor-secundaria);
+}
 
-    .titulo-sobre {
-        font-weight: 700;
+.marco-titulo {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0.2rem 0 0.25rem;
+}
+
+.marco-lugar {
+    font-weight: 400;
+    color: var(--cor-texto-apagado);
+}
+
+/* Separador "·" entre o título e o lugar (some no computador, onde o lugar
+   fica na linha de baixo) */
+.marco-lugar::before {
+    content: "· ";
+}
+
+.marco-descricao {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--cor-texto-apagado);
+    margin: 0;
+}
+
+/*
+  Trajetória surgindo um marco por vez
+  ------------------------------------
+  Quando a lista entra na tela, o App.jsx coloca a classe init-hidden-off
+  nela. A linha vertical cresce de cima para baixo e cada marco aparece
+  depois do anterior (--ordem vem do Sobre.jsx: 0, 1, 2...).
+*/
+.linha-do-tempo.init-hidden {
+    /* A lista em si não some; quem anima são os marcos */
+    opacity: 1;
+    transform: none;
+}
+
+.linha-do-tempo::before {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1.6s ease-in-out;
+}
+
+.linha-do-tempo.init-hidden-off::before {
+    transform: scaleY(1);
+}
+
+.linha-do-tempo .marco {
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition-delay: calc(var(--ordem, 0) * 400ms + 150ms);
+}
+
+.linha-do-tempo.init-hidden-off .marco {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/*
+  Trajetória na largura toda
+  --------------------------
+  No computador (a partir de 901px) vira uma linha horizontal: os marcos
+  ficam alternados acima e abaixo da linha, com a bolinha em cima dela.
+  No celular continua a linha vertical definida acima.
+*/
+.sobre-trajetoria {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 901px) {
+    .sobre-trajetoria .subtitulo-sobre {
+        text-align: center;
         font-size: 2.2rem;
-        padding: 15px;
-        padding-left: 0px;
+        margin: 1.5rem 0 0.5rem;
+    }
+
+    .linha-do-tempo {
+        display: grid;
+        grid-template-columns: repeat(var(--total-marcos, 5), 1fr);
+        padding: 0;
+    }
+
+    /* Linha horizontal no meio, crescendo da esquerda para a direita */
+    .linha-do-tempo::before {
+        left: 0;
+        right: 0;
+        top: 50%;
+        bottom: auto;
+        width: auto;
+        height: 3px;
+        /* Mais destacada: cores fortes, opacidade total e um brilho suave */
+        opacity: 1;
+        background: linear-gradient(90deg, transparent, var(--cor-secundaria-forte) 6%, var(--cor-primaria-forte) 94%, transparent);
+        box-shadow: 0 0 12px rgba(255, 0, 221, 0.35), 0 0 18px rgba(30, 196, 242, 0.25);
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    .linha-do-tempo.init-hidden-off::before {
+        transform: scaleX(1);
+    }
+
+    /* Cada marco ocupa duas metades: acima e abaixo da linha */
+    .marco {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        min-height: 460px;
+        padding: 0 0.5rem;
+        text-align: center;
+    }
+
+    .marco-conteudo {
+        grid-row: 1;
+        align-self: end;
+        padding-bottom: 1.6rem;
+    }
+
+    .marco:nth-child(even) .marco-conteudo {
+        grid-row: 2;
+        align-self: start;
+        padding-bottom: 0;
+        padding-top: 1.6rem;
+    }
+
+    .marco::before {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    /* Tracinho ligando a bolinha ao texto */
+    .marco::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        width: 2px;
+        height: 1rem;
+        background: var(--cor-primaria);
+        opacity: 0.6;
+        /* Centraliza o tracinho no meio da bolinha */
+        transform: translateX(-50%);
+        bottom: calc(50% + 8px);
+    }
+
+    .marco:nth-child(even)::after {
+        bottom: auto;
+        top: calc(50% + 8px);
+    }
+
+    .linha-do-tempo .marco {
+        transform: translateY(12px);
+    }
+
+    .linha-do-tempo .marco:nth-child(even) {
+        transform: translateY(-12px);
+    }
+
+    .linha-do-tempo.init-hidden-off .marco {
+        transform: none;
+    }
+
+    .marco-periodo {
+        font-size: 0.95rem;
+    }
+
+    .marco-titulo {
+        font-size: 1.2rem;
+        margin: 0.35rem 0 0.2rem;
+    }
+
+    .marco-lugar {
+        display: block;
+        font-size: 1rem;
+        margin-top: 0.15rem;
+    }
+
+    .marco-lugar::before {
+        content: none;
+    }
+
+    .marco-descricao {
+        font-size: 0.98rem;
+        margin-top: 0.5rem;
+    }
+}
+
+/* ---------- Tablet e celular ---------- */
+
+@media (max-width: 900px) {
+    .sobre-container {
+        padding: 100px 6% 70px;
     }
 
     .sobre {
-        padding: 80px 15px;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
     }
 
-
-    .frase {
-        padding: 5px;
-        font-size: 1.5rem;
-        width: 140%;
+    .sobre-coluna-perfil {
+        position: static;
+        max-width: 460px;
+        margin: 0 auto;
     }
 
-    .texto-sobre {
-        padding: 10px;
-        font-size: 1rem;
-        width: 230%;
-    }
-
-    .sessao-foto {
-        margin-top: 15%;
-    }
-
-    .foto-sobre {
-        width: 70%;
-        margin-left: 30%;
-    }
-
-}
-@media (max-width: 356px) {
-
-
-
-    .texto-sobre {
-        padding: 10px;
-        font-size: 1rem;
-        width: 220%;
-    }
-
-    .sessao-foto {
-        margin-top: 30%;
-    }
-
-}
-
-@media (max-width: 333px) {
-    .sobre {
-        padding: 100px 15px;
-        padding-bottom: 40px;
+    /* Título vem antes da foto no celular */
+    .sobre-coluna-texto {
+        display: contents;
     }
 
     .titulo-sobre {
-        font-size: 2rem;
-        width: 170%;
+        order: -1;
+        text-align: center;
+        margin-bottom: 0;
     }
+}
 
-    .frase {
-        padding: 5px;
-        font-size: 1.2rem;
-        width: 130%;
+@media (max-width: 480px) {
+    .sobre-container {
+        padding: 90px 5% 60px;
     }
 
     .texto-sobre {
-        padding: 10px;
-        font-size: 0.8rem;
-        width: 250%;
+        font-size: 1.02rem;
     }
 
-    .sessao-foto {
-        margin-top: 20%;
+    .fato {
+        padding: 0.75rem 0.8rem;
     }
 
-    .foto-sobre {
-        width: 70%;
-        margin-left: 28%;
+    .fato-titulo {
+        font-size: 0.88rem;
     }
-
 }
-/* Tema claro: sem a imagem de galáxia, com um degradê suave */
-[data-theme="light"] .sobre-container {
-    background-image: linear-gradient(135deg, #f2eadb, #ecdfdc);
+
+@media (prefers-reduced-motion: reduce) {
+    .marco-atual::before {
+        animation: none;
+    }
+
+    .linha-do-tempo::before,
+    .linha-do-tempo .marco {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .moldura-foto,
+    .fato {
+        transition: none;
+    }
 }
