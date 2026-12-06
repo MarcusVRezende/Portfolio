@@ -290,5 +290,5 @@
 }
 /* Tema claro: sem a imagem de galáxia, com um degradê suave */
 [data-theme="light"] .sobre-container {
-    background-image: linear-gradient(135deg, #f5f7fb, #f3e8f3);
+    background-image: linear-gradient(135deg, #f2eadb, #ecdfdc);
 }

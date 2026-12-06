@@ -16,8 +16,8 @@
 }
 
 [data-theme="light"] {
-  --codigo-fundo: rgba(255, 255, 255, 0.92);
-  --codigo-barra: #f3f4fa;
+  --codigo-fundo: rgba(250, 245, 235, 0.94);
+  --codigo-barra: #ece3d2;
   --codigo-borda: rgba(70, 82, 160, 0.22);
   --codigo-brilho: rgba(70, 82, 160, 0.18);
   --codigo-texto: #24292f;

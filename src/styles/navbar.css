@@ -1,21 +1,39 @@
 @import url('https://fonts.googleapis.com/css2?family=Jura:wght@300..700&display=swap');
 
+/*
+  Menu do celular
+  ---------------
+  Fica sempre montado no celular e só aparece com a classe "show": desce
+  e aparece com um fade, e os links entram um depois do outro (--atraso
+  vem do NavBar.jsx). As cores seguem o tema pelas variáveis de index.css.
+*/
 .mobile-menu-dropdown {
     display: none;
     flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0 1.25rem;
     background-color: var(--menu-mobile-fundo);
+    backdrop-filter: blur(12px);
     position: fixed;
-    top: 90px;
+    top: var(--navbar-altura, 90px);
     left: 0;
     width: 100%;
-    border-top: 2px solid var(--cor-secundaria);
-    align-items: center;
+    border-bottom: 1px solid var(--navbar-borda);
+    box-shadow: 0 12px 24px var(--sombra-suave);
     z-index: 5;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s, top 0.3s ease;
 }
 
-/* Classe 'show' que é ativada pelo React */
 .mobile-menu-dropdown.show {
-    display: flex !important;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s, top 0.3s ease;
 }
 
 .mobile-menu-icon {
@@ -29,14 +47,46 @@
 }
 
 .nav-link-mobile {
-
-    padding: 10px;
+    position: relative;
+    padding: 10px 1.5rem;
     font-family: "Jura", sans-serif;
     font-weight: 800;
     font-size: 1.1rem;
-    color: white;
-
+    color: var(--cor-texto);
     text-decoration: none;
+
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, color 0.2s ease;
+}
+
+.mobile-menu-dropdown.show .nav-link-mobile {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: var(--atraso, 0ms);
+}
+
+.nav-link-mobile:hover,
+.nav-link-mobile.ativo {
+    color: var(--cor-primaria);
+}
+
+/* Mesmo sublinhado em degradê do desktop, no link da seção atual */
+.nav-link-mobile::after {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-link-mobile.ativo::after {
+    transform: scaleX(1);
 }
 
 
@@ -50,7 +100,7 @@
     max-width: 100% !important;
     background-color: var(--navbar-fundo) !important;
     backdrop-filter: blur(8px);
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
     overflow: hidden !important;
     position: fixed !important;
     top: 0 !important;
@@ -143,7 +193,57 @@
 
 .navegacao .nav-link:hover {
     color: var(--cor-primaria-hover) !important;
-    /* O azul vibrante do teu gradiente */
+    opacity: 1;
+}
+
+/* Sublinhado em degradê que cresce do centro no hover e fica no link ativo */
+.navegacao .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    pointer-events: none;
+}
+
+.navegacao .nav-link:hover::after,
+.navegacao .nav-link:focus-visible::after,
+.navegacao .nav-link.ativo::after {
+    transform: scaleX(1);
+}
+
+/* Link da seção que está na tela */
+.navegacao .nav-link.ativo {
+    color: var(--cor-primaria) !important;
+    opacity: 1;
+}
+
+/*
+  Navbar ao rolar
+  ---------------
+  Depois do topo da página ela fica mais baixa, translúcida e desfocada,
+  deixando o conteúdo aparecer por trás. --navbar-altura acompanha para o
+  menu do celular abrir logo abaixo dela.
+*/
+.navbar-completo {
+    --navbar-altura: 90px;
+}
+
+.navbar-completo.rolada {
+    --navbar-altura: 70px;
+}
+
+.navbar-completo.rolada .navbar-container {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    background-color: var(--navbar-fundo-rolada) !important;
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 6px 20px var(--sombra-suave);
 }
 
 @media (max-width: 768px) {
@@ -154,6 +254,10 @@
 
     .mobile-menu-icon {
         display: block;
+    }
+
+    .mobile-menu-dropdown {
+        display: flex;
     }
 
     .navbar-acoes {
@@ -223,6 +327,35 @@
     to { transform: translateX(340%); }
 }
 
+/*
+  Tema claro: no creme, brilho colorido vira mancha. Aqui a navbar usa a
+  mesma cor do céu do topo e a animação é um reflexo de luz suave que
+  atravessa a barra de tempos em tempos, como luz batendo em papel.
+  A linha de baixo vira um degradê azul e roxo fixo, com o feixe por cima.
+*/
+[data-theme="light"] .navbar-container {
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--navbar-borda) 20%, rgba(146, 0, 126, 0.22) 80%, transparent) 1;
+}
+
+[data-theme="light"] .navbar-container::before {
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 250, 240, 0.75) 50%, transparent 60%);
+    background-size: 300% 100%;
+    background-position: -50% 0;
+    animation: navbar-reflexo 9s ease-in-out infinite;
+}
+
+[data-theme="light"] .navbar-container::after {
+    height: 1px;
+    opacity: 0.7;
+    background: linear-gradient(90deg, transparent, var(--cor-primaria), var(--cor-secundaria), transparent);
+}
+
+@keyframes navbar-reflexo {
+    0% { background-position: -50% 0; }
+    45%, 100% { background-position: 150% 0; }
+}
+
 /* Quem prefere menos movimento vê o brilho parado e sem o feixe */
 @media (prefers-reduced-motion: reduce) {
     .navbar-container::before {
@@ -232,5 +365,17 @@
 
     .navbar-container::after {
         display: none;
+    }
+
+    [data-theme="light"] .navbar-container::before {
+        animation: none;
+        background: none;
+    }
+
+    .mobile-menu-dropdown,
+    .nav-link-mobile,
+    .navbar-container,
+    .navegacao .nav-link::after {
+        transition: none !important;
     }
 }

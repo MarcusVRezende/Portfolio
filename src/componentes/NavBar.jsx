@@ -1,24 +1,87 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
-import "../styles/navbar.css"; // Verifique se o nome do arquivo está em minúsculo ou maiúsculo
-import { FaBars, FaTimes } from 'react-icons/fa';
+import "../styles/navbar.css";
+import { FaBars, FaTimes } from "react-icons/fa";
 import BotaoTema from "./BotaoTema";
+
+// Links da navbar. O id é o id da seção na página.
+const LINKS = [
+  { id: "sobre", texto: "Sobre" },
+  { id: "projetos", texto: "Projetos" },
+  { id: "habilidades", texto: "Habilidades" },
+  { id: "contatos", texto: "Contatos" },
+];
+
+// A partir de quantos pixels rolados a navbar encolhe
+const LIMITE_ROLAGEM = 40;
+
+/*
+  Descobre qual seção está na tela: é a última seção cujo topo já passou
+  de 40% da altura da janela. No fim da página, marca a última seção
+  (Contatos costuma ser baixa e nunca chega nesse ponto).
+*/
+function secaoVisivel() {
+  const linha = window.innerHeight * 0.4;
+  const noFim =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  if (noFim) return LINKS[LINKS.length - 1].id;
+
+  let atual = "";
+  LINKS.forEach(({ id }) => {
+    const secao = document.getElementById(id);
+    if (secao && secao.getBoundingClientRect().top <= linha) atual = id;
+  });
+  return atual;
+}
 
 function NavBar() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [rolou, setRolou] = useState(false);
+  const [ativo, setAtivo] = useState("");
 
-  const alterarMenu = () => {
-    setMenuAberto(!menuAberto);
-  };
+  // Encolhe a navbar e atualiza o link ativo enquanto a pessoa rola
+  useEffect(() => {
+    let agendado = false;
 
-  const fecharMenu = () => {
-    setMenuAberto(false);
-  };
+    const atualizar = () => {
+      agendado = false;
+      setRolou(window.scrollY > LIMITE_ROLAGEM);
+      setAtivo(secaoVisivel());
+    };
+
+    const aoRolar = () => {
+      if (!agendado) {
+        agendado = true;
+        window.requestAnimationFrame(atualizar);
+      }
+    };
+
+    atualizar();
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    window.addEventListener("resize", aoRolar);
+    return () => {
+      window.removeEventListener("scroll", aoRolar);
+      window.removeEventListener("resize", aoRolar);
+    };
+  }, []);
+
+  // Fecha o menu do celular com Esc
+  useEffect(() => {
+    if (!menuAberto) return undefined;
+    const aoTeclar = (evento) => {
+      if (evento.key === "Escape") setMenuAberto(false);
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, [menuAberto]);
+
+  const alterarMenu = () => setMenuAberto((aberto) => !aberto);
+  const fecharMenu = () => setMenuAberto(false);
 
   return (
-    <Navbar fixed="top" className="navbar-completo">
+    <Navbar fixed="top" className={`navbar-completo ${rolou ? "rolada" : ""}`}>
       <Container className="navbar-container">
         <Navbar.Brand href="#home" aria-label="Marcus Rezende, voltar ao início">
           MR<span className="logo-ponto">.</span>
@@ -26,10 +89,16 @@ function NavBar() {
 
         {/* Menu Desktop */}
         <Nav className="navegacao">
-          <Nav.Link href="#sobre">Sobre</Nav.Link>
-          <Nav.Link href="#projetos">Projetos</Nav.Link>
-          <Nav.Link href="#habilidades">Habilidades</Nav.Link>
-          <Nav.Link href="#contatos">Contatos</Nav.Link>
+          {LINKS.map(({ id, texto }) => (
+            <Nav.Link
+              key={id}
+              href={`#${id}`}
+              className={ativo === id ? "ativo" : ""}
+              aria-current={ativo === id ? "location" : undefined}
+            >
+              {texto}
+            </Nav.Link>
+          ))}
         </Nav>
 
         <div className="navbar-acoes">
@@ -40,6 +109,8 @@ function NavBar() {
             className="mobile-menu-icon"
             onClick={alterarMenu}
             aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+            aria-controls="menu-celular"
           >
             {menuAberto ? <FaTimes /> : <FaBars />}
           </button>
@@ -47,14 +118,26 @@ function NavBar() {
       </Container>
 
       {/* Menu Mobile Dropdown */}
-      <div className={`mobile-menu-dropdown ${menuAberto ? "show" : ""}`}>
-        <a href="#sobre" className="nav-link-mobile" onClick={fecharMenu}>Sobre</a>
-        <a href="#projetos" className="nav-link-mobile" onClick={fecharMenu}>Projetos</a>
-        <a href="#habilidades" className="nav-link-mobile" onClick={fecharMenu}>Habilidades</a>
-        <a href="#contatos" className="nav-link-mobile" onClick={fecharMenu}>Contatos</a>
+      <div
+        id="menu-celular"
+        className={`mobile-menu-dropdown ${menuAberto ? "show" : ""}`}
+        inert={menuAberto ? undefined : true}
+      >
+        {LINKS.map(({ id, texto }, indice) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className={`nav-link-mobile ${ativo === id ? "ativo" : ""}`}
+            aria-current={ativo === id ? "location" : undefined}
+            style={{ "--atraso": `${indice * 60}ms` }}
+            onClick={fecharMenu}
+          >
+            {texto}
+          </a>
+        ))}
       </div>
     </Navbar>
   );
 }
 
-export default NavBar;
+export default NavBar;
