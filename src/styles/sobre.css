@@ -39,8 +39,9 @@
 .sobre {
     display: grid;
     grid-template-columns: minmax(260px, 1fr) 2fr;
-    gap: 4rem;
-    align-items: start;
+    gap: 3rem 4rem;
+    /* Foto e texto centralizados um em relação ao outro */
+    align-items: center;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -51,16 +52,18 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
-    position: sticky;
-    top: 110px;
+    gap: 1.5rem;
 }
 
 /* Borda em degradê: o fundo da moldura é o degradê e a foto fica por cima,
    com um respiro (padding) que vira a "borda" */
 .moldura-foto {
-    width: min(280px, 70vw);
-    aspect-ratio: 1;
+    /* Largura e altura iguais e fixas: com só aspect-ratio, a altura da foto
+       (retrato) esticava a moldura e ela virava uma oval */
+    --tamanho-foto: min(260px, 65vw);
+    width: var(--tamanho-foto);
+    height: var(--tamanho-foto);
+    flex: none;
     padding: 5px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
@@ -126,6 +129,71 @@
 .fato-detalhe {
     font-size: 0.82rem;
     color: var(--cor-texto-apagado);
+}
+
+/* Tags da stack e botão do CV, embaixo dos fatos rápidos */
+.stack-sobre {
+    margin-top: 1.5rem;
+}
+
+.stack-rotulo {
+    display: block;
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cor-texto-apagado);
+    margin-bottom: 0.6rem;
+}
+
+.stack-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.stack-tag {
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--navbar-borda);
+    background: var(--card-fundo);
+    color: var(--cor-texto);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.stack-tag:hover {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.botao-cv-sobre {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+    box-shadow: 0 6px 18px rgba(146, 0, 126, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-cv-sobre:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(146, 0, 126, 0.35);
 }
 
 /* ---------- Coluna da direita: texto e trajetória ---------- */
@@ -242,6 +310,12 @@
     color: var(--cor-texto-apagado);
 }
 
+/* Separador "·" entre o título e o lugar (some no computador, onde o lugar
+   fica na linha de baixo) */
+.marco-lugar::before {
+    content: "· ";
+}
+
 .marco-descricao {
     font-size: 0.98rem;
     line-height: 1.55;
@@ -282,6 +356,120 @@
 .linha-do-tempo.init-hidden-off .marco {
     opacity: 1;
     transform: translateX(0);
+}
+
+/*
+  Trajetória na largura toda
+  --------------------------
+  No computador (a partir de 901px) vira uma linha horizontal: os marcos
+  ficam alternados acima e abaixo da linha, com a bolinha em cima dela.
+  No celular continua a linha vertical definida acima.
+*/
+.sobre-trajetoria {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 901px) {
+    .sobre-trajetoria .subtitulo-sobre {
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    .linha-do-tempo {
+        display: grid;
+        grid-template-columns: repeat(var(--total-marcos, 5), 1fr);
+        padding: 0;
+    }
+
+    /* Linha horizontal no meio, crescendo da esquerda para a direita */
+    .linha-do-tempo::before {
+        left: 0;
+        right: 0;
+        top: 50%;
+        bottom: auto;
+        width: auto;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--cor-secundaria) 8%, var(--cor-primaria) 92%, transparent);
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    .linha-do-tempo.init-hidden-off::before {
+        transform: scaleX(1);
+    }
+
+    /* Cada marco ocupa duas metades: acima e abaixo da linha */
+    .marco {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        min-height: 380px;
+        padding: 0 0.75rem;
+        text-align: center;
+    }
+
+    .marco-conteudo {
+        grid-row: 1;
+        align-self: end;
+        padding-bottom: 1.6rem;
+    }
+
+    .marco:nth-child(even) .marco-conteudo {
+        grid-row: 2;
+        align-self: start;
+        padding-bottom: 0;
+        padding-top: 1.6rem;
+    }
+
+    .marco::before {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    /* Tracinho ligando a bolinha ao texto */
+    .marco::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        width: 1px;
+        height: 1rem;
+        background: var(--navbar-borda);
+        bottom: calc(50% + 8px);
+    }
+
+    .marco:nth-child(even)::after {
+        bottom: auto;
+        top: calc(50% + 8px);
+    }
+
+    .linha-do-tempo .marco {
+        transform: translateY(12px);
+    }
+
+    .linha-do-tempo .marco:nth-child(even) {
+        transform: translateY(-12px);
+    }
+
+    .linha-do-tempo.init-hidden-off .marco {
+        transform: none;
+    }
+
+    .marco-titulo {
+        font-size: 1.02rem;
+    }
+
+    .marco-lugar {
+        display: block;
+        font-size: 0.92rem;
+    }
+
+    .marco-lugar::before {
+        content: none;
+    }
+
+    .marco-descricao {
+        font-size: 0.9rem;
+    }
 }
 
 /* ---------- Tablet e celular ---------- */

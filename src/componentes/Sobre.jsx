@@ -1,4 +1,4 @@
-import { FaGraduationCap, FaBriefcase, FaMapMarkerAlt, FaRocket } from "react-icons/fa";
+import { FaGraduationCap, FaBriefcase, FaMapMarkerAlt, FaCode, FaRegFileAlt } from "react-icons/fa";
 import foto from "../assets/Foto-minha.jpg";
 import "../styles/sobre.css";
 
@@ -14,8 +14,13 @@ const FATOS = [
   { icone: FaGraduationCap, titulo: "Eng. de Software", detalhe: "UnB · 7º semestre concluído" },
   { icone: FaBriefcase, titulo: "Estágio em TI/Dados", detalhe: "ANTAQ" },
   { icone: FaMapMarkerAlt, titulo: "Brasília", detalhe: "DF, Brasil" },
-  { icone: FaRocket, titulo: "3 projetos", detalhe: "neste portfólio" },
+  { icone: FaCode, titulo: "Full Stack", detalhe: "React + Python" },
 ];
+
+// Tecnologias que aparecem embaixo dos fatos rápidos (do CV)
+const STACK = ["React", "JavaScript", "Python", "SQL", "Java", "Docker", "Git"];
+
+const CV_URL = `${import.meta.env.BASE_URL}cv.pdf`;
 
 // Da mais antiga para a mais recente, para mostrar a evolução
 const LINHA_DO_TEMPO = [
@@ -75,6 +80,7 @@ function Sobre() {
               </li>
             ))}
           </ul>
+
         </div>
 
         <div className="sobre-coluna-texto">
@@ -99,19 +105,46 @@ function Sobre() {
             </p>
           </div>
 
+          <div className="stack-sobre init-hidden">
+            <span className="stack-rotulo">Stack principal</span>
+            <ul className="stack-tags">
+              {STACK.map((tecnologia) => (
+                <li className="stack-tag" key={tecnologia}>
+                  {tecnologia}
+                </li>
+              ))}
+            </ul>
+            <a
+              className="botao-cv-sobre"
+              href={CV_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaRegFileAlt aria-hidden="true" /> Ver CV completo
+            </a>
+          </div>
+        </div>
+
+        {/* Trajetória na largura toda: horizontal no computador, vertical no celular */}
+        <div className="sobre-trajetoria">
           <h3 className="subtitulo-sobre">Minha trajetória</h3>
-          <ol className="linha-do-tempo init-hidden">
+          <ol
+            className="linha-do-tempo init-hidden"
+            style={{ "--total-marcos": LINHA_DO_TEMPO.length }}
+          >
             {LINHA_DO_TEMPO.map((item, indice) => (
               <li
                 className={`marco ${item.atual ? "marco-atual" : ""}`}
                 key={item.titulo}
                 style={{ "--ordem": indice }}
               >
-                <span className="marco-periodo">{item.periodo}</span>
-                <h4 className="marco-titulo">
-                  {item.titulo} <span className="marco-lugar">· {item.lugar}</span>
-                </h4>
-                <p className="marco-descricao">{item.descricao}</p>
+                <div className="marco-conteudo">
+                  <span className="marco-periodo">{item.periodo}</span>
+                  <h4 className="marco-titulo">
+                    {item.titulo} <span className="marco-lugar">{item.lugar}</span>
+                  </h4>
+                  <p className="marco-descricao">{item.descricao}</p>
+                </div>
               </li>
             ))}
           </ol>
