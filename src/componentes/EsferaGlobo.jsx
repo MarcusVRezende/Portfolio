@@ -1,21 +1,29 @@
 import { useEffect, useRef } from "react";
+import {
+  TOTAL_PONTOS,
+  PASSO_GRAUS,
+  TERRA,
+  COSTA,
+  FRONTEIRAS,
+} from "./dadosGlobo";
 
 /*
   Esfera interativa (globo de pontos)
   -----------------------------------
-  Um globo feito de pontos que gira devagar. O mouse inclina o globo e
-  muda um pouco a velocidade; dá para arrastar para girar. Um ponto
-  laranja pulsa em Brasília.
+  Um globo que gira devagar: os continentes são feitos de pontos e as
+  linhas desenham a costa e as fronteiras dos países (dados em
+  dadosGlobo.js). O mouse inclina o globo e muda um pouco a velocidade;
+  dá para arrastar para girar. Um ponto laranja pulsa no Distrito Federal.
   As cores vêm das variáveis CSS do tema:
   - --estrela-sobre-rgb: pontos do globo (cinza claro / cinza escuro)
-  - --estrela-rgb: destaque laranja (Brasília e alguns pontos)
+  - --estrela-rgb: destaque laranja (Brasília)
   Pausa quando sai da tela e fica parado com "reduzir movimento".
 */
 
-const QUANTIDADE_PONTOS = 700;
 const VELOCIDADE_AUTO = 0.0025; // radianos por quadro
 const INCLINACAO_BASE = -0.3; // inclina para mostrar mais o hemisfério sul
 const BRASILIA = { lat: -15.79, lon: -47.88 };
+const NIVEIS_ALFA = 6; // pontos agrupados por transparência (mais rápido)
 
 function lerRgb(variavel, padrao) {
   const valor = getComputedStyle(document.documentElement)
@@ -24,23 +32,49 @@ function lerRgb(variavel, padrao) {
   return valor || padrao;
 }
 
-// Pontos distribuídos de forma uniforme (espiral de Fibonacci)
-function pontosNaEsfera(n) {
-  const pontos = [];
+function bytesDeBase64(texto) {
+  const binario = atob(texto);
+  const bytes = new Uint8Array(binario.length);
+  for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+  return bytes;
+}
+
+// Pontos da espiral de Fibonacci que caem em terra
+function pontosDeTerra() {
+  const bits = bytesDeBase64(TERRA);
   const anguloDourado = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < n; i++) {
-    const y = 1 - (i / (n - 1)) * 2;
+  const pontos = [];
+  for (let i = 0; i < TOTAL_PONTOS; i++) {
+    if (!(bits[i >> 3] & (1 << (i & 7)))) continue;
+    const y = 1 - (i / (TOTAL_PONTOS - 1)) * 2;
     const raio = Math.sqrt(1 - y * y);
     const theta = anguloDourado * i;
-    pontos.push({
-      x: Math.cos(theta) * raio,
-      y,
-      z: Math.sin(theta) * raio,
-      // ~4% dos pontos em laranja, para dar vida ao globo
-      destaque: Math.random() < 0.04,
-    });
+    pontos.push({ x: Math.cos(theta) * raio, y, z: Math.sin(theta) * raio });
   }
   return pontos;
+}
+
+// Linhas (costa ou fronteiras) como listas de pontos 3D
+function linhasDeBase64(texto) {
+  const bytes = bytesDeBase64(texto);
+  const dados = new DataView(bytes.buffer);
+  const linhas = [];
+  let pos = 0;
+  while (pos < bytes.length) {
+    const quantidade = dados.getUint16(pos, true);
+    let lon = dados.getInt16(pos + 2, true);
+    let lat = dados.getInt16(pos + 4, true);
+    pos += 6;
+    const linha = [latLonParaXyz({ lat: lat * PASSO_GRAUS, lon: lon * PASSO_GRAUS })];
+    for (let i = 1; i < quantidade; i++) {
+      lon += dados.getInt8(pos);
+      lat += dados.getInt8(pos + 1);
+      pos += 2;
+      linha.push(latLonParaXyz({ lat: lat * PASSO_GRAUS, lon: lon * PASSO_GRAUS }));
+    }
+    linhas.push(linha);
+  }
+  return linhas;
 }
 
 function latLonParaXyz({ lat, lon }) {
@@ -60,7 +94,10 @@ function EsferaGlobo({ className = "" }) {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const pontos = pontosNaEsfera(QUANTIDADE_PONTOS);
+    const pontos = pontosDeTerra();
+    const costa = linhasDeBase64(COSTA);
+    const fronteiras = linhasDeBase64(FRONTEIRAS);
+    const grupos = Array.from({ length: NIVEIS_ALFA }, () => []);
     const brasilia = latLonParaXyz(BRASILIA);
 
     let largura = 0;
@@ -89,17 +126,46 @@ function EsferaGlobo({ className = "" }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    // Senos e cossenos do quadro atual (calculados uma vez por quadro)
+    let cg = 1;
+    let sg = 0;
+    let ci = 1;
+    let si = 0;
+    function prepararRotacao() {
+      cg = Math.cos(giro);
+      sg = Math.sin(giro);
+      ci = Math.cos(inclinacao);
+      si = Math.sin(inclinacao);
+    }
+
     function projetar(p) {
       // Giro em torno do eixo Y e depois inclinação em torno do eixo X
-      const cg = Math.cos(giro);
-      const sg = Math.sin(giro);
       const x1 = p.x * cg + p.z * sg;
       const z1 = -p.x * sg + p.z * cg;
-      const ci = Math.cos(inclinacao);
-      const si = Math.sin(inclinacao);
       const y2 = p.y * ci - z1 * si;
       const z2 = p.y * si + z1 * ci;
       return { x: x1, y: y2, z: z2 };
+    }
+
+    // Desenha só os trechos que estão na metade da frente do globo
+    function desenharLinhas(linhas, cx, cy, raio, alfa, espessura) {
+      ctx.beginPath();
+      for (const linha of linhas) {
+        let anteriorNaFrente = false;
+        for (const p of linha) {
+          const q = projetar(p);
+          const naFrente = q.z > 0;
+          const x = cx + q.x * raio;
+          const y = cy - q.y * raio;
+          if (naFrente && anteriorNaFrente) ctx.lineTo(x, y);
+          else if (naFrente) ctx.moveTo(x, y);
+          anteriorNaFrente = naFrente;
+        }
+      }
+      ctx.strokeStyle = `rgba(${corPonto}, ${alfa})`;
+      ctx.lineWidth = espessura;
+      ctx.lineJoin = "round";
+      ctx.stroke();
     }
 
     function desenhar() {
@@ -116,19 +182,32 @@ function EsferaGlobo({ className = "" }) {
       ctx.lineWidth = 1;
       ctx.stroke();
 
+      prepararRotacao();
+
+      // Continentes: pontos da frente, mais fortes e maiores no centro
+      for (const grupo of grupos) grupo.length = 0;
       for (const p of pontos) {
         const q = projetar(p);
-        // z de -1 (atrás) a 1 (frente): pontos de trás mais fracos e menores
-        const profundidade = (q.z + 1) / 2;
-        const alfa = 0.08 + profundidade * 0.7;
-        const tamanho = 0.6 + profundidade * 1.3;
-        ctx.beginPath();
-        ctx.arc(cx + q.x * raio, cy - q.y * raio, tamanho, 0, Math.PI * 2);
-        ctx.fillStyle = p.destaque
-          ? `rgba(${corDestaque}, ${alfa})`
-          : `rgba(${corPonto}, ${alfa})`;
-        ctx.fill();
+        if (q.z <= 0) continue;
+        const nivel = Math.min(NIVEIS_ALFA - 1, Math.floor(q.z * NIVEIS_ALFA));
+        grupos[nivel].push(cx + q.x * raio, cy - q.y * raio);
       }
+      grupos.forEach((grupo, nivel) => {
+        if (!grupo.length) return;
+        const forca = (nivel + 0.5) / NIVEIS_ALFA;
+        const tamanho = 0.7 + forca * 0.8;
+        ctx.beginPath();
+        for (let i = 0; i < grupo.length; i += 2) {
+          ctx.moveTo(grupo[i] + tamanho, grupo[i + 1]);
+          ctx.arc(grupo[i], grupo[i + 1], tamanho, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = `rgba(${corPonto}, ${0.15 + forca * 0.55})`;
+        ctx.fill();
+      });
+
+      // Contorno dos continentes e fronteiras dos países
+      desenharLinhas(costa, cx, cy, raio, 0.45, 1);
+      desenharLinhas(fronteiras, cx, cy, raio, 0.35, 0.7);
 
       // Brasília: ponto laranja com um anel pulsando (só quando está na frente)
       const b = projetar(brasilia);
