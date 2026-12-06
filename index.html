@@ -2,32 +2,93 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    
-    <link rel="icon" type="image/x-icon" href="/assets/favicon-PSjRS2b7.ico">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
 
-    <title>Marcus Rezende | Portfolio</title>
-
-    <meta name="description" content="Portfólio de Marcus Rezende - Desenvolvedor Web Design & Desenvolvimento" />
-    <meta name="keywords" content="Desenvolvedor Web, React, Front-end, Web Design, Marcus Rezende, Portfólio, JavaScript" />
+    <!-- Título e descrição (aparecem no Google) -->
+    <title>Marcus Rezende | Desenvolvedor de Software</title>
+    <meta
+      name="description"
+      content="Portfólio de Marcus Rezende, estudante de Engenharia de Software na UnB e estagiário de TI e dados na ANTAQ. Projetos web, dados e programação competitiva."
+    />
     <meta name="author" content="Marcus Rezende" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://marcusrezende.com/" />
 
+    <!-- Ícones e cor da barra do navegador no celular -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Prévia ao compartilhar o link (LinkedIn, WhatsApp, Facebook...) -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://marcusvrezende.github.io/Portfolio/" />
-    <meta property="og:title" content="Marcus Rezende | Desenvolvedor Front-End" />
-    <meta property="og:description" content="Conheça meus projetos e habilidades em desenvolvimento web moderno." />
-    <meta property="og:image" content="https://github.com/MarcusVRezende/Portfolio/blob/main/src/assets/foto-print.png" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Marcus Rezende" />
+    <meta property="og:url" content="https://marcusrezende.com/" />
+    <meta property="og:title" content="Marcus Rezende | Desenvolvedor de Software" />
+    <meta
+      property="og:description"
+      content="Estudante de Engenharia de Software na UnB. Veja meus projetos, habilidades e como falar comigo."
+    />
+    <meta property="og:image" content="https://marcusrezende.com/og-imagem.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Página inicial do portfólio de Marcus Rezende" />
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Marcus Rezende | Desenvolvedor Front-End" />
-    <meta property="twitter:description" content="Conheça meus projetos e habilidades em desenvolvimento web moderno." />
-  <script type="module" crossorigin src="/assets/index-CzrBQe1m.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-VWrZ72n2.css">
-</head>
+    <!-- Prévia no X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Marcus Rezende | Desenvolvedor de Software" />
+    <meta
+      name="twitter:description"
+      content="Estudante de Engenharia de Software na UnB. Veja meus projetos, habilidades e como falar comigo."
+    />
+    <meta name="twitter:image" content="https://marcusrezende.com/og-imagem.jpg" />
+    <meta name="twitter:image:alt" content="Página inicial do portfólio de Marcus Rezende" />
+
+    <!-- Dados estruturados: ajudam o Google a entender quem é a pessoa do site -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Marcus Rezende",
+        "url": "https://marcusrezende.com/",
+        "image": "https://marcusrezende.com/og-imagem.jpg",
+        "jobTitle": "Estudante de Engenharia de Software",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidade de Brasília"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Brasília",
+          "addressRegion": "DF",
+          "addressCountry": "BR"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/marcus-vrezende",
+          "https://github.com/MarcusVRezende",
+          "https://codeforces.com/profile/Marcolino"
+        ]
+      }
+    </script>
+
+    <script>
+      // Aplica o tema antes da página aparecer (evita piscar no tema errado)
+      (function () {
+        try {
+          var t = localStorage.getItem("tema");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CaoqXw1A.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C7ehxY2B.css">
   </head>
   <body>
-    <div id="root"></div>
+    <noscript>Este site precisa de JavaScript para funcionar.</noscript>
+    <div id="root"></div>
   </body>
 </html>
