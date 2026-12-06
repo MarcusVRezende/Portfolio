@@ -483,5 +483,5 @@
 }
 /* Tema claro: sem a imagem de galáxia, com um degradê suave */
 [data-theme="light"] .habilidades-container {
-    background-image: linear-gradient(135deg, #f3e8f3, #f5f7fb);
+    background-image: linear-gradient(135deg, #ecdfdc, #f2eadb);
 }

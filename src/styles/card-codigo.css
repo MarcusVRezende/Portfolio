@@ -1,0 +1,99 @@
+/* Janela estilo editor usada pelo terminal do topo: cores por tema,
+   barra com as bolinhas e cores de sintaxe (tk-*). */
+:root,
+[data-theme="dark"] {
+  --codigo-fundo: rgba(8, 10, 38, 0.82);
+  --codigo-barra: rgba(255, 255, 255, 0.04);
+  --codigo-borda: rgba(5, 160, 202, 0.35);
+  --codigo-brilho: rgba(5, 160, 202, 0.25);
+  --codigo-texto: #d6deeb;
+  --codigo-numero: rgba(214, 222, 235, 0.3);
+  --tk-kw: #c792ea;
+  --tk-var: #82aaff;
+  --tk-prop: #7fdbca;
+  --tk-str: #ecc48d;
+  --tk-op: #d6deeb;
+}
+
+[data-theme="light"] {
+  --codigo-fundo: rgba(250, 245, 235, 0.94);
+  --codigo-barra: #ece3d2;
+  --codigo-borda: rgba(70, 82, 160, 0.22);
+  --codigo-brilho: rgba(70, 82, 160, 0.18);
+  --codigo-texto: #24292f;
+  --codigo-numero: rgba(36, 41, 47, 0.55);
+  --tk-kw: #92007e;
+  --tk-var: #0550ae;
+  --tk-prop: #00769a;
+  --tk-str: #0a7a3e;
+  --tk-op: #24292f;
+}
+
+.card-codigo {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 16px;
+  border: 1px solid var(--codigo-borda);
+  background: var(--codigo-fundo);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 40px var(--codigo-brilho), 0 20px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  cursor: default;
+  transform: perspective(1000px) rotateY(-6deg);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.card-codigo:hover {
+  transform: perspective(1000px) rotateY(0deg);
+  box-shadow: 0 0 55px var(--codigo-brilho), 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.card-codigo-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--codigo-barra);
+  border-bottom: 1px solid var(--codigo-borda);
+}
+
+.bolinha {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.bolinha.vermelha { background: #ff5f57; }
+.bolinha.amarela { background: #febc2e; }
+.bolinha.verde { background: #28c840; }
+
+.card-codigo-arquivo {
+  margin-left: 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: var(--codigo-numero);
+}
+
+.tk-kw { color: var(--tk-kw); }
+.tk-var { color: var(--tk-var); }
+.tk-prop { color: var(--tk-prop); }
+.tk-str { color: var(--tk-str); }
+.tk-op { color: var(--tk-op); }
+
+/* Usado pelo cursor do subtítulo (inicio.css) */
+@keyframes piscar {
+  50% { opacity: 0; }
+}
+
+@media (max-width: 1024px) {
+  .card-codigo {
+    transform: none;
+  }
+  .card-codigo:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-codigo, .card-codigo:hover { transition: none; }
+}

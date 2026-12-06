@@ -23,7 +23,12 @@
 
   --navbar-fundo: #000000;
   --navbar-borda: #059fca41;
-  --menu-mobile-fundo: #1194c4;
+  /* Navbar depois de rolar: translúcida, deixa as estrelas aparecerem */
+  --navbar-fundo-rolada: rgba(2, 2, 20, 0.72);
+  --menu-mobile-fundo: rgba(2, 2, 20, 0.96);
+  /* Animação de fundo da navbar: brilhos azul e roxo que passam devagar */
+  --navbar-aurora-azul: rgba(5, 160, 202, 0.28);
+  --navbar-aurora-roxo: rgba(146, 0, 126, 0.3);
 
   --card-fundo: rgba(0, 0, 0, 0.4);
   --caixa-fundo: #000000;
@@ -39,40 +44,54 @@
   /* Fundo de estrelas do topo */
   --ceu: linear-gradient(to bottom, #02021e, #08104d);
   --estrela-rgb: 255, 255, 255;
+  /* Opacidade das estrelas (1 = total) e brilho escuro atrás do título */
+  --estrelas-opacidade: 0.5;
+  --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(2, 2, 30, 0.85) 0%, rgba(2, 2, 30, 0.5) 50%, transparent 100%);
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  --cor-fundo: #f5f7fb;
-  --cor-texto: #14142b;
-  --cor-texto-suave: #5b6075;
-  --cor-texto-apagado: rgba(20, 20, 43, 0.55);
+  /* Tons creme: menos branco, mais quente e confortável para os olhos */
+  --cor-fundo: #f2eadb;
+  --cor-texto: #1f1a24;
+  --cor-texto-suave: #665c4f;
+  --cor-texto-apagado: rgba(31, 26, 36, 0.55);
 
-  --cor-primaria: #0287ab;
-  --cor-primaria-forte: #0278a0;
-  --cor-primaria-hover: #00a3cc;
+  /* Azul um pouco mais escuro que no tema escuro, para ter contraste no fundo claro */
+  --cor-primaria: #00769a;
+  --cor-primaria-forte: #00698a;
+  --cor-primaria-hover: #0091bd;
   --cor-secundaria: #92007e;
   --cor-secundaria-forte: #c4009f;
   --cor-secundaria-escura: #6b1a5e;
 
-  --navbar-fundo: rgba(255, 255, 255, 0.92);
-  --navbar-borda: #0287ab33;
-  --menu-mobile-fundo: #0287ab;
+  /* Mesmo creme do começo do céu, para a navbar emendar com o topo */
+  --navbar-fundo: rgba(244, 236, 221, 0.82);
+  --navbar-borda: rgba(0, 118, 154, 0.22);
+  --navbar-fundo-rolada: rgba(244, 236, 221, 0.78);
+  --menu-mobile-fundo: rgba(244, 236, 221, 0.97);
+  /* No creme o brilho fica bem fraco, senão vira uma mancha */
+  --navbar-aurora-azul: rgba(0, 118, 154, 0.09);
+  --navbar-aurora-roxo: rgba(146, 0, 126, 0.06);
 
-  --card-fundo: rgba(255, 255, 255, 0.85);
-  --caixa-fundo: #ffffff;
-  --icone-redes-fundo: #ffffff;
-  --icone-redes-cor: #0287ab;
+  --card-fundo: rgba(250, 245, 235, 0.88);
+  --caixa-fundo: #faf5eb;
+  --icone-redes-fundo: #faf5eb;
+  --icone-redes-cor: #00769a;
 
-  --sombra: rgba(20, 20, 60, 0.25);
-  --sombra-suave: rgba(20, 20, 60, 0.2);
-  --sombra-texto: rgba(255, 255, 255, 0.6);
+  --sombra: rgba(70, 50, 30, 0.22);
+  --sombra-suave: rgba(70, 50, 30, 0.16);
+  /* Sem sombra no texto: no fundo claro ela deixa as letras "borradas" */
+  --sombra-texto: transparent;
 
-  --contatos-fundo: linear-gradient(#f7e6f4 20%, #e2f4f9);
+  --contatos-fundo: linear-gradient(#eedcdc 20%, #dde6df);
 
-  --ceu: linear-gradient(to bottom, #f3f6ff, #dbe4ff);
-  --estrela-rgb: 30, 42, 110;
+  /* Céu creme com um toque rosado no fim, combinando com o roxo da marca */
+  --ceu: linear-gradient(170deg, #f4ecdd 0%, #ede3d0 55%, #ecdcd8 100%);
+  --estrela-rgb: 70, 82, 160;
+  --estrelas-opacidade: 0.45;
+  --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(244, 236, 221, 0.9) 0%, rgba(244, 236, 221, 0.5) 50%, transparent 100%);
 }
 
 html {
