@@ -14,9 +14,9 @@
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    color: white;
+    color: var(--cor-texto);
 
-    background-color: rgba(0, 0, 0);
+    background-color: var(--cor-fundo);
 }
 
 .titulo-habilidades-container {
@@ -35,7 +35,7 @@
     font-family: "inter", sans-serif;
     font-size: 3.5rem;
     font-weight: bolder;
-    color: rgb(106, 106, 106);
+    color: var(--cor-texto-suave);
 }
 
 .cards-container {
@@ -49,9 +49,9 @@
 }
 
 .cards {
-    color: white;
+    color: var(--cor-texto);
     padding: 20px;
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: var(--card-fundo);
     border: 2px solid #92007E;
     border-radius: 20px;
     padding-bottom: 0%;
@@ -109,13 +109,14 @@
 .extra {
     text-align: center;
     background-color: #92007E;
+    color: #ffffff;
     padding: 8px;
 
     border-radius: 50px;
     font-size: 0.9rem;
     border: 1px solid #ff00dd;
     opacity: 100%;
-    box-shadow: 0px 0px 10px #000000;
+    box-shadow: 0px 0px 10px var(--sombra);
 }
 
 .linguagens-container {
@@ -128,10 +129,10 @@
     background-image: linear-gradient(to right, #059fca56, #92007f56);
     border: 5px solid linear-gradient(to right, #059fca56, #92007f56);
 
-    box-shadow: 0px 0px 5px #ff00dd;
+    box-shadow: 0px 0px 5px var(--cor-secundaria-forte);
     padding: 40px;
     border-radius: 30px;
-    border: 2px solid #ff00dd;
+    border: 2px solid var(--cor-secundaria-forte);
 }
 
 .linguagens:hover {
@@ -153,11 +154,11 @@
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    background-color: #000000;
+    background-color: var(--caixa-fundo);
     border-radius: 30px;
     padding: 0px;
     border: 2px solid #853a7b;
-    box-shadow: 0px 0px 10px #ff00dd;
+    box-shadow: 0px 0px 10px var(--cor-secundaria-forte);
 }
 
 .descricao {
@@ -479,4 +480,8 @@
         width: 40px;
         height: 40px;
     }
+}
+/* Tema claro: sem a imagem de galáxia, com um degradê suave */
+[data-theme="light"] .habilidades-container {
+    background-image: linear-gradient(135deg, #f3e8f3, #f5f7fb);
 }

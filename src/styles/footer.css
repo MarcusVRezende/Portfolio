@@ -21,7 +21,7 @@
 }
 
 .icone-footer {
-    color: #05A0CA;
+    color: var(--cor-primaria);
 }
 
 @media (max-width: 800px) {
@@ -54,4 +54,4 @@
         font-size: 0.7rem;
         padding-top: 0px;
     }
-}
+}

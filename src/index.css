@@ -1,3 +1,86 @@
-.html {
+/*
+  Tema do site
+  ------------
+  Todas as cores ficam aqui como variáveis. O tema escuro é o padrão e o
+  claro é ativado com data-theme="light" no <html> (veja src/tema.js).
+  Para mudar uma cor do site, mude aqui e não nos arquivos de cada seção.
+*/
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --cor-fundo: #000000;
+  --cor-texto: #ffffff;
+  --cor-texto-suave: rgb(106, 106, 106);
+  --cor-texto-apagado: rgba(255, 255, 255, 0.451);
+
+  --cor-primaria: #05a0ca;
+  --cor-primaria-forte: #1ec4f2;
+  --cor-primaria-hover: #00d4ff;
+  --cor-secundaria: #92007e;
+  --cor-secundaria-forte: #ff00dd;
+  --cor-secundaria-escura: #500f42;
+
+  --navbar-fundo: #000000;
+  --navbar-borda: #059fca41;
+  --menu-mobile-fundo: #1194c4;
+
+  --card-fundo: rgba(0, 0, 0, 0.4);
+  --caixa-fundo: #000000;
+  --icone-redes-fundo: #000000;
+  --icone-redes-cor: #005971;
+
+  --sombra: #000000;
+  --sombra-suave: rgba(0, 0, 0, 0.7);
+  --sombra-texto: #000000;
+
+  --contatos-fundo: linear-gradient(#36012f 20%, #022d38);
+
+  /* Fundo de estrelas do topo */
+  --ceu: linear-gradient(to bottom, #02021e, #08104d);
+  --estrela-rgb: 255, 255, 255;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --cor-fundo: #f5f7fb;
+  --cor-texto: #14142b;
+  --cor-texto-suave: #5b6075;
+  --cor-texto-apagado: rgba(20, 20, 43, 0.55);
+
+  --cor-primaria: #0287ab;
+  --cor-primaria-forte: #0278a0;
+  --cor-primaria-hover: #00a3cc;
+  --cor-secundaria: #92007e;
+  --cor-secundaria-forte: #c4009f;
+  --cor-secundaria-escura: #6b1a5e;
+
+  --navbar-fundo: rgba(255, 255, 255, 0.92);
+  --navbar-borda: #0287ab33;
+  --menu-mobile-fundo: #0287ab;
+
+  --card-fundo: rgba(255, 255, 255, 0.85);
+  --caixa-fundo: #ffffff;
+  --icone-redes-fundo: #ffffff;
+  --icone-redes-cor: #0287ab;
+
+  --sombra: rgba(20, 20, 60, 0.25);
+  --sombra-suave: rgba(20, 20, 60, 0.2);
+  --sombra-texto: rgba(255, 255, 255, 0.6);
+
+  --contatos-fundo: linear-gradient(#f7e6f4 20%, #e2f4f9);
+
+  --ceu: linear-gradient(to bottom, #f3f6ff, #dbe4ff);
+  --estrela-rgb: 30, 42, 110;
+}
+
+html {
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

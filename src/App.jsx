@@ -3,7 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 
 import NavBar from "./componentes/NavBar";
-import Inicio from "./componentes/inicio";
+import Inicio from "./componentes/Inicio";
 import Sobre from "./componentes/Sobre";
 import Projetos from "./componentes/Projetos";
 import Habilidades from "./componentes/Habilidades";

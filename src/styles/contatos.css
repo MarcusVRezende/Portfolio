@@ -8,8 +8,8 @@
     align-items: center;
     padding: 80px;
 
-    background-image: linear-gradient(#36012f 20%, #022D38);
-    color: white;
+    background-image: var(--contatos-fundo);
+    color: var(--cor-texto);
     text-align: center;
     padding-bottom: 20px;
 }
@@ -27,12 +27,12 @@
     padding: 15px;
     font-family: "jura", sans-serif;
     font-weight: 800;
-    color: rgb(102, 102, 102);
+    color: var(--cor-texto-suave);
     font-size: 3rem;
 }
 
 .destaque-contatos {
-    color: #05A0CA;
+    color: var(--cor-primaria);
 }
 
 .texto-contatos {
@@ -57,7 +57,7 @@
     color: white;
     border-radius: 50px;
     border: 2px solid #92007E;
-    box-shadow: 0px 0px 10px black;
+    box-shadow: 0px 0px 10px var(--sombra);
 }
 
 .botao-email:hover {
@@ -79,7 +79,7 @@
 
 .icone-redes {
     padding: 0px;
-    background-color: rgb(0, 0, 0);
+    background-color: var(--icone-redes-fundo);
     border-radius: 50px;
     width: 75px;
     height: 75px;
@@ -88,21 +88,21 @@
     display: flex;
     justify-content: center;
 
-    border: 1px solid black;
-    box-shadow: 0px 0px 5px rgb(0, 0, 0);
+    border: 1px solid var(--icone-redes-fundo);
+    box-shadow: 0px 0px 5px var(--sombra);
 }
 
 .icone-redes:hover {
     transform: scale(1.05);
     transition: all 0.3s ease;
-    box-shadow: 0px 0px 20px #05A0CA;
+    box-shadow: 0px 0px 20px var(--cor-primaria);
 }
 
 .icone {
     padding: 5px;
     width: 50px;
     height: 50px;
-    color: #005971;
+    color: var(--icone-redes-cor);
 }
 
 @media (max-width: 1024px) {
@@ -224,4 +224,4 @@
         font-size: 1.3rem;
     }
 
-}
+}

@@ -23,7 +23,19 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content="Marcus Rezende | Desenvolvedor Front-End" />
     <meta property="twitter:description" content="Conheça meus projetos e habilidades em desenvolvimento web moderno." />
-</head>
+
+    <script>
+      // Aplica o tema antes da página aparecer (evita piscar no tema errado)
+      (function () {
+        try {
+          var t = localStorage.getItem("tema");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

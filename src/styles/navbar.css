@@ -3,12 +3,12 @@
 .mobile-menu-dropdown {
     display: none;
     flex-direction: column;
-    background-color: #1194c4;
+    background-color: var(--menu-mobile-fundo);
     position: fixed;
     top: 90px;
     left: 0;
     width: 100%;
-    border-top: 2px solid #92007f;
+    border-top: 2px solid var(--cor-secundaria);
     align-items: center;
     z-index: 5;
 }
@@ -23,9 +23,9 @@
     display: none;
     background: none;
     border: none;
-    color: #1194c4;
+    color: var(--cor-primaria);
     font-size: 2rem;
-    padding-right: 1.5rem;
+    padding: 0 1.5rem 0 0;
 }
 
 .nav-link-mobile {
@@ -48,12 +48,14 @@
 
 
     max-width: 100% !important;
-    background-color: black !important;
+    background-color: var(--navbar-fundo) !important;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.3s ease;
     overflow: hidden !important;
     position: fixed !important;
     top: 0 !important;
     width: 100% !important;
-    border-bottom: 2px solid #059fca41;
+    border-bottom: 2px solid var(--navbar-borda);
 
     padding-top: 20px !important;
     padding-bottom: 20px !important;
@@ -61,7 +63,7 @@
 
 .navbar-brand {
     padding: 0px 50px;
-    color: #05A0CA !important;
+    color: var(--cor-primaria) !important;
     font-weight: bold;
     font-size: 2rem !important;
 }
@@ -69,24 +71,57 @@
 .navbar-brand:hover {
     transform: scale(1.2);
     transition: all 0.5s ease;
-    text-shadow: 0px 0px 20px #059fca;
+    text-shadow: 0px 0px 20px var(--cor-primaria);
 }
 
 .navegacao {
-    margin-right: 20%;
+    margin-left: auto;
+    margin-right: 5%;
+}
+
+.navbar-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-right: 50px;
+}
+
+.botao-tema {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--cor-primaria);
+    background: transparent;
+    color: var(--cor-primaria);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.botao-tema:hover {
+    transform: rotate(20deg) scale(1.1);
+    box-shadow: 0px 0px 15px var(--cor-primaria);
+}
+
+.botao-tema:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 3px;
 }
 
 .navegacao .nav-link {
     font-size: 1.25rem;
-    color: #ffffff !important;
+    color: var(--cor-texto) !important;
     font-family: 'Inter', sans-serif;
     transition: 0.3s;
     opacity: 80%;
-    margin-left: 10%;
+    margin-left: 2.5rem;
 }
 
 .navegacao .nav-link:hover {
-    color: #00d4ff !important;
+    color: var(--cor-primaria-hover) !important;
     /* O azul vibrante do teu gradiente */
 }
 
@@ -100,6 +135,10 @@
         display: block;
     }
 
+    .navbar-acoes {
+        padding-right: 0;
+    }
+
 
 }
 
@@ -110,4 +149,4 @@
         font-weight: bold;
         font-size: 2rem !important;
     }
-}
+}

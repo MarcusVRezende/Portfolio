@@ -1,4 +1,4 @@
-import foto from "../assets/foto-minha.jpg";
+import foto from "../assets/Foto-minha.jpg";
 import "../styles/sobre.css";
 function Sobre() {
   return (
