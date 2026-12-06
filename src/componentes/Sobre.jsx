@@ -20,22 +20,28 @@ const FATOS = [
 // Da mais antiga para a mais recente, para mostrar a evolução
 const LINHA_DO_TEMPO = [
   {
-    periodo: "set 2024 – nov 2026",
-    titulo: "Membro do IEEE EMBS",
-    lugar: "UnB",
-    descricao: "Interfaces e scripts para o projeto H2H, em equipe multidisciplinar com Scrum.",
+    periodo: "ago 2023",
+    titulo: "Entrada na UnB",
+    lugar: "Engenharia de Software",
+    descricao: "Início do bacharelado em Engenharia de Software na Universidade de Brasília.",
   },
   {
-    periodo: "out 2024 – jan 2025",
+    periodo: "set 2024 – jul 2025",
+    titulo: "Equipe Titans",
+    lugar: "Robótica",
+    descricao: "Membro de uma equipe de competição de robótica.",
+  },
+  {
+    periodo: "2024 – 2025",
     titulo: "Desenvolvedor Web Freelancer",
     lugar: "Recreya e Pincel Mágico",
     descricao: "Sites em React e Bootstrap, responsivos e pensados primeiro para o celular.",
   },
   {
-    periodo: "nov 2025",
-    titulo: "SeLiga",
-    lugar: "Projeto acadêmico, UnB",
-    descricao: "Front-end de um dashboard administrativo em React, integrado a APIs REST.",
+    periodo: "nov 2024 – nov 2026",
+    titulo: "Membro do IEEE EMBS",
+    lugar: "UnB",
+    descricao: "Interfaces e scripts para o projeto H2H, em equipe multidisciplinar com Scrum.",
   },
   {
     periodo: "jun 2026 – hoje",
@@ -95,10 +101,11 @@ function Sobre() {
 
           <h3 className="subtitulo-sobre">Minha trajetória</h3>
           <ol className="linha-do-tempo init-hidden">
-            {LINHA_DO_TEMPO.map((item) => (
+            {LINHA_DO_TEMPO.map((item, indice) => (
               <li
                 className={`marco ${item.atual ? "marco-atual" : ""}`}
                 key={item.titulo}
+                style={{ "--ordem": indice }}
               >
                 <span className="marco-periodo">{item.periodo}</span>
                 <h4 className="marco-titulo">

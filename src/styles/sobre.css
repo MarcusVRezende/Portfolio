@@ -249,6 +249,41 @@
     margin: 0;
 }
 
+/*
+  Trajetória surgindo um marco por vez
+  ------------------------------------
+  Quando a lista entra na tela, o App.jsx coloca a classe init-hidden-off
+  nela. A linha vertical cresce de cima para baixo e cada marco aparece
+  depois do anterior (--ordem vem do Sobre.jsx: 0, 1, 2...).
+*/
+.linha-do-tempo.init-hidden {
+    /* A lista em si não some; quem anima são os marcos */
+    opacity: 1;
+    transform: none;
+}
+
+.linha-do-tempo::before {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1.6s ease-in-out;
+}
+
+.linha-do-tempo.init-hidden-off::before {
+    transform: scaleY(1);
+}
+
+.linha-do-tempo .marco {
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition-delay: calc(var(--ordem, 0) * 400ms + 150ms);
+}
+
+.linha-do-tempo.init-hidden-off .marco {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 /* ---------- Tablet e celular ---------- */
 
 @media (max-width: 900px) {
@@ -300,6 +335,13 @@
 @media (prefers-reduced-motion: reduce) {
     .marco-atual::before {
         animation: none;
+    }
+
+    .linha-do-tempo::before,
+    .linha-do-tempo .marco {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 
     .moldura-foto,
