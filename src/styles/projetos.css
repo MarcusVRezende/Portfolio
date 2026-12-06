@@ -1,317 +1,310 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jura:wght@300..700&display=swap');
-
+/*
+  Seção Projetos
+  --------------
+  Fundo: continua o céu da Sobre (mesmas estrelas claras, sem imagem pesada).
+  Cards: print do site em cima (rola devagar no hover), papel, nome, texto
+  curto, tags da stack e botões "Ver site" / "Código".
+*/
 
 .projetos-container {
-
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    margin: 0;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-
-
-    padding: 65px 0px;
-    padding-bottom: 80px;
-
-    background-image: url(../assets/fotos-fundos/fundo3.png);
-
-    background-color: var(--cor-fundo);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    /* Começa na cor em que a Sobre termina, para não ter emenda */
+    background-image: var(--ceu-projetos);
+    padding: 40px 6% 110px;
+    scroll-margin-top: 70px;
 }
 
+/* Mesmo canvas de estrelas da Sobre, sem as máscaras da home */
+.fundo-estrelas.fundo-estrelas-projetos {
+    opacity: 0.6;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+[data-theme="light"] .fundo-estrelas.fundo-estrelas-projetos {
+    opacity: 0.48;
+}
+
+.projetos {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ---------- Título ---------- */
+
+.cabecalho-projetos {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
 
 .titulo-projetos {
-    text-align: center;
-    padding-top: 50px;
-    padding-bottom: 50px;
     font-family: "Jura", sans-serif;
-    font-weight: 600;
-    font-size: 4rem;
-    width: 100%;
-
-}
-
-.bloco-projetos-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    width: 100%;
-    gap: 5%;
-
-}
-
-.foto-carrossel-container:hover {
-    transform: scale(1.05);
-    transition: all 0.5s ease;
-    box-shadow: 0px 0px 15px var(--cor-primaria);
-
-}
-
-.bloco-projetos {
-    width: 400px;
-
-}
-
-.titulo-cima-bloco {
-    color: var(--cor-texto-apagado);
-    text-align: center;
-    font-size: 1.3rem;
-    padding: 5px;
     font-weight: 700;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin: 0 0 0.75rem;
 }
 
-.foto-carrossel-container {
-    width: 400px;
-    height: 250px;
-    background: linear-gradient(#05A0CA 10%, #500F42);
-    border-radius: 30px;
-    box-shadow: 0px 0px 15px var(--sombra-suave);
-
+.destaque-projetos {
+    color: var(--cor-neon);
 }
 
-.foto-carrossel {
-    border-radius: 30px;
-    padding: 6px;
-    width: 400px;
-    height: 250px;
-    object-fit: cover;
-
+.subtitulo-projetos {
+    font-family: "Inter", sans-serif;
+    font-size: 1.1rem;
+    color: var(--cor-texto-suave);
+    margin: 0;
 }
 
-.link {
-    text-decoration: none;
-    color: inherit;
+/* ---------- Grade de cards ---------- */
+
+.lista-projetos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
 }
 
-.titulo-projeto-container {
-    padding: 0px;
+/* O "surgir" (init-hidden) fica no <li>; o hover fica no card de dentro,
+   assim uma transição não atrapalha a outra */
+.item-projeto {
+    display: flex;
+}
+
+.card-projeto {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    text-align: center;
-    align-items: center;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--navbar-borda);
+    background: var(--card-fundo);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.titulo-projeto-cada {
-    padding: 5px;
-    margin-top: 2%;
-    font-size: 2.2rem;
-    font-weight: 750;
+.card-projeto:hover,
+.card-projeto:focus-within {
+    transform: translateY(-8px);
+    border-color: var(--cor-neon);
+    box-shadow: 0 18px 40px var(--sombra-suave);
+}
+
+/* ---------- Print com rolagem ---------- */
+
+.moldura-print {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--navbar-borda);
+    background: var(--cor-secundaria-escura);
+}
+
+/* object-fit: cover + object-position de cima (0%) para baixo (100%):
+   com um print da página inteira, o hover "rola" o site devagar.
+   Com um print do tamanho da tela, a imagem só fica parada. */
+.print-projeto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    transition: object-position 7s ease-in-out;
+}
+
+.card-projeto:hover .print-projeto,
+.card-projeto:focus-within .print-projeto {
+    object-position: 50% 100%;
+    transition-duration: 9s;
+}
+
+/* ---------- Texto ---------- */
+
+.corpo-projeto {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.4rem 1.5rem 1.6rem;
+    text-align: left;
+}
+
+.papel-projeto {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cor-texto-apagado);
+}
+
+.nome-projeto {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: 1.7rem;
     color: var(--cor-primaria-forte);
-    text-shadow: 0px 0px 15px var(--sombra-texto)
-}
-
-.titulo-projeto-cada:hover {
-    scale: calc(1.08);
-    transition: all 0.4s ease;
-
+    margin: 0.35rem 0 0.6rem;
 }
 
 .descricao-projeto {
-    font-size: 1.1rem;
-    font-weight: 650;
-    opacity: 80%;
-    padding: 0px;
-    text-align: justify;
-    text-shadow: 0px 0px 10px var(--sombra-texto)
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: left;
+    color: var(--cor-texto);
+    opacity: 0.85;
+    margin: 0 0 1.1rem;
 }
 
-.container-botao-ver-mais {
-    display: none;
+.tags-projeto {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
-
-@media (max-width: 1024px) {
-
-    .projetos-container {
-
-        padding: 65px 0px;
-        padding-bottom: 50px;
-    }
-
-    .bloco-projetos-container {
-        flex-wrap: wrap;
-        gap: 8%;
-
-    }
-
-    .bloco-projetos {
-        width: 400px;
-
-    }
-
-    .titulo-cima-bloco {
-        font-size: 1.1rem;
-    }
-
-    .foto-carrossel-container {
-        width: 400px;
-        height: 225px;
-    }
-
-    .foto-carrossel {
-        padding: 6px;
-        width: 400px;
-        height: 225px;
-        object-fit: cover;
-
-    }
-
-    .titulo-projeto-container {
-        padding: 0px;
-    }
-
-    .titulo-projeto-cada {
-        padding: 0px;
-        margin-top: 2%;
-        font-size: 2rem;
-    }
-
-    .descricao-projeto {
-        font-size: 1rem;
-        padding: 0px;
-    }
+.tag-projeto {
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--navbar-borda);
+    color: var(--cor-texto);
 }
 
-@media (max-width: 768px) {
+/* ---------- Botões ---------- */
 
-    .bloco-projetos {
-        width: 300px;
-
-    }
-
-    .titulo-cima-bloco {
-        font-size: 1rem;
-    }
-
-    .foto-carrossel-container {
-        width: 300px;
-        height: 200px;
-    }
-
-    .foto-carrossel {
-        width: 300px;
-        height: 200px;
-    }
-
-
-    .titulo-projeto-container {
-        padding: 0px;
-    }
-
-    .titulo-projeto-cada {
-        padding: 0px;
-        margin-top: 2%;
-        font-size: 2rem;
-    }
-
-    .descricao-projeto {
-        font-size: 0.9rem;
-        font-weight: 650;
-    }
+.botoes-projeto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    /* Empurra os botões para o fim do card: ficam alinhados entre os cards */
+    margin-top: auto;
 }
+
+.botao-projeto {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-projeto svg {
+    font-size: 0.85em;
+}
+
+.botao-projeto:hover {
+    transform: translateY(-2px);
+}
+
+.botao-projeto-principal {
+    background: var(--cor-primaria);
+    color: var(--cor-fundo);
+    border: 1px solid var(--cor-primaria);
+}
+
+.botao-projeto-principal:hover {
+    background: var(--cor-primaria-hover);
+    border-color: var(--cor-primaria-hover);
+    color: var(--cor-fundo);
+}
+
+.botao-projeto-contorno {
+    background: transparent;
+    color: var(--cor-texto);
+    border: 1px solid var(--navbar-borda);
+}
+
+.botao-projeto-contorno:hover {
+    color: var(--cor-neon);
+    border-color: var(--cor-neon);
+}
+
+/* ---------- Link para o GitHub ---------- */
+
+.mais-projetos {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.75rem;
+}
+
+.link-mais-projetos {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--navbar-borda);
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: var(--cor-texto);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.link-mais-projetos:hover {
+    color: var(--cor-neon);
+    border-color: var(--cor-neon);
+}
+
+.seta-mais-projetos {
+    font-size: 0.8em;
+    transition: transform 0.2s ease;
+}
+
+.link-mais-projetos:hover .seta-mais-projetos {
+    transform: translateX(4px);
+}
+
+/* ---------- Celular ---------- */
 
 @media (max-width: 652px) {
-
-    .titulo-projetos {
-        font-size: 3.5rem;
-
+    .projetos-container {
+        padding: 40px 5% 80px;
     }
 
-    .container-botao-ver-mais {
-        display: none;
-        display: flex;
-
-        padding-left: 160px;
-        justify-content: center;
-        margin-top: 30px;
-        padding-bottom: 50px;
+    .cabecalho-projetos {
+        margin-bottom: 2.5rem;
     }
 
-    .botao-ver-mais {
-        padding: 10px;
-        background-image: linear-gradient(to right, #05A0CA, #500F42);
-        border-radius: 10px;
-        color: white;
-
-        font-family: "Jura", sans-serif;
-        font-weight: 900;
-        font-size: 1.1rem;
-        border: 2px solid #ffffff;
-
-        box-shadow: 0px 0px 18px var(--sombra);
+    .lista-projetos {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
-    .botao-ver-mais:hover{
-        transform: scale(1.05);
-        transition: all 0.3s ease;
-        background-image: linear-gradient(to right, #500F42, #05A0CA);
-        border: 1px solid #500F42;
 
-        box-shadow: 0px 0px 18px #500F42;
+    .nome-projeto {
+        font-size: 1.5rem;
     }
 }
 
-@media (max-width: 320px) {
-
-    .titulo-projetos {
-        font-size: 3.2rem;
-        padding-top: 30px;
+@media (prefers-reduced-motion: reduce) {
+    .card-projeto,
+    .print-projeto,
+    .botao-projeto {
+        transition: none;
     }
 
-    .bloco-projetos {
-        width: 250px;
-        padding-top: 0px;
-        margin-top: 0%;
+    .card-projeto:hover,
+    .card-projeto:focus-within {
+        transform: none;
     }
 
-    .titulo-cima-bloco {
-        font-size: 0.8rem;
-        padding-top: 15px;
+    .card-projeto:hover .print-projeto,
+    .card-projeto:focus-within .print-projeto {
+        object-position: 50% 0%;
     }
-
-    .foto-carrossel-container {
-        width: 250px;
-        height: 200px;
-
-    }
-
-    .foto-carrossel {
-        width: 250px;
-        height: 200px;
-    }
-
-
-    .titulo-projeto-container {
-        padding: 0px;
-    }
-
-    .titulo-projeto-cada {
-        padding: 0px;
-        margin-top: 2%;
-        font-size: 2rem;
-    }
-
-    .descricao-projeto {
-        font-size: 0.9rem;
-        font-weight: 650;
-    }
-
-    .container-botao-ver-mais {
-        padding-left: 100px;
-        justify-content: center;
-        margin-top: 35px;
-        padding-bottom: 10px;
-    }
-
-    .botao-ver-mais {
-        font-size: 1rem;
-        padding: 8px;
-    }
-}
-/* Tema claro: sem a imagem de galáxia, com um degradê suave */
-[data-theme="light"] .projetos-container {
-    background-image: linear-gradient(135deg, #e3e6dc, #f2eadb);
 }

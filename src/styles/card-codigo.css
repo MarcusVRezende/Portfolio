@@ -2,31 +2,31 @@
    barra com as bolinhas e cores de sintaxe (tk-*). */
 :root,
 [data-theme="dark"] {
-  --codigo-fundo: rgba(8, 10, 38, 0.82);
-  --codigo-barra: rgba(255, 255, 255, 0.04);
-  --codigo-borda: rgba(5, 160, 202, 0.35);
-  --codigo-brilho: rgba(5, 160, 202, 0.25);
-  --codigo-texto: #d6deeb;
+  --codigo-fundo: rgba(12, 12, 12, 0.88);
+  --codigo-barra: rgba(255, 255, 255, 0.05);
+  --codigo-borda: rgba(255, 255, 255, 0.2);
+  --codigo-brilho: rgba(255, 255, 255, 0.1);
+  --codigo-texto: #e6e6e6;
   --codigo-numero: rgba(214, 222, 235, 0.3);
-  --tk-kw: #c792ea;
-  --tk-var: #82aaff;
-  --tk-prop: #7fdbca;
-  --tk-str: #ecc48d;
-  --tk-op: #d6deeb;
+  --tk-kw: #ffffff;
+  --tk-var: #d0d0d0;
+  --tk-prop: #bdbdbd;
+  --tk-str: #9e9e9e;
+  --tk-op: #e6e6e6;
 }
 
 [data-theme="light"] {
-  --codigo-fundo: rgba(250, 245, 235, 0.94);
-  --codigo-barra: #ece3d2;
-  --codigo-borda: rgba(70, 82, 160, 0.22);
-  --codigo-brilho: rgba(70, 82, 160, 0.18);
-  --codigo-texto: #24292f;
+  --codigo-fundo: rgba(255, 255, 255, 0.94);
+  --codigo-barra: #e9e9e9;
+  --codigo-borda: rgba(0, 0, 0, 0.15);
+  --codigo-brilho: rgba(0, 0, 0, 0.12);
+  --codigo-texto: #1a1a1a;
   --codigo-numero: rgba(36, 41, 47, 0.55);
-  --tk-kw: #92007e;
-  --tk-var: #0550ae;
-  --tk-prop: #00769a;
-  --tk-str: #0a7a3e;
-  --tk-op: #24292f;
+  --tk-kw: #000000;
+  --tk-var: #333333;
+  --tk-prop: #444444;
+  --tk-str: #666666;
+  --tk-op: #1a1a1a;
 }
 
 .card-codigo {

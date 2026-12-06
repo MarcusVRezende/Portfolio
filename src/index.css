@@ -11,98 +11,110 @@
 
   --cor-fundo: #000000;
   --cor-texto: #ffffff;
-  --cor-texto-suave: rgb(106, 106, 106);
-  --cor-texto-apagado: rgba(255, 255, 255, 0.451);
+  --cor-texto-suave: #8a8a8a;
+  --cor-texto-apagado: rgba(255, 255, 255, 0.55);
 
-  --cor-primaria: #05a0ca;
-  --cor-primaria-forte: #1ec4f2;
-  --cor-primaria-hover: #00d4ff;
-  --cor-secundaria: #92007e;
-  --cor-secundaria-forte: #ff00dd;
-  --cor-secundaria-escura: #500f42;
+  --cor-primaria: #ffffff;
+  --cor-primaria-forte: #ffffff;
+  --cor-primaria-hover: #d9d9d9;
+  /* Paleta oficial: preto, branco e cinzas, com laranja neon (--cor-neon)
+     só em algumas palavras e detalhes */
+  --cor-secundaria: #8c8c8c;
+  --cor-secundaria-forte: #bdbdbd;
+  --cor-secundaria-escura: #2a2a2a;
 
   --navbar-fundo: #000000;
-  --navbar-borda: #059fca41;
+  --navbar-borda: rgba(255, 255, 255, 0.18);
   /* Navbar depois de rolar: translúcida, deixa as estrelas aparecerem */
-  --navbar-fundo-rolada: rgba(2, 2, 20, 0.72);
-  --menu-mobile-fundo: rgba(2, 2, 20, 0.96);
+  --navbar-fundo-rolada: rgba(0, 0, 0, 0.75);
+  --menu-mobile-fundo: rgba(0, 0, 0, 0.96);
   /* Barra de rolagem lateral */
-  --rolagem-trilho: #05051a;
-  /* Animação de fundo da navbar: brilhos azul e roxo que passam devagar */
-  --navbar-aurora-azul: rgba(5, 160, 202, 0.28);
-  --navbar-aurora-roxo: rgba(146, 0, 126, 0.3);
+  --rolagem-trilho: #0a0a0a;
+  /* Animação de fundo da navbar: brilhos suaves que passam devagar */
+  --navbar-aurora-azul: rgba(255, 255, 255, 0.08);
+  --navbar-aurora-roxo: rgba(255, 255, 255, 0.05);
 
-  --card-fundo: rgba(0, 0, 0, 0.4);
+  --card-fundo: rgba(255, 255, 255, 0.04);
   --caixa-fundo: #000000;
   --icone-redes-fundo: #000000;
-  --icone-redes-cor: #005971;
+  --icone-redes-cor: #bdbdbd;
 
   --sombra: #000000;
   --sombra-suave: rgba(0, 0, 0, 0.7);
   --sombra-texto: #000000;
 
-  --contatos-fundo: linear-gradient(#36012f 20%, #022d38);
+  --contatos-fundo: linear-gradient(#0d0d0d 20%, #1a1a1a);
 
   /* Fundo de estrelas do topo */
-  --ceu: linear-gradient(to bottom, #02021e, #08104d);
-  --estrela-rgb: 255, 255, 255;
+  --ceu: linear-gradient(to bottom, #000000, #0d0d0d);
+  --estrela-rgb: 255, 122, 0;
   /* Opacidade das estrelas (1 = total) e brilho escuro atrás do título */
   --estrelas-opacidade: 0.5;
   /* Céu da seção Sobre: continua de onde o céu do topo termina */
-  --ceu-juncao: #08104d;
-  --ceu-sobre: linear-gradient(to bottom, var(--ceu-juncao) 0%, #1a0d50 45%, #3a0b45 100%);
-  /* Estrelas da Sobre: rosa, como a antiga imagem de galáxia */
-  --estrela-sobre-rgb: 240, 120, 210;
-  --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(2, 2, 30, 0.85) 0%, rgba(2, 2, 30, 0.5) 50%, transparent 100%);
+  --ceu-juncao: #0d0d0d;
+  /* Desce do preto da home para um cinza bem escuro */
+  --ceu-sobre: linear-gradient(to bottom, var(--ceu-juncao) 0%, #141414 50%, #1c1c1c 100%);
+  /* Projetos: começa onde a Sobre termina e volta a escurecer */
+  --ceu-projetos: linear-gradient(to bottom, #1c1c1c 0%, #141414 55%, #0d0d0d 100%);
+  /* Estrelas da Sobre em cinza claro; as da home são laranja (--estrela-rgb) */
+  --estrela-sobre-rgb: 200, 200, 200;
+  --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 100%);
+
+  /* Laranja neon: destaque de algumas palavras e detalhes */
+  --cor-neon: #ff7a00;
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Tons creme: menos branco, mais quente e confortável para os olhos */
-  --cor-fundo: #f2eadb;
-  --cor-texto: #1f1a24;
-  --cor-texto-suave: #665c4f;
-  --cor-texto-apagado: rgba(31, 26, 36, 0.55);
+  /* Cinza bem claro em vez de branco puro, mais confortável para os olhos */
+  --cor-fundo: #f4f4f4;
+  --cor-texto: #0a0a0a;
+  --cor-texto-suave: #5c5c5c;
+  --cor-texto-apagado: rgba(10, 10, 10, 0.55);
 
-  /* Azul um pouco mais escuro que no tema escuro, para ter contraste no fundo claro */
-  --cor-primaria: #00769a;
-  --cor-primaria-forte: #00698a;
-  --cor-primaria-hover: #0091bd;
-  --cor-secundaria: #92007e;
-  --cor-secundaria-forte: #c4009f;
-  --cor-secundaria-escura: #6b1a5e;
+  /* No claro, o preto vira a cor principal */
+  --cor-primaria: #0a0a0a;
+  --cor-primaria-forte: #000000;
+  --cor-primaria-hover: #3a3a3a;
+  --cor-secundaria: #6b6b6b;
+  --cor-secundaria-forte: #4a4a4a;
+  --cor-secundaria-escura: #d6d6d6;
 
-  /* Mesmo creme do começo do céu, para a navbar emendar com o topo */
-  --navbar-fundo: rgba(244, 236, 221, 0.82);
-  --navbar-borda: rgba(0, 118, 154, 0.22);
-  --navbar-fundo-rolada: rgba(244, 236, 221, 0.78);
-  --menu-mobile-fundo: rgba(244, 236, 221, 0.97);
-  --rolagem-trilho: #e9dfcc;
-  /* No creme o brilho fica bem fraco, senão vira uma mancha */
-  --navbar-aurora-azul: rgba(0, 118, 154, 0.09);
-  --navbar-aurora-roxo: rgba(146, 0, 126, 0.06);
+  /* Mesma cor do começo do céu, para a navbar emendar com o topo */
+  --navbar-fundo: rgba(244, 244, 244, 0.9);
+  --navbar-borda: rgba(0, 0, 0, 0.15);
+  --navbar-fundo-rolada: rgba(244, 244, 244, 0.78);
+  --menu-mobile-fundo: rgba(244, 244, 244, 0.97);
+  --rolagem-trilho: #e4e4e4;
+  /* No claro o brilho fica bem fraco, senão vira uma mancha */
+  --navbar-aurora-azul: rgba(0, 0, 0, 0.04);
+  --navbar-aurora-roxo: rgba(0, 0, 0, 0.03);
 
-  --card-fundo: rgba(250, 245, 235, 0.88);
-  --caixa-fundo: #faf5eb;
-  --icone-redes-fundo: #faf5eb;
-  --icone-redes-cor: #00769a;
+  --card-fundo: rgba(255, 255, 255, 0.85);
+  --caixa-fundo: #ffffff;
+  --icone-redes-fundo: #ffffff;
+  --icone-redes-cor: #0a0a0a;
 
   --sombra: rgba(70, 50, 30, 0.22);
   --sombra-suave: rgba(70, 50, 30, 0.16);
   /* Sem sombra no texto: no fundo claro ela deixa as letras "borradas" */
   --sombra-texto: transparent;
 
-  --contatos-fundo: linear-gradient(#eedcdc 20%, #dde6df);
+  --contatos-fundo: linear-gradient(#ececec 20%, #dcdcdc);
 
-  /* Céu creme com um toque rosado no fim, combinando com o roxo da marca */
-  --ceu: linear-gradient(170deg, #f4ecdd 0%, #ede3d0 55%, #ecdcd8 100%);
-  --estrela-rgb: 70, 82, 160;
+  /* Céu cinza claro */
+  --ceu: linear-gradient(to bottom, #fafafa, #ececec);
+  --estrela-rgb: 232, 106, 0;
   --estrelas-opacidade: 0.45;
-  --ceu-juncao: #ecdcd8;
-  --ceu-sobre: linear-gradient(to bottom, var(--ceu-juncao) 0%, #e9d9e2 50%, #e3cfe6 100%);
-  --estrela-sobre-rgb: 168, 40, 140;
-  --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(244, 236, 221, 0.9) 0%, rgba(244, 236, 221, 0.5) 50%, transparent 100%);
+  --ceu-juncao: #ececec;
+  --ceu-sobre: linear-gradient(to bottom, var(--ceu-juncao) 0%, #e4e4e4 50%, #dadada 100%);
+  --ceu-projetos: linear-gradient(to bottom, #dadada 0%, #e4e4e4 55%, #ececec 100%);
+  --estrela-sobre-rgb: 60, 60, 60;
+  --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(250, 250, 250, 0.9) 0%, rgba(250, 250, 250, 0.5) 50%, transparent 100%);
+
+  /* Laranja neon: destaque de algumas palavras e detalhes */
+  --cor-neon: #e86a00;
 }
 
 html {
@@ -152,4 +164,63 @@ body {
     scrollbar-color: var(--cor-primaria) var(--rolagem-trilho);
     scrollbar-width: thin;
   }
+}
+
+
+/* No escuro, os botões com degradê branco → cinza precisam de texto preto */
+html:not([data-theme="light"]) .botao1,
+html:not([data-theme="light"]) .botao1:hover,
+html:not([data-theme="light"]) .botao-cv-sobre,
+html:not([data-theme="light"]) .botao-cv-sobre:hover {
+  color: #000000;
+}
+
+/* Sombras neutras no lugar de brilhos coloridos fixos nos arquivos das seções.
+   "html:root" dá mais peso aos seletores, para ganharem das regras de cada seção */
+html:root .botao1,
+html:root .botao-cv-sobre,
+html:root .moldura-foto {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+html:root .linha-do-tempo::before {
+  box-shadow: none;
+}
+
+html[data-theme="light"] .navbar-container {
+  border-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15) 20%, rgba(0, 0, 0, 0.15) 80%, transparent) 1;
+}
+
+/*
+  Destaques em laranja neon:
+  ponto do "MR.", barrinhas da navbar, selo de status, palavra em destaque
+  do subtítulo, "mim" do título da Sobre, datas e marco atual da trajetória.
+*/
+html:root .logo-ponto,
+html:root .marco-periodo {
+  color: var(--cor-neon);
+}
+
+html:root .navegacao .nav-link + .nav-link::before {
+  background: var(--cor-neon);
+}
+
+html:root .selo-status {
+  color: var(--cor-neon);
+  background: rgba(255, 122, 0, 0.1);
+  border-color: rgba(255, 122, 0, 0.45);
+}
+
+html:root .destacado,
+html:root[data-theme="light"] .destacado,
+html:root .destaque-sobre {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--cor-neon);
+}
+
+html:root .marco-atual::before {
+  background: var(--cor-neon);
+  border-color: var(--cor-neon);
 }

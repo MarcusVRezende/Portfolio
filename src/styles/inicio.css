@@ -91,14 +91,16 @@
     font-family: "Inter", sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #22c55e;
-    background: rgba(34, 197, 94, 0.1);
-    border: 1px solid rgba(34, 197, 94, 0.4);
+    /* Selo em laranja, a cor de destaque da paleta */
+    color: var(--cor-secundaria);
+    background: rgba(255, 159, 67, 0.1);
+    border: 1px solid rgba(255, 159, 67, 0.4);
 }
 
 [data-theme="light"] .selo-status {
-    color: #15803d;
-    background: rgba(34, 197, 94, 0.12);
+    color: var(--cor-secundaria);
+    background: rgba(217, 115, 13, 0.1);
+    border-color: rgba(217, 115, 13, 0.4);
 }
 
 .selo-bolinha {
@@ -155,7 +157,7 @@
     font-weight: 700;
 }
 
-/* Tema claro: palavra em destaque com o degradê azul → roxo dos botões */
+/* Tema claro: palavra em destaque com o degradê ciano → laranja dos botões */
 [data-theme="light"] .destacado {
     background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
     -webkit-background-clip: text;
@@ -171,7 +173,7 @@
 /* Tema claro: borda clara do botão principal some no fundo claro */
 [data-theme="light"] .botao1 {
     border-color: transparent;
-    box-shadow: 0 6px 18px rgba(146, 0, 126, 0.2);
+    box-shadow: 0 6px 18px rgba(255, 159, 67, 0.2);
 }
 
 /* Fantasma e texto digitado ficam empilhados no mesmo lugar */

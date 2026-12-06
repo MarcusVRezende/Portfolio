@@ -1,282 +1,153 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import "../styles/projetos.css";
-import Carousel from "react-bootstrap/Carousel";
-import fotoPincel1 from "../assets/projetos-fotos/pincel-magico/imagem1.jpg";
-import fotoPincel2 from "../assets/projetos-fotos/pincel-magico/imagem2.png";
-import fotoPincel3 from "../assets/projetos-fotos/pincel-magico/imagem3.png";
-import fotoPincel4 from "../assets/projetos-fotos/pincel-magico/imagem4.png";
-import fotoPincel5 from "../assets/projetos-fotos/pincel-magico/imagem5.png";
+import { FaGithub, FaExternalLinkAlt, FaArrowRight } from "react-icons/fa";
+import FundoEstrelas from "./FundoEstrelas";
 
-import fotoRecreya1 from "../assets/projetos-fotos/recreya/imagem1.png";
-import fotoRecreya2 from "../assets/projetos-fotos/recreya/imagem2.png";
-import fotoRecreya3 from "../assets/projetos-fotos/recreya/imagem3.png";
-import fotoRecreya4 from "../assets/projetos-fotos/recreya/imagem4.png";
+/*
+  PRINTS DOS PROJETOS
+  -------------------
+  Cada projeto usa um print só. Para trocar, salve o arquivo novo na pasta do
+  projeto (src/assets/projetos-fotos/<pasta>/) e mude só a linha do import.
 
-import fotoSeLiga1 from "../assets/projetos-fotos/seLiga/imagem1.png";
-import fotoSeLiga2 from "../assets/projetos-fotos/seLiga/imagem2.png";
-import fotoSeLiga3 from "../assets/projetos-fotos/seLiga/imagem3.png";
-import fotoSeLiga4 from "../assets/projetos-fotos/seLiga/imagem4.png";
-import fotoSeLiga5 from "../assets/projetos-fotos/seLiga/imagem5.png";
+  Dica: tire um print da PÁGINA INTEIRA (bem alto, ~1440px de largura).
+  No hover o card mostra o topo e vai rolando devagar até o fim da página.
+  Um print do tamanho da tela também funciona, só não rola.
+  (Chrome: F12 > Ctrl+Shift+P > "Capture full size screenshot")
+*/
+import printPincel from "../assets/projetos-fotos/pincel-magico/pagina-inteira.webp";
+import printSeLiga from "../assets/projetos-fotos/seLiga/pagina-inteira.webp";
+import printRecreya from "../assets/projetos-fotos/recreya/pagina-inteira.webp";
+
+// Para adicionar um projeto, é só incluir mais um item aqui.
+// "codigo" é opcional: sem ele, o botão "Código" não aparece.
+const PROJETOS = [
+  {
+    nome: "Pincel Mágico",
+    papel: "Freelancer · Design e desenvolvimento",
+    descricao:
+      "Site oficial de uma empresa de animação de eventos, com catálogo de serviços e contato direto para agendamento.",
+    stack: ["React", "Bootstrap"],
+    site: "https://pincelmagicoanimacoes.com.br",
+    codigo: "https://github.com/MarcusVRezende/Pincel-Magico",
+    print: printPincel,
+  },
+  {
+    nome: "SeLiga",
+    papel: "Projeto em equipe · UnB",
+    descricao:
+      "Portal de checagem de notícias feito em equipe, com classificação das notícias por IA e um painel com os resultados.",
+    stack: ["React", "JavaScript"],
+    site: "https://seliga-portal.onrender.com",
+    codigo: "https://github.com/unb-mds/2025-2-SeLiga",
+    print: printSeLiga,
+  },
+  {
+    nome: "Recreya",
+    papel: "Freelancer · Design e desenvolvimento",
+    descricao:
+      "Site institucional para uma empresa de recreação, com componentes dinâmicos e visual leve.",
+    stack: ["React", "Tailwind CSS"],
+    site: "https://marcusvrezende.github.io/recreya/",
+    codigo: "https://github.com/MarcusVRezende/recreya",
+    print: printRecreya,
+  },
+];
 
 function Projetos() {
-  const [mostrarTodos, setMostrarTodos] = useState(false);
-  const [larguraTela, setLarguraTela] = useState(window.innerWidth);
-
-  // Atualiza a largura da tela quando o usuário redimensionar
-  useEffect(() => {
-    const handleResize = () => setLarguraTela(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Define se é mobile (425px ou menos)
-  const isMobile = larguraTela <= 652;
-
   return (
-    <div className="projetos-container" id="projetos">
+    <section className="projetos-container" id="projetos">
+      <FundoEstrelas
+        variavelCor="--estrela-sobre-rgb"
+        className="fundo-estrelas-projetos"
+        densidade={5000}
+      />
+
       <div className="projetos">
-        <div className="titulo-projetos-container">
-          <h2 className="titulo-projetos">Projetos</h2>
-        </div>
-        <div className="init-hidden">
-          <div className="bloco-projetos-container">
-            <div className="bloco-projetos">
-              <h3 className="titulo-cima-bloco">
-                Web Design & Desenvolvimento
-              </h3>
-              <a
-                href="https://pincelmagicoanimacoes.com.br"
-                className="link"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Carousel
-                  fade
-                  className="foto-carrossel-container"
-                  controls={false}
-                  indicators={false}
-                  interval={2000}
-                >
-                  <Carousel.Item>
-                    <img
-                      src={fotoPincel1}
-                      alt="Primeira imagem do projeto Pincel Mágico"
-                      className="foto-carrossel"
-                    />
-                  </Carousel.Item>
-                  <Carousel.Item>
-                    <img
-                      src={fotoPincel2}
-                      alt="Segunda imagem do projeto Pincel Mágico"
-                      className="foto-carrossel"
-                    />
-                  </Carousel.Item>
-                  <Carousel.Item>
-                    <img
-                      src={fotoPincel3}
-                      alt="Terceira imagem do projeto Pincel Mágico"
-                      className="foto-carrossel"
-                    />
-                  </Carousel.Item>
-                  <Carousel.Item>
-                    <img
-                      src={fotoPincel4}
-                      alt="Quarta imagem do projeto Pincel Mágico"
-                      className="foto-carrossel"
-                    />
-                  </Carousel.Item>
-                  <Carousel.Item>
-                    <img
-                      src={fotoPincel5}
-                      alt="Quinta imagem do projeto Pincel Mágico"
-                      className="foto-carrossel"
-                    />
-                  </Carousel.Item>
-                </Carousel>
-              </a>
-              <div className="titulo-projeto-container">
-                <h3 className="titulo-projeto-cada">
-                  {" "}
-                  <a
-                    href="https://recreya.onrender.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link"
-                  >
-                    Pincel Mágico
-                  </a>
-                </h3>
+        <header className="cabecalho-projetos init-hidden">
+          <h2 className="titulo-projetos">
+            Meus <span className="destaque-projetos">projetos</span>
+          </h2>
+          <p className="subtitulo-projetos">
+            Alguns trabalhos que fiz, da ideia ao deploy.
+          </p>
+        </header>
 
-                <p className="descricao-projeto">
-                  Desenvolvimento da plataforma oficial da Pincel Mágico. O site
-                  foi estruturado para apresentar o catálogo de animação de
-                  eventos de forma atrativa, facilitando o agendamento de
-                  serviços e fortalecendo a identidade visual da empresa no
-                  ambiente online.
-                </p>
-              </div>
-            </div>
-            {(!isMobile || mostrarTodos) && (
-              <>
-                <div className="bloco-projetos">
-                  <h3 className="titulo-cima-bloco">
-                    Web Design & Desenvolvimento
-                  </h3>
-                  <a
-                    href="https://seliga-portal.onrender.com"
-                    className="link"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Carousel
-                      fade
-                      className="foto-carrossel-container"
-                      controls={false}
-                      indicators={false}
-                      interval={2000}
-                    >
-                      <Carousel.Item>
-                        <img
-                          src={fotoSeLiga1}
-                          alt="Primeira imagem do projeto SeLiga"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                      <Carousel.Item>
-                        <img
-                          src={fotoSeLiga2}
-                          alt="Segunda imagem do projeto SeLiga"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                      <Carousel.Item>
-                        <img
-                          src={fotoSeLiga3}
-                          alt="Terceira imagem do projeto SeLiga"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                      <Carousel.Item>
-                        <img
-                          src={fotoSeLiga4}
-                          alt="Quarta imagem do projeto SeLiga"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                      <Carousel.Item>
-                        <img
-                          src={fotoSeLiga5}
-                          alt="Quinta imagem do projeto SeLiga"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                    </Carousel>
-                  </a>
-                  <div className="titulo-projeto-container">
-                    <h3 className="titulo-projeto-cada">
-                      <a
-                        href="https://recreya.onrender.com"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="link"
-                      >
-                        SeLiga
-                      </a>
-                    </h3>
-
-                    <p className="descricao-projeto">
-                      Projeto desenvolvido para a universidade onde atuei na
-                      criação da interface web. O objetivo foi transformar dados
-                      complexos de verificação de notícias em um painel simples
-                      e acessível, utilizando componentes modernos para
-                      facilitar a checagem de informações pelo usuário final.
-                    </p>
-                  </div>
-                </div>
-                <div className="bloco-projetos">
-                  <h3 className="titulo-cima-bloco">
-                    Web Design & Desenvolvimento
-                  </h3>
-                  <a
-                    href="https://marcusvrezende.github.io/recreya/"
-                    className="link"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Carousel
-                      fade
-                      className="foto-carrossel-container"
-                      controls={false}
-                      indicators={false}
-                      interval={2000}
-                    >
-                      <Carousel.Item>
-                        <img
-                          src={fotoRecreya1}
-                          alt="Primeira imagem do site Recreya"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                      <Carousel.Item>
-                        <img
-                          src={fotoRecreya2}
-                          alt="Segunda imagem do site Recreya"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                      <Carousel.Item>
-                        <img
-                          src={fotoRecreya3}
-                          alt="Terceira imagem do site Recreya"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                      <Carousel.Item>
-                        <img
-                          src={fotoRecreya4}
-                          alt="Quarta imagem do site Recreya"
-                          className="foto-carrossel"
-                        />
-                      </Carousel.Item>
-                    </Carousel>
-                  </a>
-                  <div className="titulo-projeto-container">
-                    <h3 className="titulo-projeto-cada">
-                      <a
-                        href="https://recreya.onrender.com"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="link"
-                      >
-                        Recreya
-                      </a>
-                    </h3>
-
-                    <p className="descricao-projeto">
-                      Website institucional desenvolvido com React e Tailwind
-                      CSS. O projeto foca em componentes dinâmicos e estilização
-                      otimizada para oferecer uma experiência de usuário leve e
-                      interativa, refletindo a energia e o dinamismo do setor de
-                      eventos.
-                    </p>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-        {isMobile && (
-          <div className="container-botao-ver-mais">
-            <button
-              className="botao-ver-mais"
-              onClick={() => setMostrarTodos(!mostrarTodos)}
+        <ul className="lista-projetos">
+          {PROJETOS.map((projeto, indice) => (
+            <li
+              key={projeto.nome}
+              className="item-projeto init-hidden"
+              style={{ transitionDelay: `${indice * 150}ms` }}
             >
-              {mostrarTodos ? "Ver Menos" : "Ver Mais Projetos.."}
-            </button>
-          </div>
-        )}
+              <article className="card-projeto">
+                <a
+                  href={projeto.site}
+                  className="moldura-print"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Abrir o site ${projeto.nome}`}
+                >
+                  <img
+                    src={projeto.print}
+                    alt={`Página do site ${projeto.nome}`}
+                    className="print-projeto"
+                    loading="lazy"
+                  />
+                </a>
+
+                <div className="corpo-projeto">
+                  <span className="papel-projeto">{projeto.papel}</span>
+                  <h3 className="nome-projeto">{projeto.nome}</h3>
+                  <p className="descricao-projeto">{projeto.descricao}</p>
+
+                  <ul className="tags-projeto" aria-label="Tecnologias">
+                    {projeto.stack.map((tecnologia) => (
+                      <li key={tecnologia} className="tag-projeto">
+                        {tecnologia}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="botoes-projeto">
+                    <a
+                      href={projeto.site}
+                      className="botao-projeto botao-projeto-principal"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <FaExternalLinkAlt aria-hidden="true" /> Ver site
+                    </a>
+                    {projeto.codigo && (
+                      <a
+                        href={projeto.codigo}
+                        className="botao-projeto botao-projeto-contorno"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <FaGithub aria-hidden="true" /> Código
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mais-projetos init-hidden">
+          <a
+            href="https://github.com/MarcusVRezende"
+            className="link-mais-projetos"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FaGithub aria-hidden="true" /> Ver mais projetos no GitHub{" "}
+            <FaArrowRight aria-hidden="true" className="seta-mais-projetos" />
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
+
 export default Projetos;

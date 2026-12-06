@@ -295,7 +295,7 @@
 /*
   Animação de fundo da navbar
   ---------------------------
-  ::before: dois brilhos (azul e roxo, mesmas cores do fundo de estrelas)
+  ::before: dois brilhos (ciano e azul royal) que passam devagar
   que passam devagar de um lado para o outro.
   ::after: um feixe de luz que corre pela linha de baixo da navbar.
   As cores vêm de --navbar-aurora-* em index.css, uma para cada tema.
@@ -343,11 +343,11 @@
   Tema claro: no creme, brilho colorido vira mancha. Aqui a navbar usa a
   mesma cor do céu do topo e a animação é um reflexo de luz suave que
   atravessa a barra de tempos em tempos, como luz batendo em papel.
-  A linha de baixo vira um degradê azul e roxo fixo, com o feixe por cima.
+  A linha de baixo vira um degradê ciano e laranja fixo, com o feixe por cima.
 */
 [data-theme="light"] .navbar-container {
     border-bottom: 1px solid transparent;
-    border-image: linear-gradient(90deg, transparent, var(--navbar-borda) 20%, rgba(146, 0, 126, 0.22) 80%, transparent) 1;
+    border-image: linear-gradient(90deg, transparent, var(--navbar-borda) 20%, rgba(255, 159, 67, 0.22) 80%, transparent) 1;
 }
 
 [data-theme="light"] .navbar-container::before {
