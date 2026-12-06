@@ -43,7 +43,19 @@
     border: none;
     color: var(--cor-primaria);
     font-size: 2rem;
-    padding: 0 1.5rem 0 0;
+    /* Mesma altura do botão de tema (44px) e ícone centrado, para os dois
+       ficarem alinhados pelo meio */
+    height: 44px;
+    min-width: 44px;
+    line-height: 1;
+    padding: 0;
+    margin-right: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-icon svg {
+    display: block;
 }
 
 .nav-link-mobile {
@@ -253,7 +265,7 @@
     }
 
     .mobile-menu-icon {
-        display: block;
+        display: flex;
     }
 
     .mobile-menu-dropdown {
