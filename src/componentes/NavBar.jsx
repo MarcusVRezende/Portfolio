@@ -5,14 +5,12 @@ import Navbar from "react-bootstrap/Navbar";
 import "../styles/navbar.css";
 import { FaBars, FaTimes } from "react-icons/fa";
 import BotaoTema from "./BotaoTema";
+import BotaoIdioma from "./BotaoIdioma";
+import { useIdioma } from "../hooks/useIdioma";
 
-// Links da navbar. O id é o id da seção na página.
-const LINKS = [
-  { id: "sobre", texto: "Sobre" },
-  { id: "projetos", texto: "Projetos" },
-  { id: "habilidades", texto: "Habilidades" },
-  { id: "contatos", texto: "Contatos" },
-];
+// Links da navbar. O id é o id da seção na página; o texto vem de
+// nav.links em src/idioma/pt.js e en.js.
+const LINKS = [{ id: "sobre" }, { id: "projetos" }, { id: "habilidades" }, { id: "contatos" }];
 
 // A partir de quantos pixels rolados a navbar encolhe
 const LIMITE_ROLAGEM = 40;
@@ -37,6 +35,7 @@ function secaoVisivel() {
 }
 
 function NavBar() {
+  const { t } = useIdioma();
   const [menuAberto, setMenuAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
   const [ativo, setAtivo] = useState("");
@@ -83,32 +82,33 @@ function NavBar() {
   return (
     <Navbar fixed="top" className={`navbar-completo ${rolou ? "rolada" : ""}`}>
       <Container className="navbar-container">
-        <Navbar.Brand href="#home" aria-label="Marcus Rezende, voltar ao início">
+        <Navbar.Brand href="#home" aria-label={t.nav.logo}>
           MR<span className="logo-ponto">.</span>
         </Navbar.Brand>
 
         {/* Menu Desktop */}
         <Nav className="navegacao">
-          {LINKS.map(({ id, texto }) => (
+          {LINKS.map(({ id }) => (
             <Nav.Link
               key={id}
               href={`#${id}`}
               className={ativo === id ? "ativo" : ""}
               aria-current={ativo === id ? "location" : undefined}
             >
-              {texto}
+              {t.nav.links[id]}
             </Nav.Link>
           ))}
         </Nav>
 
         <div className="navbar-acoes">
+          <BotaoIdioma />
           <BotaoTema />
 
           {/* Botão Hambúrguer */}
           <button
             className="mobile-menu-icon"
             onClick={alterarMenu}
-            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-label={menuAberto ? t.nav.fecharMenu : t.nav.abrirMenu}
             aria-expanded={menuAberto}
             aria-controls="menu-celular"
           >
@@ -123,7 +123,7 @@ function NavBar() {
         className={`mobile-menu-dropdown ${menuAberto ? "show" : ""}`}
         inert={menuAberto ? undefined : true}
       >
-        {LINKS.map(({ id, texto }, indice) => (
+        {LINKS.map(({ id }, indice) => (
           <a
             key={id}
             href={`#${id}`}
@@ -132,7 +132,7 @@ function NavBar() {
             style={{ "--atraso": `${indice * 60}ms` }}
             onClick={fecharMenu}
           >
-            {texto}
+            {t.nav.links[id]}
           </a>
         ))}
       </div>

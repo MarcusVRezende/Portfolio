@@ -1,7 +1,11 @@
 import { FaHeart, FaArrowUp } from "react-icons/fa";
 import "../styles/footer.css";
+import { useIdioma } from "../hooks/useIdioma";
 
 function Footer() {
+  const { t: textos } = useIdioma();
+  const t = textos.footer;
+
   function voltarAoTopo(e) {
     e.preventDefault();
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10,15 +14,13 @@ function Footer() {
 
   return (
     <footer className="footer">
-      <p className="texto-footer">
-        © 2026 Marcus Rezende | Todos os direitos reservados.
-      </p>
+      <p className="texto-footer">{t.direitos}</p>
       <a href="#home" className="voltar-topo" onClick={voltarAoTopo}>
-        Voltar ao topo <FaArrowUp aria-hidden="true" />
+        {t.voltarTopo} <FaArrowUp aria-hidden="true" />
       </a>
       <p className="frase-footer">
-        Feito com <FaHeart className="icone-footer" aria-label="amor" /> em
-        Brasília
+        {t.feitoCom} <FaHeart className="icone-footer" aria-label={t.amor} />{" "}
+        {t.lugar}
       </p>
     </footer>
   );

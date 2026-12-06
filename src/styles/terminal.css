@@ -33,17 +33,17 @@
 }
 
 .t-prompt {
-  color: var(--tk-prop);
+  color: var(--t-prompt);
   font-weight: 700;
 }
 
 .t-dim { color: var(--codigo-numero); }
-.t-destaque { color: var(--tk-str); }
-.t-ok { color: var(--tk-prop); }
+.t-destaque { color: var(--t-destaque); }
+.t-ok { color: var(--t-ok); }
 .t-erro { color: #ff6b81; }
 
 .t-link {
-  color: var(--tk-var);
+  color: var(--t-link);
   text-decoration: none;
   border-bottom: 1px dashed currentColor;
 }
@@ -89,7 +89,7 @@
   border-radius: 20px;
   border: 1px solid var(--codigo-borda);
   background: transparent;
-  color: var(--tk-prop);
+  color: var(--t-prompt);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }

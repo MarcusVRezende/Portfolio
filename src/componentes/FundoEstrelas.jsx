@@ -25,7 +25,7 @@ function lerCorEstrela(variavelCor) {
 /*
   Props (opcionais):
   - variavelCor: variável CSS com a cor das estrelas em "r, g, b". A home usa
-    --estrela-rgb; a seção Sobre usa --estrela-sobre-rgb (rosa).
+    --estrela-rgb; a seção Sobre usa --estrela-sobre-rgb (cinza).
   - className: classe extra para ajustar o canvas em cada seção.
   - densidade: px² por estrela. Maior = menos estrelas (padrão DENSIDADE).
 */

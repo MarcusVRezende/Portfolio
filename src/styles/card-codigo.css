@@ -8,11 +8,17 @@
   --codigo-brilho: rgba(255, 255, 255, 0.1);
   --codigo-texto: #e6e6e6;
   --codigo-numero: rgba(214, 222, 235, 0.3);
-  --tk-kw: #ffffff;
-  --tk-var: #d0d0d0;
-  --tk-prop: #bdbdbd;
-  --tk-str: #9e9e9e;
-  --tk-op: #e6e6e6;
+  /* Cores de sintaxe do tema Dark+ do VS Code */
+  --tk-kw: #569cd6;   /* const, true */
+  --tk-var: #4fc1ff;  /* marcus */
+  --tk-prop: #9cdcfe; /* role, stack... */
+  --tk-str: #ce9178;  /* "textos" */
+  --tk-op: #d4d4d4;   /* = { } [ ] , : */
+  /* Respostas dos outros comandos do terminal (fora do código) */
+  --t-destaque: #9e9e9e;
+  --t-ok: #bdbdbd;
+  --t-prompt: #bdbdbd;
+  --t-link: #d0d0d0;
 }
 
 [data-theme="light"] {
@@ -22,11 +28,16 @@
   --codigo-brilho: rgba(0, 0, 0, 0.12);
   --codigo-texto: #1a1a1a;
   --codigo-numero: rgba(36, 41, 47, 0.55);
-  --tk-kw: #000000;
-  --tk-var: #333333;
-  --tk-prop: #444444;
-  --tk-str: #666666;
-  --tk-op: #1a1a1a;
+  /* Cores de sintaxe do tema Light+ do VS Code */
+  --tk-kw: #0000ff;
+  --tk-var: #0070c1;
+  --tk-prop: #001080;
+  --tk-str: #a31515;
+  --tk-op: #000000;
+  --t-destaque: #666666;
+  --t-ok: #444444;
+  --t-prompt: #444444;
+  --t-link: #333333;
 }
 
 .card-codigo {
