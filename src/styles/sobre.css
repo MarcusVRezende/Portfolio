@@ -1,294 +1,309 @@
-@import url('https://fonts.googleapis.com/css2?family=Jura:wght@300..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jura:wght@300..700&display=swap');
+/*
+  Seção Sobre
+  -----------
+  Fundo: o mesmo céu em degradê da home, com estrelas paradas desenhadas só
+  com CSS (sem imagem pesada). As cores vêm de index.css, então segue o tema.
+  Layout: duas colunas no computador (perfil | texto e trajetória) e uma
+  coluna no celular.
+*/
 
 .sobre-container {
-    background-image: url('../assets/fotos-fundos/fundo2.png');
+    position: relative;
     color: var(--cor-texto);
     background-color: var(--cor-fundo);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    /* Três camadas de estrelas com tamanhos de "azulejo" diferentes, para
+       não formar um padrão repetido, e o céu por baixo */
+    background-image:
+        radial-gradient(1.5px 1.5px at 23px 41px, rgba(var(--estrela-rgb), 0.7), transparent 100%),
+        radial-gradient(1px 1px at 130px 95px, rgba(var(--estrela-rgb), 0.5), transparent 100%),
+        radial-gradient(1.2px 1.2px at 67px 160px, rgba(var(--estrela-rgb), 0.6), transparent 100%),
+        radial-gradient(1px 1px at 200px 22px, rgba(var(--estrela-rgb), 0.45), transparent 100%),
+        radial-gradient(1.8px 1.8px at 150px 250px, rgba(var(--estrela-rgb), 0.55), transparent 100%),
+        radial-gradient(1px 1px at 290px 180px, rgba(var(--estrela-rgb), 0.4), transparent 100%),
+        var(--ceu-sobre);
+    background-size:
+        173px 173px,
+        173px 173px,
+        241px 241px,
+        241px 241px,
+        317px 317px,
+        317px 317px,
+        100% 100%;
+    background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0px;
+    padding: 120px 6% 100px;
+    /* Para a navbar fixa não cobrir o título ao clicar em "Sobre" */
+    scroll-margin-top: 70px;
 }
 
 .sobre {
-
-    flex-direction: column;
-    display: flex;
-    padding: 60px;
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: 4rem;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
 }
+
+/* ---------- Coluna da esquerda: foto e fatos ---------- */
+
+.sobre-coluna-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 110px;
+}
+
+/* Borda em degradê: o fundo da moldura é o degradê e a foto fica por cima,
+   com um respiro (padding) que vira a "borda" */
+.moldura-foto {
+    width: min(280px, 70vw);
+    aspect-ratio: 1;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+    box-shadow: 0 0 30px rgba(5, 160, 202, 0.25), 0 0 60px rgba(146, 0, 126, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.moldura-foto:hover {
+    transform: scale(1.03) rotate(-1deg);
+    box-shadow: 0 0 40px rgba(5, 160, 202, 0.4), 0 0 80px rgba(146, 0, 126, 0.25);
+}
+
+.foto-sobre {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 4px solid var(--cor-fundo);
+}
+
+.fatos-sobre {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.fato {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: var(--card-fundo);
+    border: 1px solid var(--navbar-borda);
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.fato:hover {
+    transform: translateY(-3px);
+    border-color: var(--cor-primaria);
+}
+
+.fato-icone {
+    color: var(--cor-primaria);
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.fato-titulo {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.25;
+}
+
+.fato-detalhe {
+    font-size: 0.82rem;
+    color: var(--cor-texto-apagado);
+}
+
+/* ---------- Coluna da direita: texto e trajetória ---------- */
 
 .titulo-sobre {
     font-family: "Jura", sans-serif;
     font-weight: 700;
-    font-size: 4rem;
-    padding: 20px;
-    padding-left: 0px;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin: 0 0 1.25rem;
 }
 
-.frase {
-    padding: 0px 0px;
-    font-size: 3.3rem;
-    width: 90%;
-    font-weight: 500;
-    color: var(--cor-primaria);
-    line-height: 1.2;
+.destaque-sobre {
+    background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .texto-sobre {
+    font-family: "Inter", sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: left;
+    max-width: 62ch;
+}
+
+.texto-sobre p {
+    margin-bottom: 1rem;
+}
+
+.subtitulo-sobre {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
     font-size: 1.5rem;
-    width: 85%;
-    text-align: justify;
+    color: var(--cor-primaria);
+    margin: 2.25rem 0 1.25rem;
 }
 
-.sessao-foto {
-    flex: 1;
-    display: flex;
-    margin-top: 40%;
-
-}
-
-.foto-sobre {
-    width: 100%;
-    margin-left: -10%;
-    border-radius: 50%;
-    border: 2px solid var(--cor-primaria);
-    box-shadow: 0px 0px 25px #0000002d;
+/* Linha vertical em degradê com uma bolinha em cada marco */
+.linha-do-tempo {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
     position: relative;
 }
 
-.foto-sobre:hover {
-    transform: scale(1.05);
-    transition: all 0.3s ease;
-    box-shadow: 0px 0px 15px var(--cor-primaria);
-
+.linha-do-tempo::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--cor-secundaria), var(--cor-primaria));
+    opacity: 0.6;
 }
 
-.conteudo-sobre {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    /* FAZ A FOTO SUBIR: Alinha tudo pelo topo */
-    gap: 0px;
+.marco {
+    position: relative;
+    padding-bottom: 1.5rem;
 }
 
-.conteudo-texto-sobre {
-    flex: 2.0;
-    margin-top: 2%;
+.marco:last-child {
+    padding-bottom: 0;
 }
 
+.marco::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.75rem + 1px);
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cor-fundo);
+    border: 2px solid var(--cor-primaria);
+}
 
-@media (max-width: 1024px) {
+/* O marco atual pulsa, como o selo "Aberto a novas oportunidades" da home */
+.marco-atual::before {
+    background: var(--cor-primaria);
+    box-shadow: 0 0 0 4px rgba(5, 160, 202, 0.2);
+    animation: marco-pulso 2s ease-in-out infinite;
+}
+
+@keyframes marco-pulso {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(5, 160, 202, 0.25); }
+    50% { box-shadow: 0 0 0 8px rgba(5, 160, 202, 0); }
+}
+
+.marco-periodo {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cor-secundaria-forte);
+}
+
+[data-theme="light"] .marco-periodo {
+    color: var(--cor-secundaria);
+}
+
+.marco-titulo {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0.2rem 0 0.25rem;
+}
+
+.marco-lugar {
+    font-weight: 400;
+    color: var(--cor-texto-apagado);
+}
+
+.marco-descricao {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--cor-texto-apagado);
+    margin: 0;
+}
+
+/* ---------- Tablet e celular ---------- */
+
+@media (max-width: 900px) {
+    .sobre-container {
+        padding: 100px 6% 70px;
+    }
 
     .sobre {
-        display: flex;
-        padding: 20px 50px;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .sobre-coluna-perfil {
+        position: static;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+
+    /* Título vem antes da foto no celular */
+    .sobre-coluna-texto {
+        display: contents;
     }
 
     .titulo-sobre {
-        font-size: 3rem;
-        padding: 20px;
-        padding-left: 0px;
-        padding-top: 70px;
-    }
-
-    .frase {
-        padding: 0px 0px;
-        font-size: 2.5rem;
-        width: 100%;
-
-    }
-
-    .texto-sobre {
-        font-size: 1.14rem;
-        width: 100%;
-        text-align: justify;
-    }
-
-    .sessao-foto {
-        margin-top: 55%;
-
-    }
-
-    .foto-sobre {
-        width: 80%;
-        margin-left: 18%;
+        order: -1;
+        text-align: center;
+        margin-bottom: 0;
     }
 }
 
-@media (max-width: 768px) {
-
-    .sobre {
-        display: flex;
-        padding: 20px 50px;
-    }
-
-
-    .frase {
-        padding: 0px 0px;
-        font-size: 1.5rem;
-        width: 200%;
+@media (max-width: 480px) {
+    .sobre-container {
+        padding: 90px 5% 60px;
     }
 
     .texto-sobre {
-        font-size: 1.1rem;
-        width: 140%;
-        text-align: justify;
+        font-size: 1.02rem;
     }
 
-    .sessao-foto {
-        margin-top: 65%;
+    .fato {
+        padding: 0.75rem 0.8rem;
     }
 
-    .foto-sobre {
-        width: 65%;
-        margin-left: 40%;
+    .fato-titulo {
+        font-size: 0.88rem;
     }
 }
 
-
-
-@media (max-width: 470px) {
-
-
-    .titulo-sobre {
-        font-weight: 700;
-        font-size: 2.1rem;
-        padding: 20px;
-        padding-left: 0px;
-        width: 150%;
-    }
-    .texto-sobre {
-        margin-left: 0%;
-
-        padding: 7px;
-        font-size: 1.1rem;
-        width: 260%;
+@media (prefers-reduced-motion: reduce) {
+    .marco-atual::before {
+        animation: none;
     }
 
-    .sobre {
-        display: flex;
-        padding: 80px 25px;
+    .moldura-foto,
+    .fato {
+        transition: none;
     }
-
-
-    .frase {
-        padding: 0px;
-        font-size: 1.8rem;
-        width: 140%;
-    }
-
-
-    .sessao-foto {
-        margin-top: 20%;
-    }
-
-    .foto-sobre {
-        width: 70%;
-        margin-left: 30%;
-    }
-}
-@media (max-width: 405px) {
-    .texto-sobre {
-        margin-left: 5%;
-
-        padding: 2px;
-        font-size: 1.1rem;
-        width: 220%;
-    }
-}
-@media (max-width: 375px) {
-
-
-    .titulo-sobre {
-        font-weight: 700;
-        font-size: 2.2rem;
-        padding: 15px;
-        padding-left: 0px;
-    }
-
-    .sobre {
-        padding: 80px 15px;
-    }
-
-
-    .frase {
-        padding: 5px;
-        font-size: 1.5rem;
-        width: 140%;
-    }
-
-    .texto-sobre {
-        padding: 10px;
-        font-size: 1rem;
-        width: 230%;
-    }
-
-    .sessao-foto {
-        margin-top: 15%;
-    }
-
-    .foto-sobre {
-        width: 70%;
-        margin-left: 30%;
-    }
-
-}
-@media (max-width: 356px) {
-
-
-
-    .texto-sobre {
-        padding: 10px;
-        font-size: 1rem;
-        width: 220%;
-    }
-
-    .sessao-foto {
-        margin-top: 30%;
-    }
-
-}
-
-@media (max-width: 333px) {
-    .sobre {
-        padding: 100px 15px;
-        padding-bottom: 40px;
-    }
-
-    .titulo-sobre {
-        font-size: 2rem;
-        width: 170%;
-    }
-
-    .frase {
-        padding: 5px;
-        font-size: 1.2rem;
-        width: 130%;
-    }
-
-    .texto-sobre {
-        padding: 10px;
-        font-size: 0.8rem;
-        width: 250%;
-    }
-
-    .sessao-foto {
-        margin-top: 20%;
-    }
-
-    .foto-sobre {
-        width: 70%;
-        margin-left: 28%;
-    }
-
-}
-/* Tema claro: sem a imagem de galáxia, com um degradê suave */
-[data-theme="light"] .sobre-container {
-    background-image: linear-gradient(135deg, #f2eadb, #ecdfdc);
 }

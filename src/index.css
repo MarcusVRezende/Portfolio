@@ -26,6 +26,8 @@
   /* Navbar depois de rolar: translúcida, deixa as estrelas aparecerem */
   --navbar-fundo-rolada: rgba(2, 2, 20, 0.72);
   --menu-mobile-fundo: rgba(2, 2, 20, 0.96);
+  /* Barra de rolagem lateral */
+  --rolagem-trilho: #05051a;
   /* Animação de fundo da navbar: brilhos azul e roxo que passam devagar */
   --navbar-aurora-azul: rgba(5, 160, 202, 0.28);
   --navbar-aurora-roxo: rgba(146, 0, 126, 0.3);
@@ -46,6 +48,8 @@
   --estrela-rgb: 255, 255, 255;
   /* Opacidade das estrelas (1 = total) e brilho escuro atrás do título */
   --estrelas-opacidade: 0.5;
+  /* Céu da seção Sobre: continua de onde o céu do topo termina */
+  --ceu-sobre: linear-gradient(to bottom, #08104d 0%, #050a33 45%, #02021e 100%);
   --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(2, 2, 30, 0.85) 0%, rgba(2, 2, 30, 0.5) 50%, transparent 100%);
 }
 
@@ -71,6 +75,7 @@
   --navbar-borda: rgba(0, 118, 154, 0.22);
   --navbar-fundo-rolada: rgba(244, 236, 221, 0.78);
   --menu-mobile-fundo: rgba(244, 236, 221, 0.97);
+  --rolagem-trilho: #e9dfcc;
   /* No creme o brilho fica bem fraco, senão vira uma mancha */
   --navbar-aurora-azul: rgba(0, 118, 154, 0.09);
   --navbar-aurora-roxo: rgba(146, 0, 126, 0.06);
@@ -91,6 +96,7 @@
   --ceu: linear-gradient(170deg, #f4ecdd 0%, #ede3d0 55%, #ecdcd8 100%);
   --estrela-rgb: 70, 82, 160;
   --estrelas-opacidade: 0.45;
+  --ceu-sobre: linear-gradient(to bottom, #ecdcd8 0%, #ede3d0 45%, #f2eadb 100%);
   --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(244, 236, 221, 0.9) 0%, rgba(244, 236, 221, 0.5) 50%, transparent 100%);
 }
 
@@ -102,4 +108,43 @@ body {
   background-color: var(--cor-fundo);
   color: var(--cor-texto);
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/*
+  Barra de rolagem lateral
+  ------------------------
+  Trilho na cor do fundo de cada tema e "pegador" em degradê azul e roxo,
+  as cores da marca. Chrome, Edge e Safari usam ::-webkit-scrollbar.
+  O Firefox não aceita degradê, então lá fica azul sólido (o @supports
+  evita que o scrollbar-color anule o degradê no Chrome).
+*/
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--rolagem-trilho);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--cor-primaria), var(--cor-secundaria));
+  border-radius: 10px;
+  /* Borda da cor do trilho deixa o pegador mais fino e "solto" */
+  border: 2px solid var(--rolagem-trilho);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--cor-primaria-hover), var(--cor-secundaria-forte));
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--rolagem-trilho);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--cor-primaria) var(--rolagem-trilho);
+    scrollbar-width: thin;
+  }
 }
