@@ -15,8 +15,12 @@
   color: var(--codigo-texto);
   white-space: pre-wrap;
   word-break: break-word;
-  scrollbar-width: thin;
-  scrollbar-color: var(--codigo-borda) transparent;
+  /* Barra de rolagem escondida (ainda rola com a roda do mouse/dedo) */
+  scrollbar-width: none;
+}
+
+.terminal-corpo::-webkit-scrollbar {
+  display: none;
 }
 
 .terminal-cmd {
@@ -88,6 +92,10 @@
   color: var(--tk-prop);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
+}
+
+[data-theme="light"] .terminal-atalhos button {
+  border-color: rgba(0, 118, 154, 0.35);
 }
 
 .terminal-atalhos button:hover {

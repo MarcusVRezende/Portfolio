@@ -52,30 +52,33 @@
   --cor-texto-suave: #5b6075;
   --cor-texto-apagado: rgba(20, 20, 43, 0.55);
 
-  --cor-primaria: #0287ab;
-  --cor-primaria-forte: #0278a0;
-  --cor-primaria-hover: #00a3cc;
+  /* Azul um pouco mais escuro que no tema escuro, para ter contraste no fundo claro */
+  --cor-primaria: #00769a;
+  --cor-primaria-forte: #00698a;
+  --cor-primaria-hover: #0091bd;
   --cor-secundaria: #92007e;
   --cor-secundaria-forte: #c4009f;
   --cor-secundaria-escura: #6b1a5e;
 
   --navbar-fundo: rgba(255, 255, 255, 0.92);
-  --navbar-borda: #0287ab33;
-  --menu-mobile-fundo: #0287ab;
+  --navbar-borda: rgba(0, 118, 154, 0.3);
+  --menu-mobile-fundo: #00769a;
 
   --card-fundo: rgba(255, 255, 255, 0.85);
   --caixa-fundo: #ffffff;
   --icone-redes-fundo: #ffffff;
-  --icone-redes-cor: #0287ab;
+  --icone-redes-cor: #00769a;
 
   --sombra: rgba(20, 20, 60, 0.25);
   --sombra-suave: rgba(20, 20, 60, 0.2);
-  --sombra-texto: rgba(255, 255, 255, 0.6);
+  /* Sem sombra no texto: no fundo claro ela deixa as letras "borradas" */
+  --sombra-texto: transparent;
 
   --contatos-fundo: linear-gradient(#f7e6f4 20%, #e2f4f9);
 
-  --ceu: linear-gradient(to bottom, #f3f6ff, #dbe4ff);
-  --estrela-rgb: 30, 42, 110;
+  /* Céu claro com um toque lilás no fim, combinando com o roxo da marca */
+  --ceu: linear-gradient(170deg, #f7f8ff 0%, #e9edff 55%, #f1e7f6 100%);
+  --estrela-rgb: 70, 82, 160;
   --estrelas-opacidade: 0.45;
   --foco-titulo: radial-gradient(ellipse 40% 55% at 28% 50%, rgba(243, 246, 255, 0.9) 0%, rgba(243, 246, 255, 0.5) 50%, transparent 100%);
 }

@@ -143,6 +143,25 @@
     font-weight: 700;
 }
 
+/* Tema claro: palavra em destaque com o degradê azul → roxo dos botões */
+[data-theme="light"] .destacado {
+    background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Tema claro: estrelas mais suaves para não pesar no fundo claro */
+[data-theme="light"] .fundo-estrelas {
+    opacity: 0.7;
+}
+
+/* Tema claro: borda clara do botão principal some no fundo claro */
+[data-theme="light"] .botao1 {
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(146, 0, 126, 0.2);
+}
+
 /* Fantasma e texto digitado ficam empilhados no mesmo lugar */
 .subtitulo {
     display: grid;
@@ -259,6 +278,44 @@
     transform: translateY(-2px);
 }
 
+/* Seta "role para baixo" no fim do topo */
+.seta-rolar {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    border-radius: 50%;
+    border: 1px solid var(--navbar-borda);
+    color: var(--cor-primaria);
+    font-size: 1.1rem;
+    background: var(--navbar-fundo);
+    cursor: pointer;
+    animation: quicar 2s ease-in-out infinite;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.seta-rolar:hover {
+    color: var(--cor-primaria-hover);
+    border-color: var(--cor-primaria-hover);
+}
+
+@keyframes quicar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seta-rolar {
+        animation: none;
+    }
+}
+
 .inicio-conteudo .card-codigo {
     justify-self: end;
 }
@@ -292,6 +349,11 @@
 
     .inicio-conteudo .card-codigo {
         justify-self: center;
+    }
+
+    /* Empilhado, o conteúdo é alto e a seta ficaria em cima do terminal */
+    .seta-rolar {
+        display: none;
     }
 }
 

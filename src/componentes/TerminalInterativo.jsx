@@ -17,7 +17,7 @@ const PROJETOS = [
   { nome: "Recreya", desc: "site institucional em React + Tailwind", link: "https://marcusvrezende.github.io/recreya/" },
 ];
 
-// Resumo em formato de código (o mesmo do antigo card), com cores por tipo
+// Resumo em formato de código, com cores por tipo (classes tk-* em card-codigo.css)
 const PERFIL = [
   [["kw", "const "], ["var", "marcus"], ["op", " = {"]],
   [["prop", "  cargo"], ["op", ": "], ["str", '"Dev Full Stack"'], ["op", ","]],

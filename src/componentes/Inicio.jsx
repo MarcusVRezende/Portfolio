@@ -1,11 +1,8 @@
 import "../styles/inicio.css";
 import FundoEstrelas from "./FundoEstrelas";
-import CardCodigo from "./CardCodigo";
 import TerminalInterativo from "./TerminalInterativo";
-import EsferaTecnologias from "./EsferaTecnologias";
-import ConstelacaoSkills from "./ConstelacaoSkills";
 import { useFrasesRotativas } from "../hooks/useFrasesRotativas";
-import { FaGithub, FaLinkedinIn, FaRegFileAlt } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaRegFileAlt, FaChevronDown } from "react-icons/fa";
 
 // Selo acima do nome. Mude o texto ou deixe vazio ("") para esconder.
 const STATUS = "Aberto a novas oportunidades";
@@ -26,19 +23,6 @@ const FRASES = [
   [["", "Estudante de "], ["destacado", "Engenharia de Software"], ["", " na UnB"]],
   [["", "Transformando "], ["destacado", "ideias"], ["", " em projetos reais"]],
 ];
-
-/*
-  O que aparece à direita do texto. Para testar outra versão, troque o nome
-  em LADO_DIREITO: "terminal", "esfera", "constelacao" ou "codigo"
-  (o card de código anterior).
-*/
-const LADO_DIREITO = "terminal";
-const OPCOES_LADO_DIREITO = {
-  codigo: CardCodigo,
-  terminal: TerminalInterativo,
-  esfera: EsferaTecnologias,
-  constelacao: ConstelacaoSkills,
-};
 
 const textoDaFrase = (frase) => frase.map(([, t]) => t).join("");
 const TAMANHOS = FRASES.map((f) => textoDaFrase(f).length);
@@ -78,7 +62,6 @@ function SubtituloRotativo() {
 }
 
 function Inicio() {
-  const LadoDireito = OPCOES_LADO_DIREITO[LADO_DIREITO];
 
   return (
     <div className="inicio-container" id="home">
@@ -135,9 +118,14 @@ function Inicio() {
             </div>
           </div>
 
-          <LadoDireito />
+          <TerminalInterativo />
         </div>
       </div>
+
+      {/* Seta para descer até a seção Sobre */}
+      <a href="#sobre" className="seta-rolar" aria-label="Rolar para a seção Sobre">
+        <FaChevronDown />
+      </a>
     </div>
   );
 }

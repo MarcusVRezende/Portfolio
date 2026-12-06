@@ -1,4 +1,5 @@
-/* Card de código do topo. Cores do editor por tema. */
+/* Janela estilo editor usada pelo terminal do topo: cores por tema,
+   barra com as bolinhas e cores de sintaxe (tk-*). */
 :root,
 [data-theme="dark"] {
   --codigo-fundo: rgba(8, 10, 38, 0.82);
@@ -15,15 +16,15 @@
 }
 
 [data-theme="light"] {
-  --codigo-fundo: rgba(255, 255, 255, 0.9);
-  --codigo-barra: rgba(20, 20, 60, 0.04);
-  --codigo-borda: rgba(2, 135, 171, 0.3);
-  --codigo-brilho: rgba(146, 0, 126, 0.15);
+  --codigo-fundo: rgba(255, 255, 255, 0.92);
+  --codigo-barra: #f3f4fa;
+  --codigo-borda: rgba(70, 82, 160, 0.22);
+  --codigo-brilho: rgba(70, 82, 160, 0.18);
   --codigo-texto: #24292f;
-  --codigo-numero: rgba(36, 41, 47, 0.3);
+  --codigo-numero: rgba(36, 41, 47, 0.55);
   --tk-kw: #92007e;
   --tk-var: #0550ae;
-  --tk-prop: #0287ab;
+  --tk-prop: #00769a;
   --tk-str: #0a7a3e;
   --tk-op: #24292f;
 }
@@ -73,55 +74,13 @@
   color: var(--codigo-numero);
 }
 
-.card-codigo-corpo {
-  display: grid;
-  margin: 0;
-  padding: 20px 22px;
-  font-family: "Fira Code", "JetBrains Mono", Consolas, "Courier New", monospace;
-  font-size: 0.98rem;
-  line-height: 1.75;
-  color: var(--codigo-texto);
-  white-space: pre;
-  overflow: hidden;
-}
-
-/* Fantasma e texto ficam empilhados na mesma célula do grid */
-.card-codigo-fantasma,
-.card-codigo-texto {
-  grid-area: 1 / 1;
-  font: inherit;
-  color: inherit;
-}
-
-.card-codigo-fantasma {
-  visibility: hidden;
-}
-
-.card-codigo .numero {
-  display: inline-block;
-  width: 2ch;
-  margin-right: 1.4ch;
-  text-align: right;
-  color: var(--codigo-numero);
-  user-select: none;
-}
-
 .tk-kw { color: var(--tk-kw); }
 .tk-var { color: var(--tk-var); }
 .tk-prop { color: var(--tk-prop); }
 .tk-str { color: var(--tk-str); }
 .tk-op { color: var(--tk-op); }
 
-.cursor {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  margin-left: 1px;
-  vertical-align: text-bottom;
-  background: var(--cor-primaria);
-  animation: piscar 1s steps(1) infinite;
-}
-
+/* Usado pelo cursor do subtítulo (inicio.css) */
 @keyframes piscar {
   50% { opacity: 0; }
 }
@@ -135,14 +94,6 @@
   }
 }
 
-@media (max-width: 600px) {
-  .card-codigo-corpo {
-    font-size: 0.72rem;
-    padding: 14px 12px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
   .card-codigo, .card-codigo:hover { transition: none; }
 }
