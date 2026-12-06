@@ -66,19 +66,13 @@
     padding: 0;
     margin: 0;
     display: grid;
-    /* 6 colunas: 3 cards em cima e 2 centralizados embaixo */
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1.5rem;
+    /* Os 5 cards lado a lado no computador */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
 }
 
 .item-area {
     display: flex;
-    grid-column: span 2;
-}
-
-/* Os dois últimos cards ficam centralizados na segunda linha */
-.item-area:nth-child(4) {
-    grid-column: 2 / span 2;
 }
 
 /* O "surgir" (init-hidden) fica no <li>; o hover fica no card */
@@ -86,7 +80,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    padding: 1.6rem 1.5rem;
+    padding: 1.5rem 1.3rem;
     border-radius: 20px;
     border: 1px solid var(--navbar-borda);
     background: var(--card-fundo);
@@ -118,28 +112,21 @@
 .titulo-area {
     font-family: "Jura", sans-serif;
     font-weight: 700;
-    font-size: 1.45rem;
+    font-size: 1.3rem;
+    line-height: 1.25;
     color: var(--cor-primaria-forte);
-    margin: 0 0 0.9rem;
+    margin: 0 0 0.7rem;
 }
 
-.tags-area {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.1rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.tag-area {
-    font-family: "Inter", sans-serif;
-    font-size: 0.82rem;
-    font-weight: 500;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--navbar-borda);
-    color: var(--cor-texto);
+/* Com 5 cards lado a lado, "Programação competitiva" quebra em 2 linhas.
+   Reservar 2 linhas para todos os títulos (alinhados embaixo) deixa as
+   frases começando na mesma altura em todos os cards. */
+@media (min-width: 1101px) {
+    .titulo-area {
+        min-height: 2.5em;
+        display: flex;
+        align-items: flex-end;
+    }
 }
 
 .prova-area {
@@ -147,7 +134,30 @@
     font-size: 0.95rem;
     line-height: 1.55;
     color: var(--cor-texto-suave);
-    margin: auto 0 0;
+    /* Logo abaixo do título: todas as frases começam na mesma altura */
+    margin: 0;
+}
+
+.link-area {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cor-neon);
+    text-decoration: none;
+}
+
+.link-area svg {
+    font-size: 0.75em;
+    transition: transform 0.2s ease;
+}
+
+.link-area:hover svg {
+    transform: translateX(4px);
 }
 
 /* ---------- Faixa de tecnologias ---------- */
@@ -212,14 +222,9 @@
 
 /* ---------- Telas médias e celular ---------- */
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
     .lista-areas {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .item-area,
-    .item-area:nth-child(4) {
-        grid-column: auto;
     }
 
     /* Último card ocupa a linha toda quando sobra sozinho */
@@ -240,6 +245,10 @@
     .lista-areas {
         grid-template-columns: 1fr;
         gap: 1.25rem;
+    }
+
+    .item-area:last-child {
+        grid-column: auto;
     }
 
     .faixa-tecnologias {

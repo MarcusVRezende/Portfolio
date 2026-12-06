@@ -13,6 +13,7 @@ import {
   FaChartBar,
   FaTrophy,
   FaTools,
+  FaArrowRight,
 } from "react-icons/fa";
 import { RiJavascriptFill } from "react-icons/ri";
 import { TbBrandCpp } from "react-icons/tb";
@@ -21,38 +22,36 @@ import FundoEstrelas from "./FundoEstrelas";
 import "../styles/habilidades.css";
 
 /*
-  Cada área tem: ícone, título, tecnologias e uma linha de "prova"
-  (onde a habilidade foi usada). Para mudar, é só editar a lista.
+  Cada área tem: ícone, título e uma linha de "prova" (onde a habilidade
+  foi usada). "link" é opcional: { texto, url } aparece embaixo da prova.
+  As tecnologias ficam só na faixa de ícones, para não repetir.
 */
 const AREAS = [
   {
     icone: FaLaptopCode,
     titulo: "Front-end",
-    tecnologias: ["React", "JavaScript", "HTML", "CSS"],
     prova: "Sites: Pincel Mágico e Recreya.",
   },
   {
     icone: FaServer,
     titulo: "Back-end",
-    tecnologias: ["Python", "Java", "APIs REST"],
+    // TODO: trocar por um projeto ou disciplina concreta com Python ou Java
     prova: "Lógica de back-end, scripts e integração com APIs.",
   },
   {
     icone: FaChartBar,
     titulo: "Dados",
-    tecnologias: ["Python", "SQL", "Qlik Sense"],
     prova: "Dashboards e tratamento de dados no estágio na ANTAQ.",
   },
   {
     icone: FaTrophy,
     titulo: "Programação competitiva",
-    tecnologias: ["C++", "Algoritmos", "Estruturas de dados"],
-    prova: "Treino de algoritmos e resolução de problemas em C++.",
+    prova: "Algoritmos e estruturas de dados, resolvendo problemas em C++.",
+    link: { texto: "Perfil no Codeforces", url: "https://codeforces.com/profile/Marcolino" },
   },
   {
     icone: FaTools,
     titulo: "Ferramentas",
-    tecnologias: ["Git", "Docker", "Scrum"],
     prova: "Trabalho em equipe com Scrum no SeLiga e no IEEE EMBS.",
   },
 ];
@@ -105,14 +104,17 @@ function Habilidades() {
                     <Icone />
                   </span>
                   <h3 className="titulo-area">{area.titulo}</h3>
-                  <ul className="tags-area" aria-label="Tecnologias">
-                    {area.tecnologias.map((tecnologia) => (
-                      <li key={tecnologia} className="tag-area">
-                        {tecnologia}
-                      </li>
-                    ))}
-                  </ul>
                   <p className="prova-area">{area.prova}</p>
+                  {area.link && (
+                    <a
+                      href={area.link.url}
+                      className="link-area"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {area.link.texto} <FaArrowRight aria-hidden="true" />
+                    </a>
+                  )}
                 </article>
               </li>
             );
