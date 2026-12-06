@@ -20,7 +20,9 @@ function NavBar() {
   return (
     <Navbar fixed="top" className="navbar-completo">
       <Container className="navbar-container">
-        <Navbar.Brand href="#home">Port.</Navbar.Brand>
+        <Navbar.Brand href="#home" aria-label="Marcus Rezende, voltar ao início">
+          MR<span className="logo-ponto">.</span>
+        </Navbar.Brand>
 
         {/* Menu Desktop */}
         <Nav className="navegacao">

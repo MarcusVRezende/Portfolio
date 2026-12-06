@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useDigitacao } from "../hooks/useDigitacao";
 import "../styles/card-codigo.css";
 
 /*
@@ -30,7 +30,8 @@ const TOTAL = LINHAS.reduce(
 );
 
 const VELOCIDADE_MS = 14; // tempo por caractere (menor = mais rápido)
-const ATRASO_INICIAL_MS = 500;
+// Começa depois que o subtítulo do topo termina de ser digitado
+const ATRASO_INICIAL_MS = 2300;
 
 // Monta só a parte já "digitada" de cada linha e acha onde fica o cursor
 function montarLinhas(digitados) {
@@ -53,24 +54,7 @@ function montarLinhas(digitados) {
 }
 
 function CardCodigo() {
-  const [digitados, setDigitados] = useState(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? TOTAL : 0,
-  );
-
-  useEffect(() => {
-    if (digitados >= TOTAL) return;
-    // Calcula pelo tempo passado (não por timeout a cada letra), assim a
-    // velocidade é a mesma em qualquer computador
-    const inicio = performance.now() + ATRASO_INICIAL_MS;
-    const id = setInterval(() => {
-      const n = Math.floor((performance.now() - inicio) / VELOCIDADE_MS);
-      if (n <= 0) return;
-      setDigitados(Math.min(TOTAL, n));
-      if (n >= TOTAL) clearInterval(id);
-    }, 30);
-    return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const digitados = useDigitacao(TOTAL, VELOCIDADE_MS, ATRASO_INICIAL_MS);
 
   const { linhasVisiveis, linhaCursor } = montarLinhas(digitados);
 

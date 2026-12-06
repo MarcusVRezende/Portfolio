@@ -13,6 +13,7 @@ const DISTANCIA_ESTRELAS = 100;
 const DISTANCIA_MOUSE = 120;
 const DENSIDADE = 1800; // px² por estrela
 const MAX_ESTRELAS = 650;
+const VELOCIDADE = 0.5; // quanto maior, mais rápido as estrelas se movem (era 0.1)
 
 function lerCorEstrela() {
   const valor = getComputedStyle(document.documentElement)
@@ -44,8 +45,8 @@ function FundoEstrelas() {
         x: Math.random() * largura,
         y: Math.random() * altura,
         r: Math.random() * 2 + 0.5,
-        vx: (Math.random() - 0.5) * 0.1,
-        vy: (Math.random() - 0.5) * 0.1,
+        vx: (Math.random() - 0.5) * VELOCIDADE,
+        vy: (Math.random() - 0.5) * VELOCIDADE,
       };
     }
 

@@ -63,6 +63,8 @@
 
 .navbar-brand {
     padding: 0px 50px;
+    font-family: "Jura", sans-serif;
+    letter-spacing: 0.04em;
     color: var(--cor-primaria) !important;
     font-weight: bold;
     font-size: 2rem !important;
@@ -149,4 +151,8 @@
         font-weight: bold;
         font-size: 2rem !important;
     }
-}
+}
+/* Ponto do logo na cor secundária */
+.logo-ponto {
+    color: var(--cor-secundaria);
+}
