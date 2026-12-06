@@ -1,6 +1,6 @@
 import React from "react";
 import "../styles/projetos.css";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaArrowRight } from "react-icons/fa";
 import FundoEstrelas from "./FundoEstrelas";
 
 /*
@@ -28,13 +28,14 @@ const PROJETOS = [
       "Site oficial de uma empresa de animação de eventos, com catálogo de serviços e contato direto para agendamento.",
     stack: ["React", "Bootstrap"],
     site: "https://pincelmagicoanimacoes.com.br",
+    codigo: "https://github.com/MarcusVRezende/Pincel-Magico",
     print: printPincel,
   },
   {
     nome: "SeLiga",
-    papel: "Projeto da UnB · Front-end",
+    papel: "Projeto em equipe · UnB",
     descricao:
-      "Portal de checagem de notícias. Criei a interface que transforma os dados de verificação em um painel simples.",
+      "Portal de checagem de notícias feito em equipe, com classificação das notícias por IA e um painel com os resultados.",
     stack: ["React", "JavaScript"],
     site: "https://seliga-portal.onrender.com",
     codigo: "https://github.com/unb-mds/2025-2-SeLiga",
@@ -132,6 +133,18 @@ function Projetos() {
             </li>
           ))}
         </ul>
+
+        <div className="mais-projetos init-hidden">
+          <a
+            href="https://github.com/MarcusVRezende"
+            className="link-mais-projetos"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FaGithub aria-hidden="true" /> Ver mais projetos no GitHub{" "}
+            <FaArrowRight aria-hidden="true" className="seta-mais-projetos" />
+          </a>
+        </div>
       </div>
     </section>
   );

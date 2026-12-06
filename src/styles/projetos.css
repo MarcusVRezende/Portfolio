@@ -14,7 +14,7 @@
     background-color: var(--cor-fundo);
     /* Começa na cor em que a Sobre termina, para não ter emenda */
     background-image: var(--ceu-projetos);
-    padding: 110px 6% 110px;
+    padding: 40px 6% 110px;
     scroll-margin-top: 70px;
 }
 
@@ -234,11 +234,47 @@
     border-color: var(--cor-neon);
 }
 
+/* ---------- Link para o GitHub ---------- */
+
+.mais-projetos {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.75rem;
+}
+
+.link-mais-projetos {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--navbar-borda);
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: var(--cor-texto);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.link-mais-projetos:hover {
+    color: var(--cor-neon);
+    border-color: var(--cor-neon);
+}
+
+.seta-mais-projetos {
+    font-size: 0.8em;
+    transition: transform 0.2s ease;
+}
+
+.link-mais-projetos:hover .seta-mais-projetos {
+    transform: translateX(4px);
+}
+
 /* ---------- Celular ---------- */
 
 @media (max-width: 652px) {
     .projetos-container {
-        padding: 90px 5% 80px;
+        padding: 40px 5% 80px;
     }
 
     .cabecalho-projetos {
