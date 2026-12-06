@@ -50,13 +50,13 @@
 
 .botao-email {
     padding: 10px 30px;
-    background-image: linear-gradient(to right, #92007E, #05A0CA);
+    background-image: linear-gradient(to right, var(--cor-secundaria), #05A0CA);
     font-size: 2rem;
     font-family: "jura", sans-serif;
     font-weight: 800;
     color: white;
     border-radius: 50px;
-    border: 2px solid #92007E;
+    border: 2px solid var(--cor-secundaria);
     box-shadow: 0px 0px 10px var(--sombra);
 }
 
@@ -64,7 +64,7 @@
     transform: scale(1.07);
     transition: all 0.5s ease;
     border: 2px solid #05A0CA;
-    background-image: linear-gradient(to right, #05A0CA, #92007E);
+    background-image: linear-gradient(to right, #05A0CA, var(--cor-secundaria));
 }
 
 .icone-redes-sociais {

@@ -6,7 +6,7 @@
     margin-top: 40px;
 
     border-top: 2px solid;
-    border-image: linear-gradient(to right, #92007E 10%, #05A0CA) 1;
+    border-image: linear-gradient(to right, var(--cor-secundaria) 10%, #05A0CA) 1;
 
     display: flex;
     justify-content: space-between;

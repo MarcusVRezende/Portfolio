@@ -68,7 +68,7 @@
 .foto-carrossel-container {
     width: 400px;
     height: 250px;
-    background: linear-gradient(#05A0CA 10%, #500F42);
+    background: linear-gradient(#05A0CA 10%, var(--cor-secundaria-escura));
     border-radius: 30px;
     box-shadow: 0px 0px 15px var(--sombra-suave);
 
@@ -233,7 +233,7 @@
 
     .botao-ver-mais {
         padding: 10px;
-        background-image: linear-gradient(to right, #05A0CA, #500F42);
+        background-image: linear-gradient(to right, #05A0CA, var(--cor-secundaria-escura));
         border-radius: 10px;
         color: white;
 
@@ -247,10 +247,10 @@
     .botao-ver-mais:hover{
         transform: scale(1.05);
         transition: all 0.3s ease;
-        background-image: linear-gradient(to right, #500F42, #05A0CA);
-        border: 1px solid #500F42;
+        background-image: linear-gradient(to right, var(--cor-secundaria-escura), #05A0CA);
+        border: 1px solid var(--cor-secundaria-escura);
 
-        box-shadow: 0px 0px 18px #500F42;
+        box-shadow: 0px 0px 18px var(--cor-secundaria-escura);
     }
 }
 

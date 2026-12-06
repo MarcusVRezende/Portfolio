@@ -15,7 +15,7 @@
     overflow: hidden;
     color: var(--cor-texto);
     background-color: var(--cor-fundo);
-    /* Céu: começa no azul em que a home termina e desce até o roxo */
+    /* Céu: começa no azul em que a home termina e desce até um azul mais claro */
     background-image: var(--ceu-sobre);
 
     padding: 120px 6% 100px;
@@ -27,7 +27,7 @@
    inicio.css), mas sem a máscara lateral da home e com um fade no topo,
    para emendar sem corte com as estrelas brancas de cima */
 .fundo-estrelas.fundo-estrelas-sobre {
-    opacity: 0.75;
+    opacity: 0.6;
     /* Começa fraca (igual ao fim das estrelas da home) e ganha força em
        120px: as brancas vão sumindo e as rosa surgindo, sem linha de corte */
     -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0, #000 120px);
@@ -37,7 +37,7 @@
 }
 
 [data-theme="light"] .fundo-estrelas.fundo-estrelas-sobre {
-    opacity: 0.6;
+    opacity: 0.48;
 }
 
 .sobre {
@@ -71,13 +71,13 @@
     padding: 5px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
-    box-shadow: 0 0 30px rgba(5, 160, 202, 0.25), 0 0 60px rgba(146, 0, 126, 0.15);
+    box-shadow: 0 0 30px rgba(5, 160, 202, 0.25), 0 0 60px rgba(255, 159, 67, 0.15);
     transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .moldura-foto:hover {
     transform: scale(1.03) rotate(-1deg);
-    box-shadow: 0 0 40px rgba(5, 160, 202, 0.4), 0 0 80px rgba(146, 0, 126, 0.25);
+    box-shadow: 0 0 40px rgba(5, 160, 202, 0.4), 0 0 80px rgba(255, 159, 67, 0.25);
 }
 
 .foto-sobre {
@@ -190,14 +190,14 @@
     color: #fff;
     text-decoration: none;
     background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
-    box-shadow: 0 6px 18px rgba(146, 0, 126, 0.25);
+    box-shadow: 0 6px 18px rgba(255, 159, 67, 0.25);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .botao-cv-sobre:hover {
     color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(146, 0, 126, 0.35);
+    box-shadow: 0 10px 24px rgba(255, 159, 67, 0.35);
 }
 
 /* ---------- Coluna da direita: texto e trajetória ---------- */
@@ -299,7 +299,7 @@
 }
 
 [data-theme="light"] .marco-periodo {
-    color: var(--cor-secundaria);
+    color: var(--cor-secundaria-forte);
 }
 
 .marco-titulo {
@@ -397,7 +397,7 @@
         /* Mais destacada: cores fortes, opacidade total e um brilho suave */
         opacity: 1;
         background: linear-gradient(90deg, transparent, var(--cor-secundaria-forte) 6%, var(--cor-primaria-forte) 94%, transparent);
-        box-shadow: 0 0 12px rgba(255, 0, 221, 0.35), 0 0 18px rgba(30, 196, 242, 0.25);
+        box-shadow: 0 0 12px rgba(255, 159, 67, 0.35), 0 0 18px rgba(30, 196, 242, 0.25);
         transform: scaleX(0);
         transform-origin: left;
     }
