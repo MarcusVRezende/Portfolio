@@ -13,6 +13,11 @@ const pt = {
       "Portfólio de Marcus Rezende, estudante de Engenharia de Software na UnB e estagiário de TI e dados na ANTAQ. Projetos web, dados e programação competitiva.",
   },
 
+  boasVindas: {
+    titulo: "Bem-vindo",
+    pular: "Pular",
+  },
+
   nav: {
     links: {
       sobre: "Sobre",
