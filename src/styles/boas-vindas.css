@@ -1,0 +1,130 @@
+/* Tela de boas-vindas (TelaBoasVindas.jsx). Tempos combinam com T no componente. */
+
+.boas-vindas {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    /* O fundo é pintado pelo canvas, para poder se abrir ao meio */
+    background: transparent;
+}
+
+.boas-vindas--abrindo {
+    pointer-events: none;
+}
+
+/* Movimento reduzido: sem canvas, fundo direto no div */
+.boas-vindas--reduzido {
+    background: var(--cor-fundo);
+}
+
+/* Pular: tudo some rápido */
+.boas-vindas--saindo {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.boas-vindas__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.boas-vindas__titulo {
+    position: relative;
+    margin: 0;
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 9vw, 6rem);
+    letter-spacing: 0.04em;
+    color: var(--cor-texto);
+    white-space: nowrap;
+    /* Sai junto com o nascimento da esfera */
+    animation: boas-vindas-titulo-sai 0.55s cubic-bezier(0.55, 0, 0.75, 0.2) 1.6s forwards;
+}
+
+.boas-vindas--reduzido .boas-vindas__titulo {
+    animation: none;
+}
+
+.boas-vindas__letra,
+.boas-vindas__ponto {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(8px);
+    animation: boas-vindas-letra 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(0.15s + var(--i) * 0.07s);
+}
+
+/* O ponto final em laranja, como no logo */
+.boas-vindas__ponto {
+    color: var(--cor-neon);
+    text-shadow: 0 0 18px var(--cor-neon);
+}
+
+.boas-vindas--reduzido .boas-vindas__letra,
+.boas-vindas--reduzido .boas-vindas__ponto {
+    transform: none;
+    filter: none;
+    animation: boas-vindas-aparece 0.4s ease forwards;
+}
+
+.boas-vindas__pular {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    padding: 6px 14px;
+    border: 1px solid var(--navbar-borda);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cor-texto-suave);
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+    animation: boas-vindas-pular-sai 0.3s ease 2.9s forwards;
+}
+
+.boas-vindas__pular:hover,
+.boas-vindas__pular:focus-visible {
+    color: var(--cor-neon);
+    border-color: var(--cor-neon);
+    outline: none;
+}
+
+@keyframes boas-vindas-letra {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes boas-vindas-aparece {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes boas-vindas-titulo-sai {
+    to {
+        opacity: 0;
+        transform: scale(0.6);
+        filter: blur(6px);
+        letter-spacing: 0.4em;
+    }
+}
+
+@keyframes boas-vindas-pular-sai {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

@@ -10,6 +10,11 @@ const en = {
       "Portfolio of Marcus Rezende, Software Engineering student at the University of Brasília (UnB) and IT and Data intern at ANTAQ. Web, data and competitive programming projects.",
   },
 
+  boasVindas: {
+    titulo: "Welcome",
+    pular: "Skip",
+  },
+
   nav: {
     links: {
       sobre: "About",

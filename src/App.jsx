@@ -8,6 +8,7 @@ import Sobre from "./componentes/Sobre";
 import Projetos from "./componentes/Projetos";
 import Habilidades from "./componentes/Habilidades";
 import Contatos from "./componentes/Contatos";
+import TelaBoasVindas from "./componentes/TelaBoasVindas";
 
 function App() {
   useEffect(() => {
@@ -31,6 +32,8 @@ function App() {
   }, []);
   return (
     <div>
+      {/* "Bem-vindo" + esfera se abrindo, uma vez por aba */}
+      <TelaBoasVindas />
       <NavBar />
       <main>
         <Inicio />
